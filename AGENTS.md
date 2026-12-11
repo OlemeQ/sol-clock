@@ -52,10 +52,13 @@ npm run build && node scripts/update-local.mjs  # update the installed dist only
 
 ## Before committing
 
+GitHub Actions (`.github/workflows/ci.yml`) runs `format:check`, the unit tests and the build (with the type check) on every push to `main` and on pull requests. Browser tests run locally only.
+
+
 - Run `npm run format:check`, `npm run typecheck`, `npm test` and, if UI or app code changed, `npm run test:browser`.
 - Do not commit `dist/`, `node_modules/`, test output or `.deploy-backups/` (see `.gitignore`).
 - Saved logs or JSON in `verification/` must not contain absolute paths of the machine. Run `node scripts/redact-paths.mjs` before committing them.
-- Each change of substance gets a `*-VERIFICATION.md` note in the project root, with evidence in `verification/<topic>/`. Say what was verified and what was not.
+- Each change of substance gets a `docs/*-VERIFICATION.md` note, with evidence in `verification/<topic>/`. Say what was verified and what was not.
 - Regenerate `SHA256SUMS` after changing files, from the project root:
 
   ```sh

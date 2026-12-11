@@ -1,6 +1,11 @@
 # Sol — clock and focus
 
-[한국어](README.md) | **English**
+[한국어](README.md) | **English** · [![CI](https://github.com/OlemeQ/sol-clock/actions/workflows/ci.yml/badge.svg)](https://github.com/OlemeQ/sol-clock/actions/workflows/ci.yml)
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/screenshot-light.png">
+  <img alt="Sol: the current time and date on the left, the focus timer and today's progress on the right" src="docs/images/screenshot-dark.png">
+</picture>
 
 A fullscreen digital clock and Pomodoro timer for macOS Safari, built with TypeScript, Vite, HTML and CSS. It runs from a small local server on your Mac and needs no internet connection, external time API or backend.
 

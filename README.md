@@ -1,6 +1,11 @@
 # Sol — 시계와 집중
 
-**한국어** | [English](README.en.md)
+**한국어** | [English](README.en.md) · [![CI](https://github.com/OlemeQ/sol-clock/actions/workflows/ci.yml/badge.svg)](https://github.com/OlemeQ/sol-clock/actions/workflows/ci.yml)
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/screenshot-light.png">
+  <img alt="왼쪽에 현재 시각과 날짜, 오른쪽에 집중 타이머와 오늘의 기록이 나오는 Sol 화면" src="docs/images/screenshot-dark.png">
+</picture>
 
 macOS Safari 우선의 전체화면 디지털 시계·뽀모도로입니다. TypeScript + Vite + HTML/CSS만 사용하며 브라우저 런타임 외부 의존성과 외부 시간 API가 없습니다. 로컬 정적 서버만 사용합니다.
 
@@ -101,7 +106,9 @@ npx playwright install webkit chromium
 npm run test:browser          # 프로젝트 dist를 전용 포트 4175로 띄워 검증(설치된 4173 서버와 무관)
 ```
 
-이미 설치된 서버의 화면만 갱신할 때는 서비스 재설치가 필요 없습니다. 이번 업데이트는 `dist`의 새 자산 → `index.html` → `sw.js` 순서로 파일을 원자적으로 교체했고 기존 해시 자산을 남겨 열려 있던 페이지도 계속 실행되게 했습니다. 서버·LaunchAgent는 그대로 유지했습니다. 반영 후 진행 중인 타이머가 없을 때 Dock 앱을 완전히 종료하고 다시 여세요. 최신 검증 범위는 [UNIFIED-VERIFICATION.md](UNIFIED-VERIFICATION.md)를 참고하세요.
+GitHub에 push하거나 PR을 열면 GitHub Actions가 코드 형식 검사·단위 테스트·빌드(타입 검사 포함)를 자동으로 돌립니다(`.github/workflows/ci.yml`). 브라우저 테스트는 로컬에서만 돌립니다.
+
+이미 설치된 서버의 화면만 갱신할 때는 서비스 재설치가 필요 없습니다. 이번 업데이트는 `dist`의 새 자산 → `index.html` → `sw.js` 순서로 파일을 원자적으로 교체했고 기존 해시 자산을 남겨 열려 있던 페이지도 계속 실행되게 했습니다. 서버·LaunchAgent는 그대로 유지했습니다. 반영 후 진행 중인 타이머가 없을 때 Dock 앱을 완전히 종료하고 다시 여세요. 최신 검증 범위는 [docs/UNIFIED-VERIFICATION.md](docs/UNIFIED-VERIFICATION.md)를 참고하세요.
 
 자동 실행을 사용하지 않고 임시 실행할 때는 `npm start`입니다. 기본 주소는 동일합니다. 이미 자동 서버가 실행 중이면 포트 충돌로 종료되므로 먼저 관리 메뉴로 중지하세요. `npm run preview`는 개발 검토용으로만 남깁니다.
 
@@ -134,7 +141,7 @@ npm run test:browser          # 프로젝트 dist를 전용 포트 4175로 띄�
 
 저장 실패 시 조작과 완료 확정을 멈추고 재시도 버튼을 표시합니다. 실행 중이던 타이머는 재시도 후 "저장하지 못한 동안 타이머를 멈춰 두었습니다" 확인창으로 그 사이 시간을 포함할지 묻습니다. 잘못된 기존 데이터는 자동 초기화하거나 덮어쓰지 않습니다. Web Locks로 한 창만 쓰기를 허용하며, 다른 창에서는 시계만 표시합니다. Web Locks가 없는 브라우저는 시간만 표시하며 타이머 조작과 저장을 허용하지 않습니다.
 
-표준시 오차 표시: 로컬 서버가 macOS 기본 도구 `/usr/bin/sntp -t 5 time.apple.com`으로 조회만 하고, 결과를 `/clock-offset`(읽기 전용 JSON)으로 제공합니다. 서버 시작 때 한 번 재고, 그 뒤에는 앱이 물었을 때 마지막 측정이 10분(실패 뒤에는 1분)보다 오래됐을 때만 다시 잽니다. 앱 창이 없거나 가려져 있으면 아무것도 재지 않습니다. 앱은 창이 보이는 동안 5분마다, 그리고 창으로 돌아올 때 이 값을 읽어(응답 대기 최대 20초) 하단에 `표준시 대비 17ms 늦음 (±39ms)`처럼 표시합니다. **표시 시각은 보정하지 않으며** 시스템 시각도 바꾸지 않습니다. 오차가 ±1초를 넘으면 강조 표시와 함께 macOS 날짜 및 시간 설정을 확인하라는 알림을 한 번 띄웁니다. 서버에 연결할 수 없거나 측정에 실패하면 `표준시 오차 측정 불가`로 표시하고, 30분 넘게 새 측정이 없으면 측정 시점을 함께 표시합니다. 서버 스크립트가 바뀌면 반영에는 `npm run service -- install`이 필요합니다. 검증: [CLOCK-OFFSET-VERIFICATION.md](CLOCK-OFFSET-VERIFICATION.md), 요청 시 측정으로 바꾼 내용은 [SMALL-FIXES-VERIFICATION.md](SMALL-FIXES-VERIFICATION.md).
+표준시 오차 표시: 로컬 서버가 macOS 기본 도구 `/usr/bin/sntp -t 5 time.apple.com`으로 조회만 하고, 결과를 `/clock-offset`(읽기 전용 JSON)으로 제공합니다. 서버 시작 때 한 번 재고, 그 뒤에는 앱이 물었을 때 마지막 측정이 10분(실패 뒤에는 1분)보다 오래됐을 때만 다시 잽니다. 앱 창이 없거나 가려져 있으면 아무것도 재지 않습니다. 앱은 창이 보이는 동안 5분마다, 그리고 창으로 돌아올 때 이 값을 읽어(응답 대기 최대 20초) 하단에 `표준시 대비 17ms 늦음 (±39ms)`처럼 표시합니다. **표시 시각은 보정하지 않으며** 시스템 시각도 바꾸지 않습니다. 오차가 ±1초를 넘으면 강조 표시와 함께 macOS 날짜 및 시간 설정을 확인하라는 알림을 한 번 띄웁니다. 서버에 연결할 수 없거나 측정에 실패하면 `표준시 오차 측정 불가`로 표시하고, 30분 넘게 새 측정이 없으면 측정 시점을 함께 표시합니다. 서버 스크립트가 바뀌면 반영에는 `npm run service -- install`이 필요합니다. 검증: [docs/CLOCK-OFFSET-VERIFICATION.md](docs/CLOCK-OFFSET-VERIFICATION.md), 요청 시 측정으로 바꾼 내용은 [docs/SMALL-FIXES-VERIFICATION.md](docs/SMALL-FIXES-VERIFICATION.md).
 
 ## Safari Dock 앱과 오프라인 캐시
 
@@ -144,7 +151,7 @@ npm run test:browser          # 프로젝트 dist를 전용 포트 4175로 띄�
 
 PWA Manifest와 Service Worker의 오프라인 동작을 유지합니다. Manifest의 아이콘은 SVG와 동일한 둥근 모서리 PNG이며 일반 아이콘(`any`)으로 선언합니다. 버전별 캐시가 정적 파일을 보관하며 외부 CDN·폰트·음원을 사용하지 않습니다. 열려 있는 앱은 사용하던 코드를 계속 실행할 수 있습니다. 타이머가 끝난 후 사용자가 평소처럼 **같은 주소의 앱/탭을 모두 닫고 다시 열면** 새 SW가 활성화됩니다. 강제 새로고침·캐시 초기화·재설치는 필요 없습니다.
 
-**서버 종료 상태의 재실행**: 이 Mac의 Safari 27.2에서 Dock 앱을 완전히 종료하고 로컬 서버도 종료한 뒤 다시 열어 시계·날짜·뽀모도로 화면이 캐시에서 실행되는 것을 실제 확인했습니다. 이 결과는 오프라인 준비를 끝낸 현재 앱의 캐시에 한정됩니다. 상세 범위는 `LOCAL-VERIFICATION.md`에 기록합니다. 캐시가 없거나 사이트 데이터를 삭제한 경우에는 서버가 필요합니다. 기본 운영은 launchd 서버가 켜져 있는 상태이며, 캐시만으로 영구 독립 실행된다고 가정하지 않습니다. `file://` 실행은 지원하지 않습니다. 인터넷이 끊겨도 로컬 서버에는 접속할 수 있습니다.
+**서버 종료 상태의 재실행**: 이 Mac의 Safari 27.2에서 Dock 앱을 완전히 종료하고 로컬 서버도 종료한 뒤 다시 열어 시계·날짜·뽀모도로 화면이 캐시에서 실행되는 것을 실제 확인했습니다. 이 결과는 오프라인 준비를 끝낸 현재 앱의 캐시에 한정됩니다. 상세 범위는 `docs/LOCAL-VERIFICATION.md`에 기록합니다. 캐시가 없거나 사이트 데이터를 삭제한 경우에는 서버가 필요합니다. 기본 운영은 launchd 서버가 켜져 있는 상태이며, 캐시만으로 영구 독립 실행된다고 가정하지 않습니다. `file://` 실행은 지원하지 않습니다. 인터넷이 끊겨도 로컬 서버에는 접속할 수 있습니다.
 
 웹 Fullscreen API는 사용자 클릭/키 입력에서만 요청합니다. 미지원·거부 시 안내를 표시하고 macOS 초록색 창 버튼 또는 ⌃⌘F를 제시합니다. OS 전체화면 상태와 웹 API 상태는 다를 수 있습니다.
 
@@ -181,26 +188,26 @@ AGENTS.md                  AI 코딩 도구용 안내(명령·지켜야 할 규�
 README.en.md               영어 요약 README
 verification/deploys/      update-local 실행 기록(실행 시각별 JSON)
 .deploy-backups/           update-local 직전 설치본 백업(최근 5개, git·ZIP 제외)
-SMALL-FIXES-VERIFICATION.md 요청 시 오차 측정·숨김 중 조회 중지·Prettier 도입 검증
-DAILY-AIDS-VERIFICATION.md 백업 알림·화면 꺼짐 방지·하루 목표 표시 검증
-STORAGE-RETRY-VERIFICATION.md 저장 재시도 확인창 문구 수정 검증
-RECORDS-VERIFICATION.md    공부 기록 보기·내보내기·가져오기 검증
-MAINTENANCE-VERIFICATION.md 배포 기록 분리·의존성 고정·git 도입 검증
-CLOCK-OFFSET-VERIFICATION.md 표준시 오차 표시·서비스 재시작 수정 검증
-UNIFIED-VERIFICATION.md    통합 화면·호환성·아이콘·안전한 배포 검증
-UI-TIMING-VERIFICATION.md  이전 분할 화면·단축키·초 경계 검증
-LOCAL-VERIFICATION.md      이전 로컬 실행 전환 검증
-VERIFICATION.md            초기 기능·시간 정확성 측정 기록
+docs/SMALL-FIXES-VERIFICATION.md 요청 시 오차 측정·숨김 중 조회 중지·Prettier 도입 검증
+docs/DAILY-AIDS-VERIFICATION.md 백업 알림·화면 꺼짐 방지·하루 목표 표시 검증
+docs/STORAGE-RETRY-VERIFICATION.md 저장 재시도 확인창 문구 수정 검증
+docs/RECORDS-VERIFICATION.md    공부 기록 보기·내보내기·가져오기 검증
+docs/MAINTENANCE-VERIFICATION.md 배포 기록 분리·의존성 고정·git 도입 검증
+docs/CLOCK-OFFSET-VERIFICATION.md 표준시 오차 표시·서비스 재시작 수정 검증
+docs/UNIFIED-VERIFICATION.md    통합 화면·호환성·아이콘·안전한 배포 검증
+docs/UI-TIMING-VERIFICATION.md  이전 분할 화면·단축키·초 경계 검증
+docs/LOCAL-VERIFICATION.md      이전 로컬 실행 전환 검증
+docs/VERIFICATION.md       초기 기능·시간 정확성 측정 기록
 REQUIREMENTS.ko.md          받은 원문 명세
 ```
 
-클래스·저장소 계층·상태관리 프레임워크는 사용하지 않습니다. 저장 형식 검증은 외부 입력 경계에만 두었습니다. 화면 모드 선택과 전환 코드를 제거했습니다. 저장 문서의 `mode`는 v1 호환용으로 값을 보존하지만 화면에는 사용하지 않습니다. 기존 시간 엔진·초 경계 스케줄러·저장·복구·서버 구성을 유지합니다. 최신 결과와 미검증 항목은 UNIFIED-VERIFICATION.md, 이전 로컬 실행 결과는 LOCAL-VERIFICATION.md, 초기 시간 정확성 측정은 VERIFICATION.md를 확인하세요.
+클래스·저장소 계층·상태관리 프레임워크는 사용하지 않습니다. 저장 형식 검증은 외부 입력 경계에만 두었습니다. 화면 모드 선택과 전환 코드를 제거했습니다. 저장 문서의 `mode`는 v1 호환용으로 값을 보존하지만 화면에는 사용하지 않습니다. 기존 시간 엔진·초 경계 스케줄러·저장·복구·서버 구성을 유지합니다. 최신 결과와 미검증 항목은 docs/UNIFIED-VERIFICATION.md, 이전 로컬 실행 결과는 docs/LOCAL-VERIFICATION.md, 초기 시간 정확성 측정은 docs/VERIFICATION.md를 확인하세요.
 
 자동 전환은 실제 종료 시각을 기준으로 콜백 지연을 다음 구간에 반영합니다. 한 콜백이 여러 경계를 지나면 가장 최근 전환의 차임만 재생합니다. 잠자기 중 정확한 시각의 재생은 보장하지 않습니다.
 
-정적 파일만 업데이트할 때: `npm run build && node scripts/update-local.mjs`. 기존 서버·LaunchAgent를 유지하며 HTTP 빌드 일치를 확인합니다. 실행할 때마다 직전 설치본을 `.deploy-backups/<시각>/`에 백업하고(최근 5개 유지), 확인 결과를 `verification/deploys/<시각>.json`에 새로 씁니다. 이전 기록은 덮어쓰지 않습니다. 이 명령은 `dist`만 갱신하므로, 설치된 `server.mjs`가 `scripts/local-server.mjs`와 다르면 경고를 내고 기록에 `serverCurrent: false`를 남깁니다. 그때는 `npm run service -- install`로 서버를 반영하세요. 검증 내용: [MAINTENANCE-VERIFICATION.md](MAINTENANCE-VERIFICATION.md).
+정적 파일만 업데이트할 때: `npm run build && node scripts/update-local.mjs`. 기존 서버·LaunchAgent를 유지하며 HTTP 빌드 일치를 확인합니다. 실행할 때마다 직전 설치본을 `.deploy-backups/<시각>/`에 백업하고(최근 5개 유지), 확인 결과를 `verification/deploys/<시각>.json`에 새로 씁니다. 이전 기록은 덮어쓰지 않습니다. 이 명령은 `dist`만 갱신하므로, 설치된 `server.mjs`가 `scripts/local-server.mjs`와 다르면 경고를 내고 기록에 `serverCurrent: false`를 남깁니다. 그때는 `npm run service -- install`로 서버를 반영하세요. 검증 내용: [docs/MAINTENANCE-VERIFICATION.md](docs/MAINTENANCE-VERIFICATION.md).
 
-알림음 출처: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). 전자시계 비프 적용 검증: [WATCH-BEEP-VERIFICATION.md](WATCH-BEEP-VERIFICATION.md).
+알림음 출처: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). 전자시계 비프 적용 검증: [docs/WATCH-BEEP-VERIFICATION.md](docs/WATCH-BEEP-VERIFICATION.md).
 
 ## 라이선스
 
