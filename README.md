@@ -172,3 +172,7 @@ REQUIREMENTS.ko.md          받은 원문 명세
 정적 파일만 업데이트할 때: `npm run build && node scripts/update-local.mjs`. 기존 서버·LaunchAgent를 유지하며 HTTP 빌드 일치를 확인합니다. 실행할 때마다 직전 설치본을 `.deploy-backups/<시각>/`에 백업하고(최근 5개 유지), 확인 결과를 `verification/deploys/<시각>.json`에 새로 씁니다. 이전 기록은 덮어쓰지 않습니다. 이 명령은 `dist`만 갱신하므로, 설치된 `server.mjs`가 `scripts/local-server.mjs`와 다르면 경고를 내고 기록에 `serverCurrent: false`를 남깁니다. 그때는 `npm run service -- install`로 서버를 반영하세요. 검증 내용: [MAINTENANCE-VERIFICATION.md](MAINTENANCE-VERIFICATION.md).
 
 알림음 출처: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). 전자시계 비프 적용 검증: [WATCH-BEEP-VERIFICATION.md](WATCH-BEEP-VERIFICATION.md).
+
+## 라이선스
+
+코드와 문서는 [MIT 라이선스](LICENSE)입니다. 집중 종료 알림음(`src/assets/watch-beep.wav`)은 BigSoundBank의 CC0 녹음을 잘라 만든 파일이며, 출처와 가공 내용은 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 있습니다.

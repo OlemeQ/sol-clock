@@ -84,6 +84,14 @@ GitHub 비공개 저장소에 올린 뒤, 기록 파일에 이 Mac의 절대경�
 - 확인: 정리 후 추적 파일에서 홈 폴더 절대경로와 사용자 이름이 0건. 단위 테스트 86개(신규: 상대 백업 경로 확인 1건, 경로 치환 1건), 타입 검사·Prettier 검사 통과. 실제 배포 기록 `verification/deploys/2026-12-11T09-18-03-416Z.json`에 절대경로 없음.
 - 남은 점: 이 정리 전 커밋들은 GitHub 이력에 절대경로를 그대로 담고 있다.
 
+## 6. 공개 전 정리 (추가, 같은 날)
+
+저장소를 공개하기 전에 점검하고 정리했다.
+
+- 알림음 출처 페이지를 통째로 저장한 `verification/watch-beep/source-page.html`(48KB)을 모든 커밋에서 지웠다. 소리는 CC0이지만 페이지의 글·HTML은 CC0가 아니어서 다시 배포할 근거가 없다. 출처 URL·라이선스·원본 해시는 `THIRD_PARTY_NOTICES.md`에 그대로 있다. 각 커밋의 `SHA256SUMS`에서도 해당 줄을 지웠다.
+- `LICENSE`(MIT)를 추가하고 `package.json`에 `"license": "MIT"`를 적었다. 의존성은 모두 MIT 또는 Apache-2.0이다.
+- 점검 결과: 커밋 전체에서 절대경로·사용자 이름·컴퓨터 이름·이메일·토큰 0건, 커밋 작성자는 GitHub noreply 주소만 사용, 이미지 메타데이터는 해상도 정보뿐, 파일에 나오는 IP는 `time.apple.com`의 공개 주소뿐이다.
+
 ## 변경 파일
 
 - 소스: `scripts/update-local.mjs`
