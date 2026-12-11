@@ -1,5 +1,7 @@
 # Sol — 시계와 집중
 
+**한국어** | [English](README.en.md)
+
 macOS Safari 우선의 전체화면 디지털 시계·뽀모도로입니다. TypeScript + Vite + HTML/CSS만 사용하며 브라우저 런타임 외부 의존성과 외부 시간 API가 없습니다. 로컬 정적 서버만 사용합니다.
 
 ## MacBook 로컬 실행 — 기본 사용 방식
