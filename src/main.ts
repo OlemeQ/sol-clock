@@ -89,15 +89,27 @@ function commit(next: State) {
   }
 }
 function afterTransition(previous: State) {
-  if (previous.timer.id !== state.timer.id && previous.timer.status === "running" &&
-      previous.records !== state.records &&
-      (state.timer.status === "ready" || state.timer.status === "running" || state.timer.status === "paused")) {
+  if (
+    previous.timer.id !== state.timer.id &&
+    previous.timer.status === "running" &&
+    previous.records !== state.records &&
+    (state.timer.status === "ready" ||
+      state.timer.status === "running" ||
+      state.timer.status === "paused")
+  ) {
     const automatic = state.timer.status === "running";
-    showNotice(state.timer.phase === "break"
-      ? (automatic ? "집중을 마쳤습니다. 휴식 중입니다." : "집중을 마쳤습니다. 준비되면 휴식을 시작하세요.")
-      : (automatic ? "휴식을 마쳤습니다. 다음 집중 중입니다." : "휴식을 마쳤습니다. 준비되면 다음 집중을 시작하세요."));
+    showNotice(
+      state.timer.phase === "break"
+        ? automatic
+          ? "집중을 마쳤습니다. 휴식 중입니다."
+          : "집중을 마쳤습니다. 준비되면 휴식을 시작하세요."
+        : automatic
+          ? "휴식을 마쳤습니다. 다음 집중 중입니다."
+          : "휴식을 마쳤습니다. 준비되면 다음 집중을 시작하세요.",
+    );
     // If a delayed callback crossed multiple boundaries, play only the latest chime.
-    if (state.settings.sound) void chimes.play(state.timer.phase === "break" ? "focus" : "break");
+    if (state.settings.sound)
+      void chimes.play(state.timer.phase === "break" ? "focus" : "break");
   }
 }
 function tick() {
@@ -221,10 +233,15 @@ function render(now = Date.now()) {
     reveal();
   }
 }
-const recoveryReasons: Record<NonNullable<State["timer"]["recovery"]>["reason"], string> = {
+const recoveryReasons: Record<
+  NonNullable<State["timer"]["recovery"]>["reason"],
+  string
+> = {
   reload: "앱을 다시 열었습니다. 마지막 저장 이후에도 집중하셨나요?",
-  storage: "저장하지 못한 동안 타이머를 멈춰 두었습니다. 그 시간에도 집중하셨나요?",
-  clock: "시스템 시각 변경 또는 잠자기 흔적이 있습니다. 이 시간에도 집중하셨나요?",
+  storage:
+    "저장하지 못한 동안 타이머를 멈춰 두었습니다. 그 시간에도 집중하셨나요?",
+  clock:
+    "시스템 시각 변경 또는 잠자기 흔적이 있습니다. 이 시간에도 집중하셨나요?",
   gap: "긴 실행 공백이 감지되었습니다. 이 시간에도 집중하셨나요?",
 };
 function reveal() {
@@ -279,7 +296,9 @@ function renderRecords() {
   const goal = state.settings.goal * state.settings.focusMinutes;
   const cells = calendar(records, today, goal);
   const active = cells.filter((cell) => cell.count > 0);
-  $("#records-total").textContent = durationText(active.reduce((sum, c) => sum + c.minutes, 0));
+  $("#records-total").textContent = durationText(
+    active.reduce((sum, c) => sum + c.minutes, 0),
+  );
   $("#records-days").textContent = `${active.length}일`;
   $("#records-streak").textContent = `${streak(records, today)}일`;
   const grid = document.createDocumentFragment();
@@ -339,7 +358,10 @@ function exportRecords() {
   link.download = exportFileName(now);
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
-  const count = Object.values(state.records).reduce((sum, rows) => sum + rows.length, 0);
+  const count = Object.values(state.records).reduce(
+    (sum, rows) => sum + rows.length,
+    0,
+  );
   $("#records-status").textContent =
     `${link.download} 파일로 기록 ${count}회를 내보냈습니다. 다운로드 폴더를 확인하세요.`;
 }
@@ -355,15 +377,18 @@ async function importRecords(file: File) {
   if (!writable || storageFailed) return;
   const base = advance(state, sample());
   const merged = mergeRecords(base.records, incoming);
-  const skipped = merged.skipped ? ` 이미 있는 ${merged.skipped}회는 건너뛰었습니다.` : "";
+  const skipped = merged.skipped
+    ? ` 이미 있는 ${merged.skipped}회는 건너뛰었습니다.`
+    : "";
   if (merged.added === 0) {
     status.textContent = `새로 더할 기록이 없습니다.${skipped}`;
     return;
   }
   commit({ ...base, records: merged.records });
-  status.textContent = state.records === merged.records
-    ? `기록 ${merged.added}회(${durationText(merged.minutes)})를 가져왔습니다.${skipped}`
-    : "저장하지 못해 가져오지 않았습니다. 기존 기록은 그대로입니다.";
+  status.textContent =
+    state.records === merged.records
+      ? `기록 ${merged.added}회(${durationText(merged.minutes)})를 가져왔습니다.${skipped}`
+      : "저장하지 못해 가져오지 않았습니다. 기존 기록은 그대로입니다.";
   renderRecords();
 }
 function updateGoal() {
@@ -399,14 +424,18 @@ $("#records-open").addEventListener("click", openRecords);
 $("#history-more").addEventListener("click", openRecords);
 $("#records-close").addEventListener("click", () => recordsDialog.close());
 $("#records-grid").addEventListener("click", (event) => {
-  const day = (event.target as HTMLElement).closest<HTMLElement>("button[data-day]")?.dataset.day;
+  const day = (event.target as HTMLElement).closest<HTMLElement>(
+    "button[data-day]",
+  )?.dataset.day;
   if (!day || day > dayKey(Date.now())) return;
   selectedDay = day;
   renderRecords();
   $<HTMLButtonElement>(`#records-grid button[data-day="${day}"]`).focus();
 });
 $("#records-export").addEventListener("click", exportRecords);
-$("#records-import").addEventListener("click", () => $("#records-file").click());
+$("#records-import").addEventListener("click", () =>
+  $("#records-file").click(),
+);
 $<HTMLInputElement>("#records-file").addEventListener("change", (event) => {
   const input = event.target as HTMLInputElement;
   const file = input.files?.[0];
@@ -420,7 +449,9 @@ $("#notice-close").addEventListener("click", () => {
 });
 form.addEventListener("input", updateGoal);
 for (const phase of ["focus", "break"] as const) {
-  $("#preview-" + phase).addEventListener("click", () => { void chimes.play(phase); });
+  $("#preview-" + phase).addEventListener("click", () => {
+    void chimes.play(phase);
+  });
 }
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -537,10 +568,16 @@ window.addEventListener("pagehide", checkpoint);
 // The local server measures the macOS clock with sntp; shown, never applied.
 let offsetWarned = false;
 async function refreshOffset() {
+  // A hidden window does not ask; the server then measures nothing.
+  if (document.hidden) return;
   const element = $("#clock-offset");
   let report: OffsetReport | null = null;
   try {
-    const res = await fetch("./clock-offset", { cache: "no-store" });
+    // The server may run sntp (up to 15 s) before answering.
+    const res = await fetch("./clock-offset", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(20_000),
+    });
     // Servers without the monitor (dev/preview) have nothing to report.
     if (!res.headers.get("content-type")?.includes("application/json")) {
       element.hidden = true;

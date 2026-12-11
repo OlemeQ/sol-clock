@@ -25,7 +25,10 @@ export function direction(offsetMs: number): string {
   if (offsetMs === 0) return "일치";
   return `${amount(offsetMs)} ${offsetMs > 0 ? "늦음" : "빠름"}`;
 }
-export function offsetView(report: OffsetReport | null, now: number): OffsetView {
+export function offsetView(
+  report: OffsetReport | null,
+  now: number,
+): OffsetView {
   const latest = report?.latest;
   if (!latest)
     return {

@@ -80,14 +80,12 @@ test("editable focus includes inherited, empty and plaintext-only contenteditabl
       document.body.append(host);
       host.focus();
     }, attribute);
-    await page
-      .locator("#edit-child")
-      .dispatchEvent("keydown", {
-        key: "s",
-        code: "KeyS",
-        bubbles: true,
-        cancelable: true,
-      });
+    await page.locator("#edit-child").dispatchEvent("keydown", {
+      key: "s",
+      code: "KeyS",
+      bubbles: true,
+      cancelable: true,
+    });
     await expect(page.locator("#settings")).toBeHidden();
     await page.evaluate(() => document.querySelector("#edit-test")!.remove());
   }

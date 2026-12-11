@@ -11,7 +11,8 @@ export function createChimes(report: (message: string) => void) {
     try {
       audio ??= new AudioContext();
       // Invoke resume in the user gesture, before awaiting loading/decoding.
-      const resumed = audio.state === "running" ? Promise.resolve() : audio.resume();
+      const resumed =
+        audio.state === "running" ? Promise.resolve() : audio.resume();
       buffer ??= fetch(beepUrl).then(async (response) => {
         if (!response.ok) throw new Error("Beep file unavailable");
         return audio!.decodeAudioData(await response.arrayBuffer());
@@ -21,7 +22,9 @@ export function createChimes(report: (message: string) => void) {
       return true;
     } catch {
       buffer = undefined; // An explicit preview/start may retry a failed load.
-      report("알림음을 재생할 수 없습니다. 타이머는 계속 진행됩니다. 미리 듣기로 오디오를 다시 활성화할 수 있습니다.");
+      report(
+        "알림음을 재생할 수 없습니다. 타이머는 계속 진행됩니다. 미리 듣기로 오디오를 다시 활성화할 수 있습니다.",
+      );
       return false;
     }
   }

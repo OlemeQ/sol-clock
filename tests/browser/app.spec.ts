@@ -223,7 +223,9 @@ test("retrying a failed save asks about the unsaved time, not a reopen", async (
   });
   // Pausing must save; the failure stops the timer and shows the banner.
   await page.keyboard.press("Space");
-  await expect(page.locator("#storage-message")).toContainText("저장하지 못했습니다");
+  await expect(page.locator("#storage-message")).toContainText(
+    "저장하지 못했습니다",
+  );
   await page.evaluate(() =>
     (window as unknown as { restoreStorage: () => void }).restoreStorage(),
   );

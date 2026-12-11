@@ -1,0 +1,5 @@
+$ npm run service -- install   (before: PID 5973)
+실행 중: http://127.0.0.1:4173/
+로그인 자동 실행 등록 완료
+설정: ~/Library/LaunchAgents/com.local.sol-clock.plist
+실행 파일: ~/Library/Application Support/Sol Clock

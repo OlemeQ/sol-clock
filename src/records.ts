@@ -11,7 +11,12 @@ const DAY_MS = 86_400_000;
 
 export function exportText(records: Records, now: number): string {
   return JSON.stringify(
-    { format: EXPORT_FORMAT, version: 1, exportedAt: new Date(now).toISOString(), records },
+    {
+      format: EXPORT_FORMAT,
+      version: 1,
+      exportedAt: new Date(now).toISOString(),
+      records,
+    },
     null,
     2,
   );
@@ -37,14 +42,20 @@ export function parseImport(text: string): Records {
   return Object.fromEntries(
     Object.entries(records).map(([day, rows]) => [
       day,
-      rows.map(({ id, minutes, completedAt }) => ({ id, minutes, completedAt })),
+      rows.map(({ id, minutes, completedAt }) => ({
+        id,
+        minutes,
+        completedAt,
+      })),
     ]),
   );
 }
 
 // Adds records whose id is not stored yet. Nothing already stored is changed.
 export function mergeRecords(current: Records, incoming: Records) {
-  const ids = new Set(Object.values(current).flatMap((rows) => rows.map((r) => r.id)));
+  const ids = new Set(
+    Object.values(current).flatMap((rows) => rows.map((r) => r.id)),
+  );
   const records: Records = { ...current };
   let added = 0,
     skipped = 0,
@@ -62,7 +73,8 @@ export function mergeRecords(current: Records, incoming: Records) {
   return { records, added, skipped, minutes };
 }
 
-export const total = (rows: FocusRecord[]) => rows.reduce((sum, row) => sum + row.minutes, 0);
+export const total = (rows: FocusRecord[]) =>
+  rows.reduce((sum, row) => sum + row.minutes, 0);
 
 export function durationText(minutes: number): string {
   const hours = Math.floor(minutes / 60);
@@ -94,7 +106,12 @@ export function level(minutes: number, goalMinutes: number): Cell["level"] {
   return ratio < 0.25 ? 1 : ratio < 0.5 ? 2 : ratio < 1 ? 3 : 4;
 }
 // Monday-first weeks, oldest first, ending with the week that holds today.
-export function calendar(records: Records, today: string, goalMinutes: number, weeks = WEEKS): Cell[] {
+export function calendar(
+  records: Records,
+  today: string,
+  goalMinutes: number,
+  weeks = WEEKS,
+): Cell[] {
   const end = utc(today);
   const monday = (new Date(end).getUTCDay() + 6) % 7;
   const start = end - (monday + 7 * (weeks - 1)) * DAY_MS;
@@ -102,7 +119,13 @@ export function calendar(records: Records, today: string, goalMinutes: number, w
     const day = fromUtc(start + i * DAY_MS);
     const rows = records[day] ?? [];
     const minutes = total(rows);
-    return { day, count: rows.length, minutes, level: level(minutes, goalMinutes), future: day > today };
+    return {
+      day,
+      count: rows.length,
+      minutes,
+      level: level(minutes, goalMinutes),
+      future: day > today,
+    };
   });
 }
 // Consecutive days with a completed focus, ending today, or yesterday while
@@ -120,5 +143,8 @@ export function streak(records: Records, today: string): number {
 export function sessions(rows: FocusRecord[]) {
   return [...rows]
     .sort((a, b) => a.completedAt - b.completedAt)
-    .map((row) => ({ time: clockText(row.completedAt, false), minutes: row.minutes }));
+    .map((row) => ({
+      time: clockText(row.completedAt, false),
+      minutes: row.minutes,
+    }));
 }

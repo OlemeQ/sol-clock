@@ -32,6 +32,8 @@ export function parseSntp(output) {
   };
 }
 // Measures only; the result is shown, never applied to the displayed time.
+// One measurement at start, then only when the app asks and the last attempt
+// is old: nothing runs while no window is open.
 export function createOffsetMonitor({
   measure = () =>
     new Promise((resolve, reject) =>
@@ -42,12 +44,16 @@ export function createOffsetMonitor({
         (error, stdout) => (error ? reject(error) : resolve(stdout)),
       ),
     ),
-  intervalMs = 10 * 60_000,
+  maxAgeMs = 10 * 60_000,
+  retryMs = 60_000,
   now = Date.now,
 } = {}) {
   let latest = null,
-    lastError = null;
+    lastError = null,
+    attemptedAt = 0,
+    pending = null;
   async function run() {
+    attemptedAt = now();
     try {
       const parsed = parseSntp(await measure());
       if (!parsed) throw new Error("Unrecognized sntp output");
@@ -57,13 +63,20 @@ export function createOffsetMonitor({
       lastError = { message: String(error?.message ?? error), at: now() };
     }
   }
-  const ready = run();
-  const handle = setInterval(run, intervalMs);
-  handle.unref?.();
+  function measureOnce() {
+    // Concurrent requests share one sntp run.
+    pending ??= run().finally(() => (pending = null));
+    return pending;
+  }
+  const ready = measureOnce();
   return {
     ready,
-    report: () => ({ latest, lastError }),
-    stop: () => clearInterval(handle),
+    async report() {
+      const wait = lastError ? retryMs : maxAgeMs;
+      if (now() - attemptedAt >= wait) await measureOnce();
+      else if (pending) await pending;
+      return { latest, lastError };
+    },
   };
 }
 export async function createStaticServer(directory, offsetMonitor) {
@@ -94,7 +107,7 @@ export async function createStaticServer(directory, offsetMonitor) {
       return;
     }
     if (offsetMonitor && pathname === OFFSET_PATH) {
-      const report = offsetMonitor.report();
+      const report = await offsetMonitor.report();
       const body = JSON.stringify(report);
       res.writeHead(report.latest ? 200 : 503, {
         "Content-Type": "application/json",
@@ -178,7 +191,6 @@ if (
   );
   for (const signal of ["SIGINT", "SIGTERM"])
     process.on(signal, () => {
-      offsetMonitor.stop();
       server.close(() => process.exit(0));
       server.closeAllConnections();
     });

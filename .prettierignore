@@ -1,0 +1,11 @@
+# Generated or recorded files stay byte-for-byte as produced.
+dist/
+node_modules/
+test-results/
+playwright-report/
+.deploy-backups/
+verification/
+package-lock.json
+SHA256SUMS
+# Documents are written by hand.
+*.md

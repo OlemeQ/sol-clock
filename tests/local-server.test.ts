@@ -81,9 +81,11 @@ describe("clock offset report", () => {
         "sntp 4.2.8p10@1.3728-o\n+0.030533 +/- 0.037408 time.apple.com 17.253.114.35\n",
       ),
     ).toEqual({ offsetMs: 31, uncertaintyMs: 37, source: "time.apple.com" });
-    expect(parseSntp("-1.250000 +/- 0.010000 time.apple.com 1.2.3.4")).toEqual(
-      { offsetMs: -1250, uncertaintyMs: 10, source: "time.apple.com" },
-    );
+    expect(parseSntp("-1.250000 +/- 0.010000 time.apple.com 1.2.3.4")).toEqual({
+      offsetMs: -1250,
+      uncertaintyMs: 10,
+      source: "time.apple.com",
+    });
     expect(parseSntp("sntp: no response from time.apple.com")).toBeNull();
   });
   it("serves the latest measurement as uncached JSON and keeps it after a failure", async () => {
@@ -93,7 +95,6 @@ describe("clock offset report", () => {
     ];
     const monitor = createOffsetMonitor({
       measure: async () => outputs.shift()!,
-      intervalMs: 60_000,
       now: () => 1_000,
     });
     await monitor.ready;
@@ -117,9 +118,58 @@ describe("clock offset report", () => {
       });
       expect((await fetch(url, { method: "POST" })).status).toBe(405);
     } finally {
-      monitor.stop();
       await new Promise<void>((resolve) => offsetServer.close(resolve));
     }
+  });
+  it("measures only when asked and the last attempt is old", async () => {
+    let clock = 0,
+      calls = 0;
+    const outputs = [
+      "+0.010000 +/- 0.030000 time.apple.com 1.2.3.4",
+      "+0.020000 +/- 0.030000 time.apple.com 1.2.3.4",
+      "garbage",
+      "+0.040000 +/- 0.030000 time.apple.com 1.2.3.4",
+    ];
+    let release = () => {};
+    const monitor = createOffsetMonitor({
+      measure: async () => {
+        calls++;
+        if (calls === 2)
+          await new Promise<void>((resolve) => (release = resolve));
+        return outputs.shift()!;
+      },
+      maxAgeMs: 600_000,
+      retryMs: 60_000,
+      now: () => clock,
+    });
+    await monitor.ready;
+    expect(calls).toBe(1);
+    // Nothing runs on a timer: a long quiet period costs no measurement.
+    clock = 599_999;
+    expect((await monitor.report()).latest.offsetMs).toBe(10);
+    expect(calls).toBe(1);
+    // Once stale, concurrent requests share one new measurement.
+    clock = 600_000;
+    const both = Promise.all([monitor.report(), monitor.report()]);
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    release();
+    const [a, b] = await both;
+    expect([a.latest.offsetMs, b.latest.offsetMs, calls]).toEqual([20, 20, 2]);
+    // A failure keeps the last value and is retried after retryMs, not maxAgeMs.
+    clock = 1_200_000;
+    expect(await monitor.report()).toMatchObject({
+      latest: { offsetMs: 20 },
+      lastError: { message: "Unrecognized sntp output" },
+    });
+    clock = 1_259_999;
+    await monitor.report();
+    expect(calls).toBe(3);
+    clock = 1_260_000;
+    expect(await monitor.report()).toMatchObject({
+      latest: { offsetMs: 40 },
+      lastError: null,
+    });
+    expect(calls).toBe(4);
   });
   it("answers 503 until a measurement succeeds and 404 without a monitor", async () => {
     const monitor = createOffsetMonitor({
@@ -128,7 +178,6 @@ describe("clock offset report", () => {
       },
     });
     await monitor.ready;
-    monitor.stop();
     const offsetServer = await createStaticServer(join(root, "dist"), monitor);
     await new Promise<void>((resolve) =>
       offsetServer.listen(0, "127.0.0.1", resolve),

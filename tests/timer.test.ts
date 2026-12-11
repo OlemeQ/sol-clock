@@ -81,9 +81,15 @@ describe("elapsed-time Pomodoro", () => {
   it("names why the running time needs confirmation", () => {
     expect(restore(running(), at(60000)).timer.recovery?.reason).toBe("reload");
     const retried = restore(running(), at(60000), "storage");
-    expect(retried.timer.recovery).toEqual({ candidateMs: 60000, reason: "storage" });
+    expect(retried.timer.recovery).toEqual({
+      candidateMs: 60000,
+      reason: "storage",
+    });
     // A timer that is not running is left as it is.
-    const paused = { ...running(), timer: { ...running().timer, status: "paused" as const } };
+    const paused = {
+      ...running(),
+      timer: { ...running().timer, status: "paused" as const },
+    };
     expect(restore(paused, at(60000), "storage")).toBe(paused);
   });
   it("accepts uncertain completion exactly once", () => {
@@ -144,8 +150,12 @@ it("owns its timestamp instead of mutating caller input", () => {
   s.timer.anchor.mono = 12;
   expect(sample.mono).toBe(0);
 });
-it('keeps a running session across Seoul midnight and credits the new day',()=>{
- const wall=Date.parse('2026-11-02T14:10:01Z');let s=start(initialState({wall,mono:0}),{wall,mono:0});
- for(let elapsed=60000;elapsed<=3000000;elapsed+=60000)s=advance(s,{wall:wall+elapsed,mono:elapsed});
- expect(s.records['2026-11-03']).toHaveLength(1);expect(s.records['2026-11-02']).toBeUndefined();expect(s.records['2026-11-03'][0].completedAt).toBe(wall+3000000);
+it("keeps a running session across Seoul midnight and credits the new day", () => {
+  const wall = Date.parse("2026-11-02T14:10:01Z");
+  let s = start(initialState({ wall, mono: 0 }), { wall, mono: 0 });
+  for (let elapsed = 60000; elapsed <= 3000000; elapsed += 60000)
+    s = advance(s, { wall: wall + elapsed, mono: elapsed });
+  expect(s.records["2026-11-03"]).toHaveLength(1);
+  expect(s.records["2026-11-02"]).toBeUndefined();
+  expect(s.records["2026-11-03"][0].completedAt).toBe(wall + 3000000);
 });

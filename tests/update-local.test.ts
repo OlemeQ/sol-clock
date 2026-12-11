@@ -1,5 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import {
+  mkdtemp,
+  mkdir,
+  readFile,
+  readdir,
+  rm,
+  writeFile,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 // @ts-expect-error JavaScript host tooling has no browser TypeScript declarations.
@@ -38,14 +45,26 @@ afterEach(async () => {
   if (root) await rm(root, { recursive: true, force: true });
 });
 
-const at = (minute: number) => new Date(Date.UTC(2026, 11, 11, 3, minute, 0, 0));
+const at = (minute: number) =>
+  new Date(Date.UTC(2026, 11, 11, 3, minute, 0, 0));
 
 describe("updating the installed static files", () => {
   it("installs the build and keeps old hashed assets", async () => {
-    const { record } = await updateLocal({ project, target, origin, now: at(0) });
-    expect(await readFile(join(target, "index.html"), "utf8")).toBe("<h1>new</h1>");
-    expect(await readFile(join(target, "assets", "index-new.js"), "utf8")).toBe("new()");
-    expect(await readFile(join(target, "assets", "index-old.js"), "utf8")).toBe("old()");
+    const { record } = await updateLocal({
+      project,
+      target,
+      origin,
+      now: at(0),
+    });
+    expect(await readFile(join(target, "index.html"), "utf8")).toBe(
+      "<h1>new</h1>",
+    );
+    expect(await readFile(join(target, "assets", "index-new.js"), "utf8")).toBe(
+      "new()",
+    );
+    expect(await readFile(join(target, "assets", "index-old.js"), "utf8")).toBe(
+      "old()",
+    );
     expect(record.files.map((file: { path: string }) => file.path)).toEqual([
       "assets/index-new.js",
       "index.html",
@@ -69,24 +88,43 @@ describe("updating the installed static files", () => {
     expect(saved.checkedAt).toBe("2026-12-11T03:00:00.000Z");
 
     // Each backup holds exactly what was installed before that run.
-    expect(await readFile(join(first.record.backup, "index.html"), "utf8")).toBe("<h1>old</h1>");
-    expect(await readFile(join(second.record.backup, "index.html"), "utf8")).toBe("<h1>new</h1>");
-    expect(await readdir(join(first.record.backup, "assets"))).toEqual(["index-old.js"]);
+    expect(
+      await readFile(join(first.record.backup, "index.html"), "utf8"),
+    ).toBe("<h1>old</h1>");
+    expect(
+      await readFile(join(second.record.backup, "index.html"), "utf8"),
+    ).toBe("<h1>new</h1>");
+    expect(await readdir(join(first.record.backup, "assets"))).toEqual([
+      "index-old.js",
+    ]);
   });
 
   it("keeps only the newest backups", async () => {
     for (let minute = 0; minute < 4; minute++)
-      await updateLocal({ project, target, origin, now: at(minute), keepBackups: 2 });
+      await updateLocal({
+        project,
+        target,
+        origin,
+        now: at(minute),
+        keepBackups: 2,
+      });
     expect((await readdir(join(project, ".deploy-backups"))).sort()).toEqual([
       "2026-12-11T03-02-00-000Z",
       "2026-12-11T03-03-00-000Z",
     ]);
-    expect(await readdir(join(project, "verification", "deploys"))).toHaveLength(4);
+    expect(
+      await readdir(join(project, "verification", "deploys")),
+    ).toHaveLength(4);
   });
 
   it("reports an installed server that differs from the project", async () => {
     await writeFile(join(runtime, "server.mjs"), "// server v1");
-    const { record } = await updateLocal({ project, target, origin, now: at(0) });
+    const { record } = await updateLocal({
+      project,
+      target,
+      origin,
+      now: at(0),
+    });
     expect(record.serverCurrent).toBe(false);
     await rm(join(runtime, "server.mjs"));
     const missing = await updateLocal({ project, target, origin, now: at(1) });
@@ -112,7 +150,9 @@ describe("updating the installed static files", () => {
 
   it("refuses to run without an existing installation", async () => {
     await rm(target, { recursive: true });
-    await expect(updateLocal({ project, target, origin, now: at(0) })).rejects.toThrow();
+    await expect(
+      updateLocal({ project, target, origin, now: at(0) }),
+    ).rejects.toThrow();
     await expect(readdir(join(project, ".deploy-backups"))).rejects.toThrow();
   });
 });

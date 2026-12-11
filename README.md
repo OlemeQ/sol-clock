@@ -61,7 +61,7 @@ launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.local.sol-clo
 
 ### 개발·빌드 갱신
 
-개발 도구 버전은 `package.json`에 정확한 버전으로 고정되어 있습니다(vite 8.3.5, vitest 5.0.5, typescript 7.0.2, @playwright/test 1.64.1, @types/node 26.6.6). 올릴 때는 버전을 직접 바꾸고 테스트를 다시 돌리세요.
+개발 도구 버전은 `package.json`에 정확한 버전으로 고정되어 있습니다(vite 8.3.5, vitest 5.0.5, typescript 7.0.2, @playwright/test 1.64.1, @types/node 26.6.6, prettier 3.10.2). 올릴 때는 버전을 직접 바꾸고 테스트를 다시 돌리세요.
 
 ```sh
 npm ci
@@ -69,6 +69,7 @@ npm run dev                  # 개발 전용; SW 등록 안 함
 npm run build                # 타입 검사 + dist + SW 생성
 npm run service -- install   # 재설치가 필요한 경우에만 사용; 서버를 재시작함
 npm test
+npm run format               # Prettier로 코드 정리(format:check는 검사만)
 npx playwright install webkit chromium
 npm run test:browser          # 프로젝트 dist를 전용 포트 4175로 띄워 검증(설치된 4173 서버와 무관)
 ```
@@ -103,7 +104,7 @@ npm run test:browser          # 프로젝트 dist를 전용 포트 4175로 띄�
 
 저장 실패 시 조작과 완료 확정을 멈추고 재시도 버튼을 표시합니다. 실행 중이던 타이머는 재시도 후 "저장하지 못한 동안 타이머를 멈춰 두었습니다" 확인창으로 그 사이 시간을 포함할지 묻습니다. 잘못된 기존 데이터는 자동 초기화하거나 덮어쓰지 않습니다. Web Locks로 한 창만 쓰기를 허용하며, 다른 창에서는 시계만 표시합니다. Web Locks가 없는 브라우저는 시간만 표시하며 타이머 조작과 저장을 허용하지 않습니다.
 
-표준시 오차 표시: 로컬 서버가 시작 시와 10분마다 macOS 기본 도구 `/usr/bin/sntp -t 5 time.apple.com`을 조회만 하고, 결과를 `/clock-offset`(읽기 전용 JSON)으로 제공합니다. 앱은 5분마다 이 값을 읽어 하단에 `표준시 대비 17ms 늦음 (±39ms)`처럼 표시합니다. **표시 시각은 보정하지 않으며** 시스템 시각도 바꾸지 않습니다. 오차가 ±1초를 넘으면 강조 표시와 함께 macOS 날짜 및 시간 설정을 확인하라는 알림을 한 번 띄웁니다. 서버에 연결할 수 없거나 측정에 실패하면 `표준시 오차 측정 불가`로 표시하고, 30분 넘게 새 측정이 없으면 측정 시점을 함께 표시합니다. 서버 스크립트가 바뀌었으므로 반영에는 `npm run service -- install`이 필요합니다. 검증: [CLOCK-OFFSET-VERIFICATION.md](CLOCK-OFFSET-VERIFICATION.md).
+표준시 오차 표시: 로컬 서버가 macOS 기본 도구 `/usr/bin/sntp -t 5 time.apple.com`으로 조회만 하고, 결과를 `/clock-offset`(읽기 전용 JSON)으로 제공합니다. 서버 시작 때 한 번 재고, 그 뒤에는 앱이 물었을 때 마지막 측정이 10분(실패 뒤에는 1분)보다 오래됐을 때만 다시 잽니다. 앱 창이 없거나 가려져 있으면 아무것도 재지 않습니다. 앱은 창이 보이는 동안 5분마다, 그리고 창으로 돌아올 때 이 값을 읽어(응답 대기 최대 20초) 하단에 `표준시 대비 17ms 늦음 (±39ms)`처럼 표시합니다. **표시 시각은 보정하지 않으며** 시스템 시각도 바꾸지 않습니다. 오차가 ±1초를 넘으면 강조 표시와 함께 macOS 날짜 및 시간 설정을 확인하라는 알림을 한 번 띄웁니다. 서버에 연결할 수 없거나 측정에 실패하면 `표준시 오차 측정 불가`로 표시하고, 30분 넘게 새 측정이 없으면 측정 시점을 함께 표시합니다. 서버 스크립트가 바뀌면 반영에는 `npm run service -- install`이 필요합니다. 검증: [CLOCK-OFFSET-VERIFICATION.md](CLOCK-OFFSET-VERIFICATION.md), 요청 시 측정으로 바꾼 내용은 [SMALL-FIXES-VERIFICATION.md](SMALL-FIXES-VERIFICATION.md).
 
 ## Safari Dock 앱과 오프라인 캐시
 
@@ -147,6 +148,7 @@ scripts/local-service.mjs   macOS 사용자 launchd 설치·시작·종료·재�
 scripts/update-local.mjs    설치된 dist만 갱신 + HTTP 일치 확인(배포마다 기록 따로)
 verification/deploys/      update-local 실행 기록(실행 시각별 JSON)
 .deploy-backups/           update-local 직전 설치본 백업(최근 5개, git·ZIP 제외)
+SMALL-FIXES-VERIFICATION.md 요청 시 오차 측정·숨김 중 조회 중지·Prettier 도입 검증
 STORAGE-RETRY-VERIFICATION.md 저장 재시도 확인창 문구 수정 검증
 RECORDS-VERIFICATION.md    공부 기록 보기·내보내기·가져오기 검증
 MAINTENANCE-VERIFICATION.md 배포 기록 분리·의존성 고정·git 도입 검증

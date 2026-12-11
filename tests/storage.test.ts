@@ -39,7 +39,15 @@ describe("atomic local document", () => {
       expect(decode(JSON.stringify(s)).timer.recovery?.reason).toBe(reason);
     }
     expect(() =>
-      decode(JSON.stringify({ ...s, timer: { ...s.timer, recovery: { candidateMs: 1000, reason: "other" } } })),
+      decode(
+        JSON.stringify({
+          ...s,
+          timer: {
+            ...s.timer,
+            recovery: { candidateMs: 1000, reason: "other" },
+          },
+        }),
+      ),
     ).toThrow();
   });
   it("rejects duplicate record IDs across days", () => {

@@ -1,0 +1,3 @@
+{"latest":{"offsetMs":5,"uncertaintyMs":45,"source":"time.apple.com","measuredAt":1796978870226},"lastError":null}  HTTP 200 0.002240s
+{"latest":{"offsetMs":5,"uncertaintyMs":45,"source":"time.apple.com","measuredAt":1796978870226},"lastError":null}  HTTP 200 0.000664s
+{"latest":{"offsetMs":5,"uncertaintyMs":45,"source":"time.apple.com","measuredAt":1796978870226},"lastError":null}  HTTP 200 0.000664s

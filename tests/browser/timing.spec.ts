@@ -88,27 +88,43 @@ test("a delayed callback recovers to actual elapsed time and reschedules its fra
 });
 // Simulate two milliseconds of synchronous rendering work without real sleeps.
 async function delayOneRender(page: Page, id: string, value: string) {
-  await page.evaluate(({ id, value }) => {
-    const wallNow = Date.now, monoNow = performance.now.bind(performance);
-    let shift = 0, delayed = false;
-    Date.now = () => wallNow() + shift;
-    Object.defineProperty(performance, "now", {
-      configurable: true, value: () => monoNow() + shift,
-    });
-    const descriptor = Object.getOwnPropertyDescriptor(Node.prototype, "textContent")!;
-    Object.defineProperty(Node.prototype, "textContent", {
-      ...descriptor,
-      set: function (this: Node, text: string | null) {
-        if (!delayed && this instanceof HTMLElement && this.id === id && text === value) {
-          shift = 2;
-          delayed = true;
-        }
-        descriptor.set!.call(this, text);
-      },
-    });
-  }, { id, value });
+  await page.evaluate(
+    ({ id, value }) => {
+      const wallNow = Date.now,
+        monoNow = performance.now.bind(performance);
+      let shift = 0,
+        delayed = false;
+      Date.now = () => wallNow() + shift;
+      Object.defineProperty(performance, "now", {
+        configurable: true,
+        value: () => monoNow() + shift,
+      });
+      const descriptor = Object.getOwnPropertyDescriptor(
+        Node.prototype,
+        "textContent",
+      )!;
+      Object.defineProperty(Node.prototype, "textContent", {
+        ...descriptor,
+        set: function (this: Node, text: string | null) {
+          if (
+            !delayed &&
+            this instanceof HTMLElement &&
+            this.id === id &&
+            text === value
+          ) {
+            shift = 2;
+            delayed = true;
+          }
+          descriptor.set!.call(this, text);
+        },
+      });
+    },
+    { id, value },
+  );
 }
-test("render work crossing the elapsed boundary catches up instead of skipping a countdown second", async ({ page }) => {
+test("render work crossing the elapsed boundary catches up instead of skipping a countdown second", async ({
+  page,
+}) => {
   await setup(page, 1);
   await delayOneRender(page, "clock", "18:48:11");
   await page.locator("#toggle-timer").click();
@@ -117,7 +133,9 @@ test("render work crossing the elapsed boundary catches up instead of skipping a
   await page.clock.runFor(1);
   await expect(page.locator("#countdown")).toHaveText("49:59");
 });
-test("render work crossing a wall boundary catches the clock up without waiting another second", async ({ page }) => {
+test("render work crossing a wall boundary catches the clock up without waiting another second", async ({
+  page,
+}) => {
   await setup(page, 999);
   await delayOneRender(page, "countdown", "49:59");
   await page.locator("#toggle-timer").click();

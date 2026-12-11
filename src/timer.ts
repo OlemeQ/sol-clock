@@ -65,7 +65,12 @@ export function initialState(now: Sample): State {
     records: {},
   };
 }
-function complete(state: State, now: Sample, completedAt: number, automatic = false): State {
+function complete(
+  state: State,
+  now: Sample,
+  completedAt: number,
+  automatic = false,
+): State {
   const records = { ...state.records };
   const t = state.timer;
   if (
@@ -81,8 +86,10 @@ function complete(state: State, now: Sample, completedAt: number, automatic = fa
   return {
     ...state,
     records,
-    timer: { ...newTimer(t.phase === "focus" ? "break" : "focus", state.settings, now),
-      status: automatic ? "running" : "ready" },
+    timer: {
+      ...newTimer(t.phase === "focus" ? "break" : "focus", state.settings, now),
+      status: automatic ? "running" : "ready",
+    },
   };
 }
 export function advance(state: State, now: Sample): State {
@@ -111,7 +118,12 @@ export function advance(state: State, now: Sample): State {
   if (elapsedMs >= t.durationMs) {
     const overflow = elapsedMs - t.durationMs;
     const boundary = { wall: now.wall - overflow, mono: now.mono - overflow };
-    const next = complete(state, boundary, boundary.wall, state.settings.autoCycle);
+    const next = complete(
+      state,
+      boundary,
+      boundary.wall,
+      state.settings.autoCycle,
+    );
     // Carry callback lateness into the next segment, without shifting its deadline.
     return next.timer.status === "running" ? advance(next, now) : next;
   }

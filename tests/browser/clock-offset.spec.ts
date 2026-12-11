@@ -64,6 +64,47 @@ test("reports an unreachable server as unavailable", async ({ page }) => {
     "표준시 오차 측정 불가",
   );
 });
+test("asks for the offset only while the window is visible", async ({
+  page,
+}) => {
+  let requests = 0;
+  await page.route("**/clock-offset", (route) => {
+    requests++;
+    return route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({
+        latest: {
+          offsetMs: 5,
+          uncertaintyMs: 30,
+          source: "time.apple.com",
+          measuredAt: now.getTime(),
+        },
+        lastError: null,
+      }),
+    });
+  });
+  await page.addInitScript(() => {
+    const w = window as unknown as { pageHidden: boolean };
+    w.pageHidden = false;
+    Object.defineProperty(document, "hidden", { get: () => w.pageHidden });
+  });
+  await page.goto("/");
+  await expect(page.locator("#clock-offset")).toContainText("5ms");
+  expect(requests).toBe(1);
+  await page.evaluate(() => {
+    (window as unknown as { pageHidden: boolean }).pageHidden = true;
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await page.clock.runFor(16 * 60_000);
+  expect(requests).toBe(1);
+  await page.evaluate(() => {
+    (window as unknown as { pageHidden: boolean }).pageHidden = false;
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await expect.poll(() => requests).toBe(2);
+  await page.clock.runFor(5 * 60_000);
+  await expect.poll(() => requests).toBe(3);
+});
 test("stays hidden on servers without the monitor", async ({ page }) => {
   await page.goto("http://127.0.0.1:4174/sol/");
   await expect(page.locator("#clock")).toHaveText("12:00:00");

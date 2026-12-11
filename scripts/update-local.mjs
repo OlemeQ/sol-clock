@@ -35,7 +35,8 @@ async function files(dir, relative = "") {
   const found = [];
   for (const item of await readdir(dir, { withFileTypes: true })) {
     const path = join(relative, item.name);
-    if (item.isDirectory()) found.push(...(await files(join(dir, item.name), path)));
+    if (item.isDirectory())
+      found.push(...(await files(join(dir, item.name), path)));
     else found.push(path);
   }
   return found.sort();
@@ -56,7 +57,11 @@ export async function updateLocal({
   const backups = join(project, ".deploy-backups");
   const backup = join(backups, stamp);
   await mkdir(backups, { recursive: true });
-  await cp(target, backup, { recursive: true, errorOnExist: true, force: false });
+  await cp(target, backup, {
+    recursive: true,
+    errorOnExist: true,
+    force: false,
+  });
   const kept = (await readdir(backups, { withFileTypes: true }))
     .filter((item) => item.isDirectory())
     .map((item) => item.name)
@@ -73,7 +78,10 @@ export async function updateLocal({
   // The entry points go last, each swapped in whole, so no document sees an
   // index.html or service worker that refers to assets not yet copied.
   for (const file of ["index.html", "sw.js"]) {
-    await writeFile(join(target, file + ".update"), await readFile(join(source, file)));
+    await writeFile(
+      join(target, file + ".update"),
+      await readFile(join(source, file)),
+    );
     await rename(join(target, file + ".update"), join(target, file));
   }
 
@@ -106,7 +114,9 @@ export async function updateLocal({
   const records = join(project, "verification", "deploys");
   const recordPath = join(records, stamp + ".json");
   await mkdir(records, { recursive: true });
-  await writeFile(recordPath, JSON.stringify(record, null, 2) + "\n", { flag: "wx" });
+  await writeFile(recordPath, JSON.stringify(record, null, 2) + "\n", {
+    flag: "wx",
+  });
   return { record, recordPath };
 }
 
@@ -115,7 +125,13 @@ if (
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
   const project = fileURLToPath(new URL("../", import.meta.url));
-  const target = join(homedir(), "Library", "Application Support", "Sol Clock", "dist");
+  const target = join(
+    homedir(),
+    "Library",
+    "Application Support",
+    "Sol Clock",
+    "dist",
+  );
   try {
     const { record, recordPath } = await updateLocal({ project, target });
     console.log(

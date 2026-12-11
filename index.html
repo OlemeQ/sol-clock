@@ -122,18 +122,20 @@
         <details id="history">
           <summary>일별 기록</summary>
           <div id="history-rows"></div>
-          <button type="button" id="history-more" class="link">달력으로 보기 · 내보내기</button>
+          <button type="button" id="history-more" class="link">
+            달력으로 보기 · 내보내기
+          </button>
         </details>
       </section>
     </main>
     <footer class="chrome">
       <div id="footer-time">
-        <span class="tiny-dot"></span><span id="footer-clock">시스템 시각 · Asia/Seoul</span
+        <span class="tiny-dot"></span
+        ><span id="footer-clock">시스템 시각 · Asia/Seoul</span
         ><span id="clock-offset" hidden></span>
       </div>
       <span id="shortcut-hint"
-        ><kbd>Space</kbd> 시작·정지
-        <kbd>F</kbd> 전체화면</span
+        ><kbd>Space</kbd> 시작·정지 <kbd>F</kbd> 전체화면</span
       ><span id="offline-status">오프라인 준비 중</span>
     </footer>
     <div id="notice" role="status" aria-live="polite" hidden>
@@ -196,10 +198,16 @@
         ><label class="setting-row"
           >종료 알림음<input name="sound" type="checkbox" role="switch"
         /></label>
-        <label class="setting-row">자동 순환<input name="autoCycle" type="checkbox" role="switch" /></label>
-        <div class="setting-row"><button type="button" id="preview-focus">집중 종료 미리 듣기</button><button type="button" id="preview-break">휴식 종료 미리 듣기</button></div>
+        <label class="setting-row"
+          >자동 순환<input name="autoCycle" type="checkbox" role="switch"
+        /></label>
+        <div class="setting-row">
+          <button type="button" id="preview-focus">집중 종료 미리 듣기</button
+          ><button type="button" id="preview-break">휴식 종료 미리 듣기</button>
+        </div>
         <p class="helper">
-          자동 순환은 현재 구간 종료 시 적용됩니다. 잠자기·재실행 복구 후에는 다음 구간을 직접 시작하세요.
+          자동 순환은 현재 구간 종료 시 적용됩니다. 잠자기·재실행 복구 후에는
+          다음 구간을 직접 시작하세요.
         </p>
         <p class="helper">
           진행 중인 구간의 길이는 유지됩니다. 변경한 시간은 다음 구간부터
@@ -218,14 +226,28 @@
           <p class="eyebrow">STUDY LOG</p>
           <h1 id="records-title">공부 기록 · 최근 12주</h1>
         </div>
-        <button type="button" class="close" id="records-close" aria-label="공부 기록 닫기">
+        <button
+          type="button"
+          class="close"
+          id="records-close"
+          aria-label="공부 기록 닫기"
+        >
           ×
         </button>
       </div>
       <div class="records-stats">
-        <div><p class="eyebrow">집중 시간</p><strong id="records-total">0분</strong></div>
-        <div><p class="eyebrow">공부한 날</p><strong id="records-days">0일</strong></div>
-        <div><p class="eyebrow">연속</p><strong id="records-streak">0일</strong></div>
+        <div>
+          <p class="eyebrow">집중 시간</p>
+          <strong id="records-total">0분</strong>
+        </div>
+        <div>
+          <p class="eyebrow">공부한 날</p>
+          <strong id="records-days">0일</strong>
+        </div>
+        <div>
+          <p class="eyebrow">연속</p>
+          <strong id="records-streak">0일</strong>
+        </div>
       </div>
       <div id="records-grid" aria-label="최근 12주 날짜별 집중 시간"></div>
       <p class="records-legend helper">
@@ -233,15 +255,27 @@
       </p>
       <h2 id="records-day-title"></h2>
       <ul id="records-day"></ul>
-      <p id="records-status" class="helper" role="status" aria-live="polite"></p>
+      <p
+        id="records-status"
+        class="helper"
+        role="status"
+        aria-live="polite"
+      ></p>
       <div class="dialog-actions">
         <button type="button" id="records-import">기록 가져오기</button
-        ><button type="button" id="records-export" class="primary">기록 내보내기</button>
+        ><button type="button" id="records-export" class="primary">
+          기록 내보내기
+        </button>
       </div>
-      <input type="file" id="records-file" accept=".json,application/json" hidden />
+      <input
+        type="file"
+        id="records-file"
+        accept=".json,application/json"
+        hidden
+      />
       <p class="helper">
-        내보낸 JSON 파일은 다른 브라우저나 새로 만든 Dock 앱에서 가져올 수 있습니다.
-        가져오기는 기록을 더하기만 하며, 이미 있는 기록은 건너뜁니다.
+        내보낸 JSON 파일은 다른 브라우저나 새로 만든 Dock 앱에서 가져올 수
+        있습니다. 가져오기는 기록을 더하기만 하며, 이미 있는 기록은 건너뜁니다.
       </p>
     </dialog>
     <dialog id="recovery" aria-labelledby="recovery-title">

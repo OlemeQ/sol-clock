@@ -53,6 +53,8 @@ describe("clock offset display", () => {
       lastError: null,
     });
     expect(parseReport("<html>")).toBeNull();
-    expect(parseReport({ latest: { offsetMs: "x" }, lastError: null })).toBeNull();
+    expect(
+      parseReport({ latest: { offsetMs: "x" }, lastError: null }),
+    ).toBeNull();
   });
 });
