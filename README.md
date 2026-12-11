@@ -152,6 +152,8 @@ scripts/local-server.mjs    127.0.0.1 전용 정적 파일 서버 + sntp 오차 
 scripts/local-service.mjs   macOS 사용자 launchd 설치·시작·종료·재시작
 scripts/update-local.mjs    설치된 dist만 갱신 + HTTP 일치 확인(배포마다 기록 따로)
 scripts/redact-paths.mjs    검증 기록의 이 Mac 절대경로를 상대경로·~로 바꿈
+AGENTS.md                  AI 코딩 도구용 안내(명령·지켜야 할 규칙)
+README.en.md               영어 요약 README
 verification/deploys/      update-local 실행 기록(실행 시각별 JSON)
 .deploy-backups/           update-local 직전 설치본 백업(최근 5개, git·ZIP 제외)
 SMALL-FIXES-VERIFICATION.md 요청 시 오차 측정·숨김 중 조회 중지·Prettier 도입 검증

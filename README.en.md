@@ -4,7 +4,7 @@
 
 A fullscreen digital clock and Pomodoro timer for macOS Safari, built with TypeScript, Vite, HTML and CSS. It runs from a small local server on your Mac and needs no internet connection, external time API or backend.
 
-> **Note:** The interface is in Korean only, and the clock always shows Seoul time (Asia/Seoul). The Korean [README.md](README.md) is the full documentation; this page is a summary.
+> **Note:** The interface is in Korean only, and the clock always shows Seoul time (Asia/Seoul). The Korean [README.md](README.md) is the full documentation; this page is a summary. The Korean README reads well through a browser translator or an AI assistant.
 
 ## Features
 
@@ -62,6 +62,10 @@ npm run format:check  # Prettier check
 ```
 
 To update an installed copy after a build without restarting the server: `node scripts/update-local.mjs`. If the server script itself changed, run `npm run service -- install` again.
+
+## Working with an AI agent
+
+AI coding agents can set up and change this project by following [AGENTS.md](AGENTS.md), which lists the commands and the rules that are easy to break.
 
 ## License
 
