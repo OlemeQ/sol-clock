@@ -51,6 +51,28 @@
 - `.gitignore`: 기존 `node_modules/`, `dist/`, `playwright-report/`, `test-results/`에 `.deploy-backups/`, `.DS_Store`를 더했다.
 - `dist/`는 git에는 넣지 않는다(빌드로 다시 만든다). ZIP에는 지금처럼 빌드된 `dist`를 넣는다.
 
+## 4. 브라우저 테스트가 설치된 빌드를 시험하던 문제 (추가, 같은 날)
+
+### 현상
+
+- `playwright.config.ts`는 `npm start`(포트 4173)를 `reuseExistingServer: !CI`로 띄웠다.
+- 4173은 LaunchAgent 서버가 늘 쓰는 포트이고, 그 서버는 `~/Library/Application Support/Sol Clock/dist`(설치본)를 내보낸다.
+- 그래서 서비스가 떠 있는 Mac에서 `npm run test:browser`를 돌리면 Playwright가 그 서버를 그대로 재사용해, 프로젝트 빌드가 아니라 **설치본**을 시험했다. 새 코드가 틀려도 설치본이 정상이면 통과할 수 있었다.
+- 그동안 통과 결과가 맞았던 것은 시험 직전에 설치본을 프로젝트 빌드와 같게 맞춰 두었거나, 별도 설정(`playwright.autocycle.config.ts`, 포트 4175)을 썼기 때문이다.
+
+### 수정 (`playwright.config.ts`)
+
+- 시험용 정적 서버를 전용 포트 4175에서 `node scripts/local-server.mjs --root dist --port 4175`로 띄운다. 프로젝트의 `dist`를 내보낸다.
+- 이 서버는 `reuseExistingServer: false`다. 4175에 다른 것이 떠 있으면 재사용하지 않고 실패한다.
+- 같은 일을 하던 `playwright.autocycle.config.ts`는 필요 없어져 지웠다.
+- 하위 경로 검증용 `vite preview`(4174)는 원래 프로젝트 빌드를 내보내므로 그대로 두었다.
+
+### 확인 (`verification/test-config/`)
+
+- LaunchAgent 서버(PID 5973, 4173)가 떠 있는 상태에서 `npm run test:browser`: 104개 통과, 종료 코드 0(`browser.log`). 실행 후 4173 서버 PID는 그대로이고 4175는 비워졌다.
+- 프로젝트 빌드를 시험한다는 증거(`project-build-probe.log`): 프로젝트 `dist/index.html`에서만 기록 버튼 ID를 일부러 바꾸고 기록 테스트를 돌리자 3개가 모두 실패했다. 설치본은 그대로였다. 다시 빌드한 뒤 3개 통과, 설치본과 프로젝트 빌드가 같음을 확인했다.
+- 변경 파일: `playwright.config.ts`, `playwright.autocycle.config.ts`(삭제), `README.md`(테스트 명령 설명).
+
 ## 변경 파일
 
 - 소스: `scripts/update-local.mjs`

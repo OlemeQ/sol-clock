@@ -47,7 +47,7 @@ Safari의 "Dock에 추가" 앱은 Safari와 웹사이트 데이터를 공유하�
 
 ## 알게 된 점
 
-- 기본 `npm run test:browser`(`playwright.config.ts`)는 포트 4173 서버를 `reuseExistingServer`로 재사용한다. LaunchAgent 서버가 떠 있으면 프로젝트 빌드가 아니라 **설치된** `dist`를 시험하게 된다. 이번에는 4175 설정으로 돌려 피했고, 기본 설정은 바꾸지 않았다.
+- 기본 `npm run test:browser`(`playwright.config.ts`)는 포트 4173 서버를 `reuseExistingServer`로 재사용한다. LaunchAgent 서버가 떠 있으면 프로젝트 빌드가 아니라 **설치된** `dist`를 시험하게 된다. 이번에는 4175 설정으로 돌려 피했다. 이후 기본 설정을 고쳤다(`MAINTENANCE-VERIFICATION.md` 4절).
 
 ## 미검증
 

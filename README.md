@@ -70,7 +70,7 @@ npm run build                # 타입 검사 + dist + SW 생성
 npm run service -- install   # 재설치가 필요한 경우에만 사용; 서버를 재시작함
 npm test
 npx playwright install webkit chromium
-npm run test:browser          # 프로덕션 정적 서버 및 하위 경로 검증
+npm run test:browser          # 프로젝트 dist를 전용 포트 4175로 띄워 검증(설치된 4173 서버와 무관)
 ```
 
 이미 설치된 서버의 화면만 갱신할 때는 서비스 재설치가 필요 없습니다. 이번 업데이트는 `dist`의 새 자산 → `index.html` → `sw.js` 순서로 파일을 원자적으로 교체했고 기존 해시 자산을 남겨 열려 있던 페이지도 계속 실행되게 했습니다. 서버·LaunchAgent는 그대로 유지했습니다. 반영 후 진행 중인 타이머가 없을 때 Dock 앱을 완전히 종료하고 다시 여세요. 최신 검증 범위는 [UNIFIED-VERIFICATION.md](UNIFIED-VERIFICATION.md)를 참고하세요.

@@ -1,0 +1,100 @@
+npm notice run sol-clock@1.0.0 npx
+npm notice run 'playwright' test tests/browser/records.spec.ts --project webkit --timeout 5000
+[WebServer] npm notice run sol-clock@1.0.0 preview
+[WebServer] npm notice run vite preview --host 127.0.0.1 --port 4174 --strictPort --base /sol/
+
+Running 3 tests using 1 worker
+
+  ✘  1 [webkit] › tests/browser/records.spec.ts:29:1 › shows twelve weeks of study and the sessions of a chosen day (5.0s)
+  ✘  2 [webkit] › tests/browser/records.spec.ts:60:1 › exports the records as a JSON file (5.0s)
+  ✘  3 [webkit] › tests/browser/records.spec.ts:72:1 › imports only new records and rejects other files (5.0s)
+
+
+  1) [webkit] › tests/browser/records.spec.ts:29:1 › shows twelve weeks of study and the sessions of a chosen day 
+
+    Test timeout of 5000ms exceeded.
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator: locator('#records-open')
+    Expected: enabled
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeEnabled" locator('#records-open') with timeout 5000ms
+      - waiting for locator('#records-open')
+      - Test timeout of 5000ms exceeded.
+
+
+      22 |   );
+      23 |   await page.goto("/");
+    > 24 |   await expect(page.locator("#records-open")).toBeEnabled();
+         |                                               ^
+      25 | }
+      26 | const stored = (page: Page) =>
+      27 |   page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).records, STORAGE_KEY);
+        at open (tests/browser/records.spec.ts:24:47)
+        at tests/browser/records.spec.ts:30:3
+
+    Error Context: test-results/records-shows-twelve-weeks-85730-he-sessions-of-a-chosen-day-webkit/error-context.md
+
+  2) [webkit] › tests/browser/records.spec.ts:60:1 › exports the records as a JSON file ────────────
+
+    Test timeout of 5000ms exceeded.
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator: locator('#records-open')
+    Expected: enabled
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeEnabled" locator('#records-open') with timeout 5000ms
+      - waiting for locator('#records-open')
+      - Test timeout of 5000ms exceeded.
+
+
+      22 |   );
+      23 |   await page.goto("/");
+    > 24 |   await expect(page.locator("#records-open")).toBeEnabled();
+         |                                               ^
+      25 | }
+      26 | const stored = (page: Page) =>
+      27 |   page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).records, STORAGE_KEY);
+        at open (tests/browser/records.spec.ts:24:47)
+        at tests/browser/records.spec.ts:61:3
+
+    Error Context: test-results/records-exports-the-records-as-a-JSON-file-webkit/error-context.md
+
+  3) [webkit] › tests/browser/records.spec.ts:72:1 › imports only new records and rejects other files 
+
+    Test timeout of 5000ms exceeded.
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator: locator('#records-open')
+    Expected: enabled
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeEnabled" locator('#records-open') with timeout 5000ms
+      - waiting for locator('#records-open')
+      - Test timeout of 5000ms exceeded.
+
+
+      22 |   );
+      23 |   await page.goto("/");
+    > 24 |   await expect(page.locator("#records-open")).toBeEnabled();
+         |                                               ^
+      25 | }
+      26 | const stored = (page: Page) =>
+      27 |   page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).records, STORAGE_KEY);
+        at open (tests/browser/records.spec.ts:24:47)
+        at tests/browser/records.spec.ts:73:3
+
+    Error Context: test-results/records-imports-only-new-records-and-rejects-other-files-webkit/error-context.md
+
+  3 failed
+    [webkit] › tests/browser/records.spec.ts:29:1 › shows twelve weeks of study and the sessions of a chosen day 
+    [webkit] › tests/browser/records.spec.ts:60:1 › exports the records as a JSON file ─────────────
+    [webkit] › tests/browser/records.spec.ts:72:1 › imports only new records and rejects other files 
