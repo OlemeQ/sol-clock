@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  backupStatus,
   calendar,
   dayLabel,
   durationText,
@@ -142,5 +143,39 @@ describe("study history view", () => {
       { time: "11:00", minutes: 50 },
       { time: "13:00", minutes: 25 },
     ]);
+  });
+});
+
+describe("backup reminder", () => {
+  const now = at("2026-12-11T03:00:00Z"); // 12:00 in Seoul
+  it("asks for a first export only when there is something to keep", () => {
+    expect(backupStatus(undefined, now, false)).toEqual({
+      text: "",
+      due: false,
+    });
+    expect(backupStatus(undefined, now, true)).toMatchObject({ due: true });
+    expect(backupStatus(undefined, now, true).text).toContain(
+      "내보낸 적이 없습니다",
+    );
+  });
+  it("counts Seoul days since the last export and is due after a week", () => {
+    expect(backupStatus(at("2026-12-10T16:00:00Z"), now, true)).toEqual({
+      text: "마지막 백업: 오늘",
+      due: false,
+    });
+    // 23:00 on the 10th in Seoul is the previous day, though under a day ago.
+    expect(backupStatus(at("2026-12-10T14:00:00Z"), now, true).text).toBe(
+      "마지막 백업: 1일 전",
+    );
+    expect(backupStatus(at("2026-12-05T03:00:00Z"), now, true)).toMatchObject({
+      due: false,
+    });
+    expect(backupStatus(at("2026-12-04T03:00:00Z"), now, true)).toEqual({
+      text: "마지막 백업: 7일 전. 다시 내보내 두세요.",
+      due: true,
+    });
+    expect(backupStatus(at("2026-12-04T03:00:00Z"), now, false).due).toBe(
+      false,
+    );
   });
 });

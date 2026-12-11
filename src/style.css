@@ -453,7 +453,7 @@ button.link:hover {
 }
 .records-stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 12px;
   margin-bottom: 20px;
 }
@@ -463,6 +463,7 @@ button.link:hover {
 .records-stats strong {
   font-size: 20px;
   font-weight: 500;
+  word-break: keep-all;
 }
 #records-grid {
   width: min(100%, 400px);
@@ -490,6 +491,7 @@ button.link:hover {
 }
 #records-grid button[data-level="4"] {
   background: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--fg);
 }
 #records-grid button[data-future] {
   visibility: hidden;
@@ -522,6 +524,26 @@ button.link:hover {
 }
 #records-day li.empty {
   color: var(--muted);
+}
+#records-backup:empty {
+  display: none;
+}
+#records-backup.due {
+  color: var(--fg);
+  font-weight: 600;
+}
+#records-open {
+  position: relative;
+}
+#records-open.due::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 #records-status:empty {
   display: none;

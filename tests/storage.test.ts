@@ -50,6 +50,14 @@ describe("atomic local document", () => {
       ),
     ).toThrow();
   });
+  it("keeps the last export time and rejects a malformed one", () => {
+    const s = { ...fresh(), lastExportAt: now.wall };
+    expect(decode(JSON.stringify(s)).lastExportAt).toBe(now.wall);
+    expect(decode(JSON.stringify(fresh())).lastExportAt).toBeUndefined();
+    expect(() =>
+      decode(JSON.stringify({ ...s, lastExportAt: "yesterday" })),
+    ).toThrow();
+  });
   it("rejects duplicate record IDs across days", () => {
     const s = fresh();
     s.records["2026-11-02"] = [

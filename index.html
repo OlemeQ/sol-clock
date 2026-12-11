@@ -245,13 +245,18 @@
           <strong id="records-days">0일</strong>
         </div>
         <div>
+          <p class="eyebrow">목표 달성</p>
+          <strong id="records-goal-days">0일</strong>
+        </div>
+        <div>
           <p class="eyebrow">연속</p>
           <strong id="records-streak">0일</strong>
         </div>
       </div>
       <div id="records-grid" aria-label="최근 12주 날짜별 집중 시간"></div>
       <p class="records-legend helper">
-        월→일 순서, 왼쪽이 오래된 주. 색이 진할수록 하루 목표에 가깝습니다.
+        월→일 순서, 왼쪽이 오래된 주. 색이 진할수록 하루 목표에 가깝고, 테두리가
+        있는 칸은 목표를 채운 날입니다.
       </p>
       <h2 id="records-day-title"></h2>
       <ul id="records-day"></ul>
@@ -261,6 +266,7 @@
         role="status"
         aria-live="polite"
       ></p>
+      <p id="records-backup" class="helper"></p>
       <div class="dialog-actions">
         <button type="button" id="records-import">기록 가져오기</button
         ><button type="button" id="records-export" class="primary">

@@ -59,6 +59,7 @@ export function decode(raw: string): State {
       return invalid();
   } else if (t.recovery !== null) return invalid();
   if (!decodeRecords(v.records)) return invalid();
+  if (v.lastExportAt !== undefined && !number(v.lastExportAt)) return invalid();
   return { ...v, settings: { ...s, autoCycle: s.autoCycle ?? true } } as State;
 }
 // Completed focus records by Seoul day. Shared by the stored document and

@@ -21,6 +21,27 @@ export function exportText(records: Records, now: number): string {
     2,
   );
 }
+export const BACKUP_DAYS = 7;
+// Records live only in this browser's storage; remind to export them.
+export function backupStatus(
+  lastExportAt: number | undefined,
+  now: number,
+  hasRecords: boolean,
+): { text: string; due: boolean } {
+  if (lastExportAt === undefined)
+    return hasRecords
+      ? {
+          text: "아직 기록을 내보낸 적이 없습니다. 한 번 내보내 백업해 두세요.",
+          due: true,
+        }
+      : { text: "", due: false };
+  const days = Math.max(0, dayNumber(now) - dayNumber(lastExportAt));
+  const when = days === 0 ? "오늘" : `${days}일 전`;
+  return days >= BACKUP_DAYS
+    ? { text: `마지막 백업: ${when}. 다시 내보내 두세요.`, due: hasRecords }
+    : { text: `마지막 백업: ${when}`, due: false };
+}
+const dayNumber = (ms: number) => Math.floor(utc(dayKey(ms)) / DAY_MS);
 export function exportFileName(now: number): string {
   return `sol-clock-records-${dayKey(now)}.json`;
 }

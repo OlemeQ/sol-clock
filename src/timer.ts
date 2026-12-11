@@ -30,6 +30,8 @@ export type State = {
   mode: "clock" | "pomodoro";
   timer: Timer;
   records: Record<string, FocusRecord[]>;
+  // When the records were last exported; absent until the first export.
+  lastExportAt?: number;
 };
 export const defaultSettings: Settings = {
   focusMinutes: 50,

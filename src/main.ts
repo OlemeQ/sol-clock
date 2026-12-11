@@ -22,6 +22,7 @@ import { load, save } from "./storage";
 import { createChimes } from "./sound";
 import { offsetView, parseReport, type OffsetReport } from "./offset";
 import {
+  backupStatus,
   calendar,
   dayLabel,
   durationText,
@@ -89,6 +90,16 @@ function commit(next: State) {
   }
 }
 function afterTransition(previous: State) {
+  const messages: string[] = [];
+  // A completed focus (not an import) that fills today's goal is announced once.
+  const today = dayKey(Date.now());
+  const goal = state.settings.goal * state.settings.focusMinutes;
+  if (
+    previous.timer.id !== state.timer.id &&
+    total(previous.records[today] ?? []) < goal &&
+    total(state.records[today] ?? []) >= goal
+  )
+    messages.push(`오늘 목표 ${durationText(goal)}을 채웠습니다.`);
   if (
     previous.timer.id !== state.timer.id &&
     previous.timer.status === "running" &&
@@ -98,7 +109,7 @@ function afterTransition(previous: State) {
       state.timer.status === "paused")
   ) {
     const automatic = state.timer.status === "running";
-    showNotice(
+    messages.push(
       state.timer.phase === "break"
         ? automatic
           ? "집중을 마쳤습니다. 휴식 중입니다."
@@ -111,6 +122,7 @@ function afterTransition(previous: State) {
     if (state.settings.sound)
       void chimes.play(state.timer.phase === "break" ? "focus" : "break");
   }
+  if (messages.length) showNotice(messages.join(" "));
 }
 function tick() {
   const now = sample();
@@ -222,6 +234,14 @@ function render(now = Date.now()) {
     "#reset-timer",
   ])
     $<HTMLButtonElement>(id).disabled = disabled;
+  syncWakeLock();
+  const backupDue =
+    !disabled && backupStatus(state.lastExportAt, now, hasRecords()).due;
+  $("#records-open").classList.toggle("due", backupDue);
+  $("#records-open").setAttribute(
+    "aria-label",
+    backupDue ? "공부 기록 열기 (백업 필요)" : "공부 기록 열기",
+  );
   if (t.status === "recovery" && writable && !storageFailed && !recovery.open) {
     settings.close();
     resetDialog.close();
@@ -289,6 +309,43 @@ function openSettings() {
   settings.showModal();
   reveal();
 }
+// Keep the screen on while a timer runs in a visible window. The browser
+// drops the lock when the window is hidden; it is asked for again on return.
+let wakeLock: WakeLockSentinel | null = null,
+  wakePending = false,
+  wakeRetryAt = 0;
+function syncWakeLock() {
+  const wanted =
+    writable &&
+    !storageFailed &&
+    state.timer.status === "running" &&
+    !document.hidden;
+  if (!wanted) {
+    const lock = wakeLock;
+    wakeLock = null;
+    void lock?.release().catch(() => {});
+    return;
+  }
+  if (wakeLock || wakePending || !("wakeLock" in navigator)) return;
+  if (performance.now() < wakeRetryAt) return;
+  wakePending = true;
+  navigator.wakeLock
+    .request("screen")
+    .then((lock) => {
+      wakeLock = lock;
+      lock.addEventListener("release", () => {
+        if (wakeLock === lock) wakeLock = null;
+      });
+    })
+    // Refused (unsupported page state or power settings): try again later.
+    .catch(() => (wakeRetryAt = performance.now() + 60_000))
+    .finally(() => {
+      wakePending = false;
+      syncWakeLock();
+    });
+}
+const hasRecords = () =>
+  Object.values(state.records).some((rows) => rows.length > 0);
 function renderRecords() {
   const now = Date.now();
   const today = dayKey(now);
@@ -300,7 +357,12 @@ function renderRecords() {
     active.reduce((sum, c) => sum + c.minutes, 0),
   );
   $("#records-days").textContent = `${active.length}일`;
+  $("#records-goal-days").textContent =
+    `${cells.filter((cell) => cell.level === 4).length}일`;
   $("#records-streak").textContent = `${streak(records, today)}일`;
+  const backup = backupStatus(state.lastExportAt, now, hasRecords());
+  $("#records-backup").textContent = backup.text;
+  $("#records-backup").classList.toggle("due", backup.due);
   const grid = document.createDocumentFragment();
   for (const cell of cells) {
     const button = document.createElement("button");
@@ -358,6 +420,8 @@ function exportRecords() {
   link.download = exportFileName(now);
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  commit({ ...advance(state, sample()), lastExportAt: now });
+  renderRecords();
   const count = Object.values(state.records).reduce(
     (sum, rows) => sum + rows.length,
     0,
@@ -555,9 +619,11 @@ function checkpoint() {
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) checkpoint();
   else {
+    wakeRetryAt = 0;
     tick();
     reveal();
   }
+  syncWakeLock();
 });
 window.addEventListener("focus", () => {
   tick();
