@@ -92,6 +92,13 @@ GitHub 비공개 저장소에 올린 뒤, 기록 파일에 이 Mac의 절대경�
 - `LICENSE`(MIT)를 추가하고 `package.json`에 `"license": "MIT"`를 적었다. 의존성은 모두 MIT 또는 Apache-2.0이다.
 - 점검 결과: 커밋 전체에서 절대경로·사용자 이름·컴퓨터 이름·이메일·토큰 0건, 커밋 작성자는 GitHub noreply 주소만 사용, 이미지 메타데이터는 해상도 정보뿐, 파일에 나오는 IP는 `time.apple.com`의 공개 주소뿐이다.
 
+## 7. 공개 저장소 정리 (추가, 같은 날)
+
+- 검증 문서 12개(`*-VERIFICATION.md`)를 저장소 맨 위에서 `docs/`로 옮겼다. 증거 파일은 그대로 `verification/`에 있다. README·AGENTS.md의 참조를 고쳤고, 저장소 안 Markdown 상대 링크를 모두 따라가 끊긴 링크 0건을 확인했다.
+- 두 README 맨 위에 화면 사진을 넣었다(`docs/images/screenshot-dark.png`, `screenshot-light.png`). 프로젝트 빌드를 전용 포트 4175로 띄우고 WebKit 1440×900에서 시험용 기록과 고정 시각(서울 14:41, 집중 12분 26초 경과 상태)으로 찍었다. 표준시 오차 문구는 촬영 때 실제 측정값이다. GitHub의 밝은 화면에서는 라이트 사진이 나온다.
+- GitHub Actions(`.github/workflows/ci.yml`)를 추가했다. `main`에 push하거나 PR을 열면 Ubuntu와 Node 26에서 `npm ci`, `format:check`, 단위 테스트, 빌드(타입 검사 포함)를 돌린다. 권한은 `contents: read`뿐이다. 첫 실행(run 48762880335, 커밋 `b194ee2`)이 모든 단계 성공했다. 브라우저 테스트는 CI에 넣지 않았다.
+- GitHub 주제어: clock, focus-timer, macos, pomodoro, pwa, safari, typescript, vite.
+
 ## 변경 파일
 
 - 소스: `scripts/update-local.mjs`
