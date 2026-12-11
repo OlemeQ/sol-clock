@@ -1,0 +1,28 @@
+{
+  "at": "2026-11-02T17:50:22.812372+09:00",
+  "frontend_unchanged": {
+    "src/main.ts": "7a9e76640f530d138dcf65b2259bae9d1c73550e6a57424c5d86ea194fe0679b",
+    "src/storage.ts": "59c06614ca68f94cd758b4001d352c02b9d409fe7c7ed6249013d3842c6eba9e",
+    "src/clock.ts": "8b5b8994081de2aeefbdf417b5e8a1d256a7c9271605a69a44878f6a33c58a36",
+    "src/style.css": "666851cb037d71df4d585692a75f791e58cfccb4f2b58c84d319b22cb96261be",
+    "src/timer.ts": "cca44b378440ebca0b1bb9cb89d0add04790d18c38450687d3d47c1435123cc6",
+    "public/icon-192.png": "83927fab99056b0cf3291ee5b99738a295b749c5fa72491bca17f07b3f4f5533",
+    "public/icon.svg": "1c9d806fc78aa7a2a08f6be1944bb8b5137de0c7c10153e80f6f838624d1c5e2",
+    "public/manifest.webmanifest": "dbb175334098bbdf12d85f7a2b046ef12fc64603f4776757cda971edc3b4b568",
+    "public/icon-512.png": "40c3819ea62b1b50655bbc23771791b9353277aedcaa156209ad2d3f76f165a4",
+    "index.html": "348676c6e11f798f336d7aa6b2af913b01267c8cabd1369238cd751e3928e1c9"
+  },
+  "dist_equals_installed": {
+    "index.html": "b3f88aab2cdad2448b95e20658dda3bb2d41fbdcb0c48f32e821381b51a5b0f5",
+    "icon-192.png": "83927fab99056b0cf3291ee5b99738a295b749c5fa72491bca17f07b3f4f5533",
+    "icon.svg": "1c9d806fc78aa7a2a08f6be1944bb8b5137de0c7c10153e80f6f838624d1c5e2",
+    "manifest.webmanifest": "dbb175334098bbdf12d85f7a2b046ef12fc64603f4776757cda971edc3b4b568",
+    "sw.js": "344ec6a1caf4c67406cb5a981f4cdc9d0e3df333412a15fde79bd3eda16a7155",
+    "icon-512.png": "40c3819ea62b1b50655bbc23771791b9353277aedcaa156209ad2d3f76f165a4",
+    "assets/index-DkIkFNV5.css": "5c0ddb85e82a63d88743cdd7babf33ff68f39790e54606f4d6cccba4458d5e5f",
+    "assets/index-W5pdGLhs.js": "946536347ba37160c6e6d5395efa98398c45e34f9a5b7939082b92526710ad74"
+  },
+  "node": "v26.10.0",
+  "listener": "COMMAND   PID USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nnode    19790 USER   14u  IPv4 0xa3e4b494c67f33a6      0t0  TCP 127.0.0.1:4173 (LISTEN)",
+  "Dock_app": "~/Applications/Sol Clock.app"
+}

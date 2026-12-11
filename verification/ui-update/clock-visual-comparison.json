@@ -1,0 +1,16 @@
+{
+  "difference_bounds": [
+    640,
+    856,
+    1398,
+    876
+  ],
+  "clock_pane_pixels_equal": true,
+  "clock_pane": [
+    0,
+    117,
+    1440,
+    816
+  ],
+  "explanation": "Offline readiness footer differs: preparing versus ready; the clock pane is pixel-identical."
+}

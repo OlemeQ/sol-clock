@@ -1,0 +1,116 @@
+{
+  "checkedAt": "2026-12-11T12:17:34.773+09:00",
+  "script": "node scripts/local-service.mjs <action>",
+  "runs": [
+    {
+      "action": "install",
+      "exit": 0,
+      "seconds": 0.33,
+      "pidBefore": 5763,
+      "pidAfter": 5801,
+      "httpIndex": 200,
+      "output": [
+        "실행 중: http://127.0.0.1:4173/",
+        "로그인 자동 실행 등록 완료",
+        "설정: ~/Library/LaunchAgents/com.local.sol-clock.plist"
+      ]
+    },
+    {
+      "action": "install",
+      "exit": 0,
+      "seconds": 0.27,
+      "pidBefore": 5801,
+      "pidAfter": 5837,
+      "httpIndex": 200,
+      "output": [
+        "실행 중: http://127.0.0.1:4173/",
+        "로그인 자동 실행 등록 완료",
+        "설정: ~/Library/LaunchAgents/com.local.sol-clock.plist"
+      ]
+    },
+    {
+      "action": "install",
+      "exit": 0,
+      "seconds": 0.22,
+      "pidBefore": 5837,
+      "pidAfter": 5877,
+      "httpIndex": 200,
+      "output": [
+        "실행 중: http://127.0.0.1:4173/",
+        "로그인 자동 실행 등록 완료",
+        "설정: ~/Library/LaunchAgents/com.local.sol-clock.plist"
+      ]
+    },
+    {
+      "action": "restart",
+      "exit": 0,
+      "seconds": 0.21,
+      "pidBefore": 5877,
+      "pidAfter": 5912,
+      "httpIndex": 200,
+      "output": [
+        "실행 중: http://127.0.0.1:4173/",
+        "서버 재시작 완료"
+      ]
+    },
+    {
+      "action": "restart",
+      "exit": 0,
+      "seconds": 0.21,
+      "pidBefore": 5912,
+      "pidAfter": 5932,
+      "httpIndex": 200,
+      "output": [
+        "실행 중: http://127.0.0.1:4173/",
+        "서버 재시작 완료"
+      ]
+    },
+    {
+      "action": "restart",
+      "exit": 0,
+      "seconds": 0.21,
+      "pidBefore": 5932,
+      "pidAfter": 5951,
+      "httpIndex": 200,
+      "output": [
+        "실행 중: http://127.0.0.1:4173/",
+        "서버 재시작 완료"
+      ]
+    },
+    {
+      "action": "stop",
+      "exit": 0,
+      "seconds": 0.08,
+      "pidBefore": 5951,
+      "pidAfter": null,
+      "httpIndex": "<urlopen error [Errno 61] Connection refused>",
+      "output": [
+        "현재 서버를 종료했습니다. 다음 로그인 시에는 자동 실행됩니다."
+      ]
+    },
+    {
+      "action": "start",
+      "exit": 0,
+      "seconds": 0.2,
+      "pidBefore": null,
+      "pidAfter": 5973,
+      "httpIndex": 200,
+      "output": [
+        "실행 중: http://127.0.0.1:4173/"
+      ]
+    },
+    {
+      "action": "status",
+      "exit": 0,
+      "seconds": 0.1,
+      "pidBefore": 5973,
+      "pidAfter": 5973,
+      "httpIndex": 200,
+      "output": [
+        "gui/501/com.local.sol-clock = {",
+        "\t\t/opt/homebrew/bin/node",
+        "\t\t~/Library/Application Support/Sol Clock/server.mjs"
+      ]
+    }
+  ]
+}

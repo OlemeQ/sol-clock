@@ -1,0 +1,71 @@
+# 배포 기록 분리·의존성 고정·git 도입 — 2026-12-11
+
+앱 화면과 동작은 바뀌지 않았다. 배포·관리 쪽 세 가지를 고쳤다. 증거 파일은 `verification/maintenance/`에 있다.
+
+## 1. 정적 업데이트 스크립트가 검증 기록을 덮어쓰던 문제
+
+### 현상
+
+- `scripts/update-local.mjs`는 실행할 때마다 백업을 `verification/auto-cycle/installed-before/`에, 결과를 `verification/auto-cycle/installed-update.json`에 썼다. 경로가 고정되어 있었다.
+- 그래서 자동 순환 검증 기록이 이후 알림음 배포 기록으로 덮어써졌다. `auto-cycle/installed-update.json`과 `watch-beep/installed-update.json`의 `checkedAt`이 둘 다 `2026-11-06T05:55:30.148Z`이다(`old-records.txt`). 원래 자동 순환 기록은 되살릴 수 없고, 알림음 작업 때 따로 복사해 둔 `watch-beep/prior-installed-update.json`(05:03:00Z)만 남아 있다.
+- 백업은 기존 폴더 위에 덧복사되어 `installed-before/assets`에 여러 배포의 JS·CSS가 8개 섞여 쌓였다.
+- 이 스크립트는 `dist`만 갱신하는데, 서버 스크립트가 바뀌었는지는 알려 주지 않았다.
+
+이전 기록 폴더(`auto-cycle/`, `watch-beep/` 등)는 당시 증거이므로 손대지 않았다.
+
+### 수정 (`scripts/update-local.mjs`)
+
+- 백업: 실행마다 `.deploy-backups/<UTC 시각>/`에 새로 만든다. 같은 이름이 있으면 덮어쓰지 않고 실패한다. 최근 5개만 남긴다. 이 폴더는 프로젝트 밖으로 나갈 필요가 없어 git과 ZIP에서 뺐다.
+- 기록: 실행마다 `verification/deploys/<UTC 시각>.json`을 새로 쓴다(`wx`, 이미 있으면 실패). 기록에는 백업 위치와 `serverCurrent`가 함께 들어간다.
+- 서버 확인: 설치된 `server.mjs`와 `scripts/local-server.mjs`를 바이트 단위로 비교한다. 다르거나 없으면 경고를 출력하고 `serverCurrent: false`로 남긴다. `dist` 갱신 자체는 성공으로 끝난다.
+- 기존 동작은 그대로다: 설치본이 없으면 실행하지 않음, 새 자산 → `index.html` → `sw.js` 순서의 교체, 기존 해시 자산 유지, HTTP 응답 바이트 확인, LaunchAgent·서버 미변경.
+- 다른 경로·주소로 시험할 수 있게 본체를 `updateLocal({ project, target, origin, now, keepBackups })`로 분리했다.
+
+### 테스트 (`tests/update-local.test.ts`, 신규 6개)
+
+임시 폴더와 실제 `createStaticServer`를 써서 확인한다.
+
+- 빌드를 설치하고 이전 해시 자산을 남긴다.
+- 두 번 실행하면 기록 2개와 백업 2개가 따로 생기고, 각 백업은 그 실행 직전의 설치본만 담는다.
+- 백업은 지정한 개수만 남고 기록은 모두 남는다.
+- 설치된 서버가 다르거나 없으면 `serverCurrent: false`.
+- 서버가 빌드와 다른 내용을 주면 `HTTP build mismatch`로 실패한다.
+- 설치본이 없으면 백업도 만들지 않고 실패한다.
+
+### 실제 설치본 반영 (`deploy.log`)
+
+- `node scripts/update-local.mjs`: 종료 코드 0, HTTP 파일 9개 일치, `serverCurrent: true`.
+- 서버 PID 5973 유지, LaunchAgent 미변경.
+- 기록 `verification/deploys/2026-12-11T08-14-41-485Z.json`과 백업 `.deploy-backups/2026-12-11T08-14-41-485Z/`가 생겼다.
+- 이전 기록의 `checkedAt`은 바뀌지 않았다(`old-records.txt`).
+
+## 2. 의존성 버전 고정
+
+- `package.json`의 개발 의존성이 모두 `"latest"`였다. `npm ci`는 lock 파일대로 설치하지만, `npm install`이나 lock 재생성 때는 메이저 버전이 바로 올라갈 수 있었다.
+- 지금 설치·검증된 버전으로 정확히 고정했다: `@playwright/test` 1.64.1, `typescript` 7.0.2, `vite` 8.3.5, `vitest` 5.0.5, `@types/node` 26.6.6.
+- `npm install --package-lock-only`로 lock을 맞췄다. 바뀐 것은 lock의 루트 항목뿐이고, 나머지 패키지 항목은 이전과 같다(`dependencies.txt`).
+
+## 3. git 도입
+
+- 프로젝트 폴더에 git 저장소를 만들고 현재 상태를 첫 커밋으로 남겼다.
+- `.gitignore`: 기존 `node_modules/`, `dist/`, `playwright-report/`, `test-results/`에 `.deploy-backups/`, `.DS_Store`를 더했다.
+- `dist/`는 git에는 넣지 않는다(빌드로 다시 만든다). ZIP에는 지금처럼 빌드된 `dist`를 넣는다.
+
+## 변경 파일
+
+- 소스: `scripts/update-local.mjs`
+- 테스트: `tests/update-local.test.ts`(신규)
+- 설정: `package.json`, `package-lock.json`(루트 항목), `.gitignore`
+- 문서: `README.md`(Node 버전 26.14.0으로 정정, 버전 고정 안내, 정적 업데이트 설명, 파일 구조), 이 문서, `SHA256SUMS`
+- 기록: `verification/deploys/`(신규), `verification/maintenance/`(신규)
+
+## 최종 실행 결과
+
+- 단위 테스트 71개 통과(`unit.log`). 이 중 신규 6개.
+- TypeScript 검사, 프로덕션 빌드 통과(`typecheck.log`, `build.log`). 다시 빌드한 `dist`는 설치본과 같다.
+- 앱 코드가 바뀌지 않아 브라우저 테스트는 다시 돌리지 않았다. 마지막 결과는 `CLOCK-OFFSET-VERIFICATION.md`의 98개 통과다.
+
+## 미검증
+
+- 실제 설치본에서 `serverCurrent: false` 경고가 나오는 경로. 설치된 `server.mjs`가 프로젝트와 같아서, 임시 폴더 단위 테스트로만 확인했다.
+- 백업 정리(최근 5개)는 단위 테스트로만 확인했다. 실제 `.deploy-backups/`에는 아직 1개뿐이다.

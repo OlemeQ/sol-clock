@@ -1,0 +1,11 @@
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+X-Sol-Clock: static-v1
+X-Sol-Clock-Pid: 5973
+Cache-Control: no-store
+Content-Type: application/json
+Content-Length: 115
+Date: Fri, 11 Dec 2026 03:18:18 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+

@@ -1,0 +1,5519 @@
+{
+  "started": "2026-11-02T08:06:07.942Z",
+  "samples": [
+    {
+      "wall": 1793606768000,
+      "text": "17:06:08",
+      "expected": "17:06:08",
+      "domObserverDelayMs": 0,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793606769002,
+      "text": "17:06:09",
+      "expected": "17:06:09",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606770001,
+      "text": "17:06:10",
+      "expected": "17:06:10",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606771003,
+      "text": "17:06:11",
+      "expected": "17:06:11",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606772001,
+      "text": "17:06:12",
+      "expected": "17:06:12",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 23
+    },
+    {
+      "wall": 1793606773002,
+      "text": "17:06:13",
+      "expected": "17:06:13",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606774001,
+      "text": "17:06:14",
+      "expected": "17:06:14",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606775002,
+      "text": "17:06:15",
+      "expected": "17:06:15",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606776002,
+      "text": "17:06:16",
+      "expected": "17:06:16",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606777002,
+      "text": "17:06:17",
+      "expected": "17:06:17",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606778003,
+      "text": "17:06:18",
+      "expected": "17:06:18",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606779002,
+      "text": "17:06:19",
+      "expected": "17:06:19",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606780003,
+      "text": "17:06:20",
+      "expected": "17:06:20",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606781002,
+      "text": "17:06:21",
+      "expected": "17:06:21",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606782003,
+      "text": "17:06:22",
+      "expected": "17:06:22",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606783003,
+      "text": "17:06:23",
+      "expected": "17:06:23",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606784002,
+      "text": "17:06:24",
+      "expected": "17:06:24",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606785002,
+      "text": "17:06:25",
+      "expected": "17:06:25",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606786003,
+      "text": "17:06:26",
+      "expected": "17:06:26",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606787003,
+      "text": "17:06:27",
+      "expected": "17:06:27",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606788002,
+      "text": "17:06:28",
+      "expected": "17:06:28",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606789006,
+      "text": "17:06:29",
+      "expected": "17:06:29",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793606790001,
+      "text": "17:06:30",
+      "expected": "17:06:30",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606791002,
+      "text": "17:06:31",
+      "expected": "17:06:31",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606792002,
+      "text": "17:06:32",
+      "expected": "17:06:32",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606793002,
+      "text": "17:06:33",
+      "expected": "17:06:33",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606794003,
+      "text": "17:06:34",
+      "expected": "17:06:34",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606795002,
+      "text": "17:06:35",
+      "expected": "17:06:35",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606796002,
+      "text": "17:06:36",
+      "expected": "17:06:36",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606797003,
+      "text": "17:06:37",
+      "expected": "17:06:37",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606798003,
+      "text": "17:06:38",
+      "expected": "17:06:38",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606799002,
+      "text": "17:06:39",
+      "expected": "17:06:39",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606800002,
+      "text": "17:06:40",
+      "expected": "17:06:40",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606801002,
+      "text": "17:06:41",
+      "expected": "17:06:41",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606802002,
+      "text": "17:06:42",
+      "expected": "17:06:42",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606803002,
+      "text": "17:06:43",
+      "expected": "17:06:43",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606804002,
+      "text": "17:06:44",
+      "expected": "17:06:44",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606805002,
+      "text": "17:06:45",
+      "expected": "17:06:45",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606806001,
+      "text": "17:06:46",
+      "expected": "17:06:46",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606807002,
+      "text": "17:06:47",
+      "expected": "17:06:47",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606808002,
+      "text": "17:06:48",
+      "expected": "17:06:48",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606809002,
+      "text": "17:06:49",
+      "expected": "17:06:49",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606810002,
+      "text": "17:06:50",
+      "expected": "17:06:50",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606811002,
+      "text": "17:06:51",
+      "expected": "17:06:51",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606812002,
+      "text": "17:06:52",
+      "expected": "17:06:52",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606813002,
+      "text": "17:06:53",
+      "expected": "17:06:53",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606814002,
+      "text": "17:06:54",
+      "expected": "17:06:54",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606815006,
+      "text": "17:06:55",
+      "expected": "17:06:55",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793606816002,
+      "text": "17:06:56",
+      "expected": "17:06:56",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606817002,
+      "text": "17:06:57",
+      "expected": "17:06:57",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606818002,
+      "text": "17:06:58",
+      "expected": "17:06:58",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606819002,
+      "text": "17:06:59",
+      "expected": "17:06:59",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606820002,
+      "text": "17:07:00",
+      "expected": "17:07:00",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606821003,
+      "text": "17:07:01",
+      "expected": "17:07:01",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606822002,
+      "text": "17:07:02",
+      "expected": "17:07:02",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606823002,
+      "text": "17:07:03",
+      "expected": "17:07:03",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606824002,
+      "text": "17:07:04",
+      "expected": "17:07:04",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606825002,
+      "text": "17:07:05",
+      "expected": "17:07:05",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606826002,
+      "text": "17:07:06",
+      "expected": "17:07:06",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606827002,
+      "text": "17:07:07",
+      "expected": "17:07:07",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606828002,
+      "text": "17:07:08",
+      "expected": "17:07:08",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606829002,
+      "text": "17:07:09",
+      "expected": "17:07:09",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606830002,
+      "text": "17:07:10",
+      "expected": "17:07:10",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606831002,
+      "text": "17:07:11",
+      "expected": "17:07:11",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606832001,
+      "text": "17:07:12",
+      "expected": "17:07:12",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 1
+    },
+    {
+      "wall": 1793606833002,
+      "text": "17:07:13",
+      "expected": "17:07:13",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606834006,
+      "text": "17:07:14",
+      "expected": "17:07:14",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793606835001,
+      "text": "17:07:15",
+      "expected": "17:07:15",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606836001,
+      "text": "17:07:16",
+      "expected": "17:07:16",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606837002,
+      "text": "17:07:17",
+      "expected": "17:07:17",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606838001,
+      "text": "17:07:18",
+      "expected": "17:07:18",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606839002,
+      "text": "17:07:19",
+      "expected": "17:07:19",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606840002,
+      "text": "17:07:20",
+      "expected": "17:07:20",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606841002,
+      "text": "17:07:21",
+      "expected": "17:07:21",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606842003,
+      "text": "17:07:22",
+      "expected": "17:07:22",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606843002,
+      "text": "17:07:23",
+      "expected": "17:07:23",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606844002,
+      "text": "17:07:24",
+      "expected": "17:07:24",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606845002,
+      "text": "17:07:25",
+      "expected": "17:07:25",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606846002,
+      "text": "17:07:26",
+      "expected": "17:07:26",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606847002,
+      "text": "17:07:27",
+      "expected": "17:07:27",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606848002,
+      "text": "17:07:28",
+      "expected": "17:07:28",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606849003,
+      "text": "17:07:29",
+      "expected": "17:07:29",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606850002,
+      "text": "17:07:30",
+      "expected": "17:07:30",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606851002,
+      "text": "17:07:31",
+      "expected": "17:07:31",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606852002,
+      "text": "17:07:32",
+      "expected": "17:07:32",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606853003,
+      "text": "17:07:33",
+      "expected": "17:07:33",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793606854002,
+      "text": "17:07:34",
+      "expected": "17:07:34",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606855002,
+      "text": "17:07:35",
+      "expected": "17:07:35",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606856002,
+      "text": "17:07:36",
+      "expected": "17:07:36",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606857002,
+      "text": "17:07:37",
+      "expected": "17:07:37",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606858002,
+      "text": "17:07:38",
+      "expected": "17:07:38",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606859003,
+      "text": "17:07:39",
+      "expected": "17:07:39",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606860002,
+      "text": "17:07:40",
+      "expected": "17:07:40",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606861002,
+      "text": "17:07:41",
+      "expected": "17:07:41",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606862002,
+      "text": "17:07:42",
+      "expected": "17:07:42",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606863002,
+      "text": "17:07:43",
+      "expected": "17:07:43",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606864002,
+      "text": "17:07:44",
+      "expected": "17:07:44",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606865002,
+      "text": "17:07:45",
+      "expected": "17:07:45",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606866003,
+      "text": "17:07:46",
+      "expected": "17:07:46",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606867002,
+      "text": "17:07:47",
+      "expected": "17:07:47",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606868002,
+      "text": "17:07:48",
+      "expected": "17:07:48",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606869003,
+      "text": "17:07:49",
+      "expected": "17:07:49",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793606870002,
+      "text": "17:07:50",
+      "expected": "17:07:50",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606871002,
+      "text": "17:07:51",
+      "expected": "17:07:51",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606872001,
+      "text": "17:07:52",
+      "expected": "17:07:52",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606873001,
+      "text": "17:07:53",
+      "expected": "17:07:53",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606874002,
+      "text": "17:07:54",
+      "expected": "17:07:54",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606875002,
+      "text": "17:07:55",
+      "expected": "17:07:55",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606876002,
+      "text": "17:07:56",
+      "expected": "17:07:56",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606877005,
+      "text": "17:07:57",
+      "expected": "17:07:57",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793606878002,
+      "text": "17:07:58",
+      "expected": "17:07:58",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606879002,
+      "text": "17:07:59",
+      "expected": "17:07:59",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606880001,
+      "text": "17:08:00",
+      "expected": "17:08:00",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606881001,
+      "text": "17:08:01",
+      "expected": "17:08:01",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606882001,
+      "text": "17:08:02",
+      "expected": "17:08:02",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606883002,
+      "text": "17:08:03",
+      "expected": "17:08:03",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606884002,
+      "text": "17:08:04",
+      "expected": "17:08:04",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606885003,
+      "text": "17:08:05",
+      "expected": "17:08:05",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606886006,
+      "text": "17:08:06",
+      "expected": "17:08:06",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793606887002,
+      "text": "17:08:07",
+      "expected": "17:08:07",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606888002,
+      "text": "17:08:08",
+      "expected": "17:08:08",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606889002,
+      "text": "17:08:09",
+      "expected": "17:08:09",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606890002,
+      "text": "17:08:10",
+      "expected": "17:08:10",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606891002,
+      "text": "17:08:11",
+      "expected": "17:08:11",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606892002,
+      "text": "17:08:12",
+      "expected": "17:08:12",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606893002,
+      "text": "17:08:13",
+      "expected": "17:08:13",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606894002,
+      "text": "17:08:14",
+      "expected": "17:08:14",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606895002,
+      "text": "17:08:15",
+      "expected": "17:08:15",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606896002,
+      "text": "17:08:16",
+      "expected": "17:08:16",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606897002,
+      "text": "17:08:17",
+      "expected": "17:08:17",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606898003,
+      "text": "17:08:18",
+      "expected": "17:08:18",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606899002,
+      "text": "17:08:19",
+      "expected": "17:08:19",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606900002,
+      "text": "17:08:20",
+      "expected": "17:08:20",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606901002,
+      "text": "17:08:21",
+      "expected": "17:08:21",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606902002,
+      "text": "17:08:22",
+      "expected": "17:08:22",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606903001,
+      "text": "17:08:23",
+      "expected": "17:08:23",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606904002,
+      "text": "17:08:24",
+      "expected": "17:08:24",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606905002,
+      "text": "17:08:25",
+      "expected": "17:08:25",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606906002,
+      "text": "17:08:26",
+      "expected": "17:08:26",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606907002,
+      "text": "17:08:27",
+      "expected": "17:08:27",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606908002,
+      "text": "17:08:28",
+      "expected": "17:08:28",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606909002,
+      "text": "17:08:29",
+      "expected": "17:08:29",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606910002,
+      "text": "17:08:30",
+      "expected": "17:08:30",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606911002,
+      "text": "17:08:31",
+      "expected": "17:08:31",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606912002,
+      "text": "17:08:32",
+      "expected": "17:08:32",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606913002,
+      "text": "17:08:33",
+      "expected": "17:08:33",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606914002,
+      "text": "17:08:34",
+      "expected": "17:08:34",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606915001,
+      "text": "17:08:35",
+      "expected": "17:08:35",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606916002,
+      "text": "17:08:36",
+      "expected": "17:08:36",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606917002,
+      "text": "17:08:37",
+      "expected": "17:08:37",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606918002,
+      "text": "17:08:38",
+      "expected": "17:08:38",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606919002,
+      "text": "17:08:39",
+      "expected": "17:08:39",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606920002,
+      "text": "17:08:40",
+      "expected": "17:08:40",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606921003,
+      "text": "17:08:41",
+      "expected": "17:08:41",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793606922002,
+      "text": "17:08:42",
+      "expected": "17:08:42",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606923002,
+      "text": "17:08:43",
+      "expected": "17:08:43",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606924001,
+      "text": "17:08:44",
+      "expected": "17:08:44",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606925001,
+      "text": "17:08:45",
+      "expected": "17:08:45",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 1
+    },
+    {
+      "wall": 1793606926001,
+      "text": "17:08:46",
+      "expected": "17:08:46",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606927001,
+      "text": "17:08:47",
+      "expected": "17:08:47",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 1
+    },
+    {
+      "wall": 1793606928002,
+      "text": "17:08:48",
+      "expected": "17:08:48",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606929002,
+      "text": "17:08:49",
+      "expected": "17:08:49",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606930003,
+      "text": "17:08:50",
+      "expected": "17:08:50",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606931002,
+      "text": "17:08:51",
+      "expected": "17:08:51",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606932002,
+      "text": "17:08:52",
+      "expected": "17:08:52",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606933002,
+      "text": "17:08:53",
+      "expected": "17:08:53",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606934002,
+      "text": "17:08:54",
+      "expected": "17:08:54",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606935003,
+      "text": "17:08:55",
+      "expected": "17:08:55",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606936002,
+      "text": "17:08:56",
+      "expected": "17:08:56",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606937002,
+      "text": "17:08:57",
+      "expected": "17:08:57",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606938003,
+      "text": "17:08:58",
+      "expected": "17:08:58",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793606939002,
+      "text": "17:08:59",
+      "expected": "17:08:59",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606940002,
+      "text": "17:09:00",
+      "expected": "17:09:00",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606941002,
+      "text": "17:09:01",
+      "expected": "17:09:01",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606942002,
+      "text": "17:09:02",
+      "expected": "17:09:02",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606943002,
+      "text": "17:09:03",
+      "expected": "17:09:03",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606944002,
+      "text": "17:09:04",
+      "expected": "17:09:04",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606945002,
+      "text": "17:09:05",
+      "expected": "17:09:05",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606946002,
+      "text": "17:09:06",
+      "expected": "17:09:06",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606947002,
+      "text": "17:09:07",
+      "expected": "17:09:07",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606948002,
+      "text": "17:09:08",
+      "expected": "17:09:08",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606949002,
+      "text": "17:09:09",
+      "expected": "17:09:09",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606950001,
+      "text": "17:09:10",
+      "expected": "17:09:10",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606951002,
+      "text": "17:09:11",
+      "expected": "17:09:11",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606952002,
+      "text": "17:09:12",
+      "expected": "17:09:12",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606953002,
+      "text": "17:09:13",
+      "expected": "17:09:13",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606954002,
+      "text": "17:09:14",
+      "expected": "17:09:14",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606955002,
+      "text": "17:09:15",
+      "expected": "17:09:15",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606956002,
+      "text": "17:09:16",
+      "expected": "17:09:16",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606957002,
+      "text": "17:09:17",
+      "expected": "17:09:17",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606958002,
+      "text": "17:09:18",
+      "expected": "17:09:18",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606959001,
+      "text": "17:09:19",
+      "expected": "17:09:19",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606960001,
+      "text": "17:09:20",
+      "expected": "17:09:20",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606961002,
+      "text": "17:09:21",
+      "expected": "17:09:21",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606962002,
+      "text": "17:09:22",
+      "expected": "17:09:22",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606963001,
+      "text": "17:09:23",
+      "expected": "17:09:23",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606964002,
+      "text": "17:09:24",
+      "expected": "17:09:24",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606965007,
+      "text": "17:09:25",
+      "expected": "17:09:25",
+      "domObserverDelayMs": 7,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 8
+    },
+    {
+      "wall": 1793606966002,
+      "text": "17:09:26",
+      "expected": "17:09:26",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606967002,
+      "text": "17:09:27",
+      "expected": "17:09:27",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606968001,
+      "text": "17:09:28",
+      "expected": "17:09:28",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606969002,
+      "text": "17:09:29",
+      "expected": "17:09:29",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606970002,
+      "text": "17:09:30",
+      "expected": "17:09:30",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606971002,
+      "text": "17:09:31",
+      "expected": "17:09:31",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606972002,
+      "text": "17:09:32",
+      "expected": "17:09:32",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606973002,
+      "text": "17:09:33",
+      "expected": "17:09:33",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606974002,
+      "text": "17:09:34",
+      "expected": "17:09:34",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606975002,
+      "text": "17:09:35",
+      "expected": "17:09:35",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606976002,
+      "text": "17:09:36",
+      "expected": "17:09:36",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606977002,
+      "text": "17:09:37",
+      "expected": "17:09:37",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606978003,
+      "text": "17:09:38",
+      "expected": "17:09:38",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606979002,
+      "text": "17:09:39",
+      "expected": "17:09:39",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606980002,
+      "text": "17:09:40",
+      "expected": "17:09:40",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606981003,
+      "text": "17:09:41",
+      "expected": "17:09:41",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606982002,
+      "text": "17:09:42",
+      "expected": "17:09:42",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606983002,
+      "text": "17:09:43",
+      "expected": "17:09:43",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606984002,
+      "text": "17:09:44",
+      "expected": "17:09:44",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606985002,
+      "text": "17:09:45",
+      "expected": "17:09:45",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606986005,
+      "text": "17:09:46",
+      "expected": "17:09:46",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793606987002,
+      "text": "17:09:47",
+      "expected": "17:09:47",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606988002,
+      "text": "17:09:48",
+      "expected": "17:09:48",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606989002,
+      "text": "17:09:49",
+      "expected": "17:09:49",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606990002,
+      "text": "17:09:50",
+      "expected": "17:09:50",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606991002,
+      "text": "17:09:51",
+      "expected": "17:09:51",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793606992002,
+      "text": "17:09:52",
+      "expected": "17:09:52",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606993002,
+      "text": "17:09:53",
+      "expected": "17:09:53",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606994002,
+      "text": "17:09:54",
+      "expected": "17:09:54",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606995002,
+      "text": "17:09:55",
+      "expected": "17:09:55",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606996002,
+      "text": "17:09:56",
+      "expected": "17:09:56",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606997002,
+      "text": "17:09:57",
+      "expected": "17:09:57",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793606998002,
+      "text": "17:09:58",
+      "expected": "17:09:58",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793606999002,
+      "text": "17:09:59",
+      "expected": "17:09:59",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607000003,
+      "text": "17:10:00",
+      "expected": "17:10:00",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607001006,
+      "text": "17:10:01",
+      "expected": "17:10:01",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607002002,
+      "text": "17:10:02",
+      "expected": "17:10:02",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607003002,
+      "text": "17:10:03",
+      "expected": "17:10:03",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607004002,
+      "text": "17:10:04",
+      "expected": "17:10:04",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607005001,
+      "text": "17:10:05",
+      "expected": "17:10:05",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607006003,
+      "text": "17:10:06",
+      "expected": "17:10:06",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607007003,
+      "text": "17:10:07",
+      "expected": "17:10:07",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607008003,
+      "text": "17:10:08",
+      "expected": "17:10:08",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607009003,
+      "text": "17:10:09",
+      "expected": "17:10:09",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607010003,
+      "text": "17:10:10",
+      "expected": "17:10:10",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607011003,
+      "text": "17:10:11",
+      "expected": "17:10:11",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607012003,
+      "text": "17:10:12",
+      "expected": "17:10:12",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607013003,
+      "text": "17:10:13",
+      "expected": "17:10:13",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607014003,
+      "text": "17:10:14",
+      "expected": "17:10:14",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607015002,
+      "text": "17:10:15",
+      "expected": "17:10:15",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607016007,
+      "text": "17:10:16",
+      "expected": "17:10:16",
+      "domObserverDelayMs": 7,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 8
+    },
+    {
+      "wall": 1793607017001,
+      "text": "17:10:17",
+      "expected": "17:10:17",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607018003,
+      "text": "17:10:18",
+      "expected": "17:10:18",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607019003,
+      "text": "17:10:19",
+      "expected": "17:10:19",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607020002,
+      "text": "17:10:20",
+      "expected": "17:10:20",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607021003,
+      "text": "17:10:21",
+      "expected": "17:10:21",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607022003,
+      "text": "17:10:22",
+      "expected": "17:10:22",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607023003,
+      "text": "17:10:23",
+      "expected": "17:10:23",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607024003,
+      "text": "17:10:24",
+      "expected": "17:10:24",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607025002,
+      "text": "17:10:25",
+      "expected": "17:10:25",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607026004,
+      "text": "17:10:26",
+      "expected": "17:10:26",
+      "domObserverDelayMs": 4,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607027007,
+      "text": "17:10:27",
+      "expected": "17:10:27",
+      "domObserverDelayMs": 7,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607028003,
+      "text": "17:10:28",
+      "expected": "17:10:28",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607029003,
+      "text": "17:10:29",
+      "expected": "17:10:29",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607030003,
+      "text": "17:10:30",
+      "expected": "17:10:30",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607031003,
+      "text": "17:10:31",
+      "expected": "17:10:31",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607032003,
+      "text": "17:10:32",
+      "expected": "17:10:32",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607033001,
+      "text": "17:10:33",
+      "expected": "17:10:33",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607034003,
+      "text": "17:10:34",
+      "expected": "17:10:34",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607035002,
+      "text": "17:10:35",
+      "expected": "17:10:35",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607036003,
+      "text": "17:10:36",
+      "expected": "17:10:36",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607037002,
+      "text": "17:10:37",
+      "expected": "17:10:37",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607038002,
+      "text": "17:10:38",
+      "expected": "17:10:38",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607039003,
+      "text": "17:10:39",
+      "expected": "17:10:39",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607040003,
+      "text": "17:10:40",
+      "expected": "17:10:40",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607041003,
+      "text": "17:10:41",
+      "expected": "17:10:41",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607042002,
+      "text": "17:10:42",
+      "expected": "17:10:42",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607043003,
+      "text": "17:10:43",
+      "expected": "17:10:43",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607044003,
+      "text": "17:10:44",
+      "expected": "17:10:44",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607045001,
+      "text": "17:10:45",
+      "expected": "17:10:45",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607046001,
+      "text": "17:10:46",
+      "expected": "17:10:46",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607047003,
+      "text": "17:10:47",
+      "expected": "17:10:47",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607048003,
+      "text": "17:10:48",
+      "expected": "17:10:48",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607049003,
+      "text": "17:10:49",
+      "expected": "17:10:49",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607050002,
+      "text": "17:10:50",
+      "expected": "17:10:50",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607051003,
+      "text": "17:10:51",
+      "expected": "17:10:51",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607052003,
+      "text": "17:10:52",
+      "expected": "17:10:52",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607053003,
+      "text": "17:10:53",
+      "expected": "17:10:53",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607054004,
+      "text": "17:10:54",
+      "expected": "17:10:54",
+      "domObserverDelayMs": 4,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607055002,
+      "text": "17:10:55",
+      "expected": "17:10:55",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607056003,
+      "text": "17:10:56",
+      "expected": "17:10:56",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607057006,
+      "text": "17:10:57",
+      "expected": "17:10:57",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607058001,
+      "text": "17:10:58",
+      "expected": "17:10:58",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607059003,
+      "text": "17:10:59",
+      "expected": "17:10:59",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607060002,
+      "text": "17:11:00",
+      "expected": "17:11:00",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607061002,
+      "text": "17:11:01",
+      "expected": "17:11:01",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607062003,
+      "text": "17:11:02",
+      "expected": "17:11:02",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607063003,
+      "text": "17:11:03",
+      "expected": "17:11:03",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607064002,
+      "text": "17:11:04",
+      "expected": "17:11:04",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607065002,
+      "text": "17:11:05",
+      "expected": "17:11:05",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607066003,
+      "text": "17:11:06",
+      "expected": "17:11:06",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607067003,
+      "text": "17:11:07",
+      "expected": "17:11:07",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607068002,
+      "text": "17:11:08",
+      "expected": "17:11:08",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607069003,
+      "text": "17:11:09",
+      "expected": "17:11:09",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607070001,
+      "text": "17:11:10",
+      "expected": "17:11:10",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607071003,
+      "text": "17:11:11",
+      "expected": "17:11:11",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607072003,
+      "text": "17:11:12",
+      "expected": "17:11:12",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607073001,
+      "text": "17:11:13",
+      "expected": "17:11:13",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607074003,
+      "text": "17:11:14",
+      "expected": "17:11:14",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607075002,
+      "text": "17:11:15",
+      "expected": "17:11:15",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607076003,
+      "text": "17:11:16",
+      "expected": "17:11:16",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607077003,
+      "text": "17:11:17",
+      "expected": "17:11:17",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607078003,
+      "text": "17:11:18",
+      "expected": "17:11:18",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607079003,
+      "text": "17:11:19",
+      "expected": "17:11:19",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607080002,
+      "text": "17:11:20",
+      "expected": "17:11:20",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607081003,
+      "text": "17:11:21",
+      "expected": "17:11:21",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607082003,
+      "text": "17:11:22",
+      "expected": "17:11:22",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607083003,
+      "text": "17:11:23",
+      "expected": "17:11:23",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607084003,
+      "text": "17:11:24",
+      "expected": "17:11:24",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607085003,
+      "text": "17:11:25",
+      "expected": "17:11:25",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607086003,
+      "text": "17:11:26",
+      "expected": "17:11:26",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607087003,
+      "text": "17:11:27",
+      "expected": "17:11:27",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607088003,
+      "text": "17:11:28",
+      "expected": "17:11:28",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607089002,
+      "text": "17:11:29",
+      "expected": "17:11:29",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607090001,
+      "text": "17:11:30",
+      "expected": "17:11:30",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607091001,
+      "text": "17:11:31",
+      "expected": "17:11:31",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607092003,
+      "text": "17:11:32",
+      "expected": "17:11:32",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607093002,
+      "text": "17:11:33",
+      "expected": "17:11:33",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607094003,
+      "text": "17:11:34",
+      "expected": "17:11:34",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607095002,
+      "text": "17:11:35",
+      "expected": "17:11:35",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607096002,
+      "text": "17:11:36",
+      "expected": "17:11:36",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607097003,
+      "text": "17:11:37",
+      "expected": "17:11:37",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607098003,
+      "text": "17:11:38",
+      "expected": "17:11:38",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607099003,
+      "text": "17:11:39",
+      "expected": "17:11:39",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607100002,
+      "text": "17:11:40",
+      "expected": "17:11:40",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607101002,
+      "text": "17:11:41",
+      "expected": "17:11:41",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607102003,
+      "text": "17:11:42",
+      "expected": "17:11:42",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607103003,
+      "text": "17:11:43",
+      "expected": "17:11:43",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607104002,
+      "text": "17:11:44",
+      "expected": "17:11:44",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607105001,
+      "text": "17:11:45",
+      "expected": "17:11:45",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607106003,
+      "text": "17:11:46",
+      "expected": "17:11:46",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607107003,
+      "text": "17:11:47",
+      "expected": "17:11:47",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607108003,
+      "text": "17:11:48",
+      "expected": "17:11:48",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607109003,
+      "text": "17:11:49",
+      "expected": "17:11:49",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607110001,
+      "text": "17:11:50",
+      "expected": "17:11:50",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607111003,
+      "text": "17:11:51",
+      "expected": "17:11:51",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607112003,
+      "text": "17:11:52",
+      "expected": "17:11:52",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607113003,
+      "text": "17:11:53",
+      "expected": "17:11:53",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607114003,
+      "text": "17:11:54",
+      "expected": "17:11:54",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607115002,
+      "text": "17:11:55",
+      "expected": "17:11:55",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607116003,
+      "text": "17:11:56",
+      "expected": "17:11:56",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607117003,
+      "text": "17:11:57",
+      "expected": "17:11:57",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607118003,
+      "text": "17:11:58",
+      "expected": "17:11:58",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607119003,
+      "text": "17:11:59",
+      "expected": "17:11:59",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607120002,
+      "text": "17:12:00",
+      "expected": "17:12:00",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607121003,
+      "text": "17:12:01",
+      "expected": "17:12:01",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607122002,
+      "text": "17:12:02",
+      "expected": "17:12:02",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607123003,
+      "text": "17:12:03",
+      "expected": "17:12:03",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607124002,
+      "text": "17:12:04",
+      "expected": "17:12:04",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607125007,
+      "text": "17:12:05",
+      "expected": "17:12:05",
+      "domObserverDelayMs": 7,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 8
+    },
+    {
+      "wall": 1793607126003,
+      "text": "17:12:06",
+      "expected": "17:12:06",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607127003,
+      "text": "17:12:07",
+      "expected": "17:12:07",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607128003,
+      "text": "17:12:08",
+      "expected": "17:12:08",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607129003,
+      "text": "17:12:09",
+      "expected": "17:12:09",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607130003,
+      "text": "17:12:10",
+      "expected": "17:12:10",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607131003,
+      "text": "17:12:11",
+      "expected": "17:12:11",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607132003,
+      "text": "17:12:12",
+      "expected": "17:12:12",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607133002,
+      "text": "17:12:13",
+      "expected": "17:12:13",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607134003,
+      "text": "17:12:14",
+      "expected": "17:12:14",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607135002,
+      "text": "17:12:15",
+      "expected": "17:12:15",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607136003,
+      "text": "17:12:16",
+      "expected": "17:12:16",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607137003,
+      "text": "17:12:17",
+      "expected": "17:12:17",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607138003,
+      "text": "17:12:18",
+      "expected": "17:12:18",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607139003,
+      "text": "17:12:19",
+      "expected": "17:12:19",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607140002,
+      "text": "17:12:20",
+      "expected": "17:12:20",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607141003,
+      "text": "17:12:21",
+      "expected": "17:12:21",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607142001,
+      "text": "17:12:22",
+      "expected": "17:12:22",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607143005,
+      "text": "17:12:23",
+      "expected": "17:12:23",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607144006,
+      "text": "17:12:24",
+      "expected": "17:12:24",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607145001,
+      "text": "17:12:25",
+      "expected": "17:12:25",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607146002,
+      "text": "17:12:26",
+      "expected": "17:12:26",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607147003,
+      "text": "17:12:27",
+      "expected": "17:12:27",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607148003,
+      "text": "17:12:28",
+      "expected": "17:12:28",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607149003,
+      "text": "17:12:29",
+      "expected": "17:12:29",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607150002,
+      "text": "17:12:30",
+      "expected": "17:12:30",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607151002,
+      "text": "17:12:31",
+      "expected": "17:12:31",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607152003,
+      "text": "17:12:32",
+      "expected": "17:12:32",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607153003,
+      "text": "17:12:33",
+      "expected": "17:12:33",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607154003,
+      "text": "17:12:34",
+      "expected": "17:12:34",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607155002,
+      "text": "17:12:35",
+      "expected": "17:12:35",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607156003,
+      "text": "17:12:36",
+      "expected": "17:12:36",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607157003,
+      "text": "17:12:37",
+      "expected": "17:12:37",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607158003,
+      "text": "17:12:38",
+      "expected": "17:12:38",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607159003,
+      "text": "17:12:39",
+      "expected": "17:12:39",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607160001,
+      "text": "17:12:40",
+      "expected": "17:12:40",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607161007,
+      "text": "17:12:41",
+      "expected": "17:12:41",
+      "domObserverDelayMs": 7,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 8
+    },
+    {
+      "wall": 1793607162003,
+      "text": "17:12:42",
+      "expected": "17:12:42",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607163004,
+      "text": "17:12:43",
+      "expected": "17:12:43",
+      "domObserverDelayMs": 4,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607164003,
+      "text": "17:12:44",
+      "expected": "17:12:44",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607165002,
+      "text": "17:12:45",
+      "expected": "17:12:45",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607166003,
+      "text": "17:12:46",
+      "expected": "17:12:46",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607167001,
+      "text": "17:12:47",
+      "expected": "17:12:47",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607168003,
+      "text": "17:12:48",
+      "expected": "17:12:48",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607169003,
+      "text": "17:12:49",
+      "expected": "17:12:49",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607170002,
+      "text": "17:12:50",
+      "expected": "17:12:50",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607171004,
+      "text": "17:12:51",
+      "expected": "17:12:51",
+      "domObserverDelayMs": 4,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607172006,
+      "text": "17:12:52",
+      "expected": "17:12:52",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 8
+    },
+    {
+      "wall": 1793607173003,
+      "text": "17:12:53",
+      "expected": "17:12:53",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607174004,
+      "text": "17:12:54",
+      "expected": "17:12:54",
+      "domObserverDelayMs": 4,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607175007,
+      "text": "17:12:55",
+      "expected": "17:12:55",
+      "domObserverDelayMs": 7,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 9
+    },
+    {
+      "wall": 1793607176003,
+      "text": "17:12:56",
+      "expected": "17:12:56",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607177004,
+      "text": "17:12:57",
+      "expected": "17:12:57",
+      "domObserverDelayMs": 4,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607178003,
+      "text": "17:12:58",
+      "expected": "17:12:58",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607179003,
+      "text": "17:12:59",
+      "expected": "17:12:59",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607180002,
+      "text": "17:13:00",
+      "expected": "17:13:00",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607181004,
+      "text": "17:13:01",
+      "expected": "17:13:01",
+      "domObserverDelayMs": 4,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607182003,
+      "text": "17:13:02",
+      "expected": "17:13:02",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607183003,
+      "text": "17:13:03",
+      "expected": "17:13:03",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607184002,
+      "text": "17:13:04",
+      "expected": "17:13:04",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607185002,
+      "text": "17:13:05",
+      "expected": "17:13:05",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607186007,
+      "text": "17:13:06",
+      "expected": "17:13:06",
+      "domObserverDelayMs": 7,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 8
+    },
+    {
+      "wall": 1793607187003,
+      "text": "17:13:07",
+      "expected": "17:13:07",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607188005,
+      "text": "17:13:08",
+      "expected": "17:13:08",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607189004,
+      "text": "17:13:09",
+      "expected": "17:13:09",
+      "domObserverDelayMs": 4,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607190004,
+      "text": "17:13:10",
+      "expected": "17:13:10",
+      "domObserverDelayMs": 4,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607191007,
+      "text": "17:13:11",
+      "expected": "17:13:11",
+      "domObserverDelayMs": 7,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 8
+    },
+    {
+      "wall": 1793607192005,
+      "text": "17:13:12",
+      "expected": "17:13:12",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607193003,
+      "text": "17:13:13",
+      "expected": "17:13:13",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607194004,
+      "text": "17:13:14",
+      "expected": "17:13:14",
+      "domObserverDelayMs": 4,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607195005,
+      "text": "17:13:15",
+      "expected": "17:13:15",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607196005,
+      "text": "17:13:16",
+      "expected": "17:13:16",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607197005,
+      "text": "17:13:17",
+      "expected": "17:13:17",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607198004,
+      "text": "17:13:18",
+      "expected": "17:13:18",
+      "domObserverDelayMs": 4,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607199006,
+      "text": "17:13:19",
+      "expected": "17:13:19",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 8
+    },
+    {
+      "wall": 1793607200007,
+      "text": "17:13:20",
+      "expected": "17:13:20",
+      "domObserverDelayMs": 7,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 8
+    },
+    {
+      "wall": 1793607201006,
+      "text": "17:13:21",
+      "expected": "17:13:21",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607202007,
+      "text": "17:13:22",
+      "expected": "17:13:22",
+      "domObserverDelayMs": 7,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607203003,
+      "text": "17:13:23",
+      "expected": "17:13:23",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607204003,
+      "text": "17:13:24",
+      "expected": "17:13:24",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607205003,
+      "text": "17:13:25",
+      "expected": "17:13:25",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607206004,
+      "text": "17:13:26",
+      "expected": "17:13:26",
+      "domObserverDelayMs": 4,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607207004,
+      "text": "17:13:27",
+      "expected": "17:13:27",
+      "domObserverDelayMs": 4,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607208004,
+      "text": "17:13:28",
+      "expected": "17:13:28",
+      "domObserverDelayMs": 4,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607209004,
+      "text": "17:13:29",
+      "expected": "17:13:29",
+      "domObserverDelayMs": 4,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607210004,
+      "text": "17:13:30",
+      "expected": "17:13:30",
+      "domObserverDelayMs": 4,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607211005,
+      "text": "17:13:31",
+      "expected": "17:13:31",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607212005,
+      "text": "17:13:32",
+      "expected": "17:13:32",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607213004,
+      "text": "17:13:33",
+      "expected": "17:13:33",
+      "domObserverDelayMs": 4,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607214005,
+      "text": "17:13:34",
+      "expected": "17:13:34",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607215005,
+      "text": "17:13:35",
+      "expected": "17:13:35",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607216005,
+      "text": "17:13:36",
+      "expected": "17:13:36",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607217005,
+      "text": "17:13:37",
+      "expected": "17:13:37",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607218004,
+      "text": "17:13:38",
+      "expected": "17:13:38",
+      "domObserverDelayMs": 4,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607219006,
+      "text": "17:13:39",
+      "expected": "17:13:39",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607220005,
+      "text": "17:13:40",
+      "expected": "17:13:40",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607221006,
+      "text": "17:13:41",
+      "expected": "17:13:41",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607222005,
+      "text": "17:13:42",
+      "expected": "17:13:42",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607223006,
+      "text": "17:13:43",
+      "expected": "17:13:43",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607224006,
+      "text": "17:13:44",
+      "expected": "17:13:44",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607225006,
+      "text": "17:13:45",
+      "expected": "17:13:45",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607226006,
+      "text": "17:13:46",
+      "expected": "17:13:46",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607227006,
+      "text": "17:13:47",
+      "expected": "17:13:47",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607228006,
+      "text": "17:13:48",
+      "expected": "17:13:48",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607229006,
+      "text": "17:13:49",
+      "expected": "17:13:49",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607230006,
+      "text": "17:13:50",
+      "expected": "17:13:50",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607231006,
+      "text": "17:13:51",
+      "expected": "17:13:51",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607232006,
+      "text": "17:13:52",
+      "expected": "17:13:52",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607233006,
+      "text": "17:13:53",
+      "expected": "17:13:53",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607234006,
+      "text": "17:13:54",
+      "expected": "17:13:54",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607235005,
+      "text": "17:13:55",
+      "expected": "17:13:55",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607236005,
+      "text": "17:13:56",
+      "expected": "17:13:56",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607237001,
+      "text": "17:13:57",
+      "expected": "17:13:57",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607238005,
+      "text": "17:13:58",
+      "expected": "17:13:58",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607239005,
+      "text": "17:13:59",
+      "expected": "17:13:59",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607240006,
+      "text": "17:14:00",
+      "expected": "17:14:00",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607241001,
+      "text": "17:14:01",
+      "expected": "17:14:01",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607242005,
+      "text": "17:14:02",
+      "expected": "17:14:02",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607243005,
+      "text": "17:14:03",
+      "expected": "17:14:03",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607244006,
+      "text": "17:14:04",
+      "expected": "17:14:04",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607245005,
+      "text": "17:14:05",
+      "expected": "17:14:05",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 5
+    },
+    {
+      "wall": 1793607246001,
+      "text": "17:14:06",
+      "expected": "17:14:06",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607247006,
+      "text": "17:14:07",
+      "expected": "17:14:07",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607248002,
+      "text": "17:14:08",
+      "expected": "17:14:08",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607249001,
+      "text": "17:14:09",
+      "expected": "17:14:09",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607250001,
+      "text": "17:14:10",
+      "expected": "17:14:10",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607251006,
+      "text": "17:14:11",
+      "expected": "17:14:11",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607252002,
+      "text": "17:14:12",
+      "expected": "17:14:12",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607253006,
+      "text": "17:14:13",
+      "expected": "17:14:13",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607254001,
+      "text": "17:14:14",
+      "expected": "17:14:14",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607255005,
+      "text": "17:14:15",
+      "expected": "17:14:15",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607256001,
+      "text": "17:14:16",
+      "expected": "17:14:16",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607257006,
+      "text": "17:14:17",
+      "expected": "17:14:17",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607258001,
+      "text": "17:14:18",
+      "expected": "17:14:18",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 1
+    },
+    {
+      "wall": 1793607259001,
+      "text": "17:14:19",
+      "expected": "17:14:19",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607260006,
+      "text": "17:14:20",
+      "expected": "17:14:20",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607261001,
+      "text": "17:14:21",
+      "expected": "17:14:21",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607262006,
+      "text": "17:14:22",
+      "expected": "17:14:22",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607263002,
+      "text": "17:14:23",
+      "expected": "17:14:23",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607264002,
+      "text": "17:14:24",
+      "expected": "17:14:24",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607265001,
+      "text": "17:14:25",
+      "expected": "17:14:25",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607266002,
+      "text": "17:14:26",
+      "expected": "17:14:26",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607267002,
+      "text": "17:14:27",
+      "expected": "17:14:27",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607268006,
+      "text": "17:14:28",
+      "expected": "17:14:28",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607269002,
+      "text": "17:14:29",
+      "expected": "17:14:29",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607270001,
+      "text": "17:14:30",
+      "expected": "17:14:30",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607271006,
+      "text": "17:14:31",
+      "expected": "17:14:31",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607272002,
+      "text": "17:14:32",
+      "expected": "17:14:32",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607273002,
+      "text": "17:14:33",
+      "expected": "17:14:33",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607274003,
+      "text": "17:14:34",
+      "expected": "17:14:34",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607275005,
+      "text": "17:14:35",
+      "expected": "17:14:35",
+      "domObserverDelayMs": 5,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607276002,
+      "text": "17:14:36",
+      "expected": "17:14:36",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607277001,
+      "text": "17:14:37",
+      "expected": "17:14:37",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607278006,
+      "text": "17:14:38",
+      "expected": "17:14:38",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607279001,
+      "text": "17:14:39",
+      "expected": "17:14:39",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607280001,
+      "text": "17:14:40",
+      "expected": "17:14:40",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607281002,
+      "text": "17:14:41",
+      "expected": "17:14:41",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607282002,
+      "text": "17:14:42",
+      "expected": "17:14:42",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607283002,
+      "text": "17:14:43",
+      "expected": "17:14:43",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607284006,
+      "text": "17:14:44",
+      "expected": "17:14:44",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607285002,
+      "text": "17:14:45",
+      "expected": "17:14:45",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607286001,
+      "text": "17:14:46",
+      "expected": "17:14:46",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 1
+    },
+    {
+      "wall": 1793607287001,
+      "text": "17:14:47",
+      "expected": "17:14:47",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 1
+    },
+    {
+      "wall": 1793607288002,
+      "text": "17:14:48",
+      "expected": "17:14:48",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607289001,
+      "text": "17:14:49",
+      "expected": "17:14:49",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607290001,
+      "text": "17:14:50",
+      "expected": "17:14:50",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607291002,
+      "text": "17:14:51",
+      "expected": "17:14:51",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607292002,
+      "text": "17:14:52",
+      "expected": "17:14:52",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607293001,
+      "text": "17:14:53",
+      "expected": "17:14:53",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607294001,
+      "text": "17:14:54",
+      "expected": "17:14:54",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 1
+    },
+    {
+      "wall": 1793607295002,
+      "text": "17:14:55",
+      "expected": "17:14:55",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607296001,
+      "text": "17:14:56",
+      "expected": "17:14:56",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607297002,
+      "text": "17:14:57",
+      "expected": "17:14:57",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607298001,
+      "text": "17:14:58",
+      "expected": "17:14:58",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 1
+    },
+    {
+      "wall": 1793607299002,
+      "text": "17:14:59",
+      "expected": "17:14:59",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607300001,
+      "text": "17:15:00",
+      "expected": "17:15:00",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607301002,
+      "text": "17:15:01",
+      "expected": "17:15:01",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607302001,
+      "text": "17:15:02",
+      "expected": "17:15:02",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607303006,
+      "text": "17:15:03",
+      "expected": "17:15:03",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 6
+    },
+    {
+      "wall": 1793607304002,
+      "text": "17:15:04",
+      "expected": "17:15:04",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607305001,
+      "text": "17:15:05",
+      "expected": "17:15:05",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 1
+    },
+    {
+      "wall": 1793607306002,
+      "text": "17:15:06",
+      "expected": "17:15:06",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607307002,
+      "text": "17:15:07",
+      "expected": "17:15:07",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607308003,
+      "text": "17:15:08",
+      "expected": "17:15:08",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 4
+    },
+    {
+      "wall": 1793607309002,
+      "text": "17:15:09",
+      "expected": "17:15:09",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607310001,
+      "text": "17:15:10",
+      "expected": "17:15:10",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607311001,
+      "text": "17:15:11",
+      "expected": "17:15:11",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607312002,
+      "text": "17:15:12",
+      "expected": "17:15:12",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607313001,
+      "text": "17:15:13",
+      "expected": "17:15:13",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607314001,
+      "text": "17:15:14",
+      "expected": "17:15:14",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607315006,
+      "text": "17:15:15",
+      "expected": "17:15:15",
+      "domObserverDelayMs": 6,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 7
+    },
+    {
+      "wall": 1793607316002,
+      "text": "17:15:16",
+      "expected": "17:15:16",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607317002,
+      "text": "17:15:17",
+      "expected": "17:15:17",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607318002,
+      "text": "17:15:18",
+      "expected": "17:15:18",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607319001,
+      "text": "17:15:19",
+      "expected": "17:15:19",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607320002,
+      "text": "17:15:20",
+      "expected": "17:15:20",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607321001,
+      "text": "17:15:21",
+      "expected": "17:15:21",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607322001,
+      "text": "17:15:22",
+      "expected": "17:15:22",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607323002,
+      "text": "17:15:23",
+      "expected": "17:15:23",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607324002,
+      "text": "17:15:24",
+      "expected": "17:15:24",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607325001,
+      "text": "17:15:25",
+      "expected": "17:15:25",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607326002,
+      "text": "17:15:26",
+      "expected": "17:15:26",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607327002,
+      "text": "17:15:27",
+      "expected": "17:15:27",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607328001,
+      "text": "17:15:28",
+      "expected": "17:15:28",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 1
+    },
+    {
+      "wall": 1793607329002,
+      "text": "17:15:29",
+      "expected": "17:15:29",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607330001,
+      "text": "17:15:30",
+      "expected": "17:15:30",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607331002,
+      "text": "17:15:31",
+      "expected": "17:15:31",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607332001,
+      "text": "17:15:32",
+      "expected": "17:15:32",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 1
+    },
+    {
+      "wall": 1793607333002,
+      "text": "17:15:33",
+      "expected": "17:15:33",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607334002,
+      "text": "17:15:34",
+      "expected": "17:15:34",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607335002,
+      "text": "17:15:35",
+      "expected": "17:15:35",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607336001,
+      "text": "17:15:36",
+      "expected": "17:15:36",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607337003,
+      "text": "17:15:37",
+      "expected": "17:15:37",
+      "domObserverDelayMs": 3,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607338001,
+      "text": "17:15:38",
+      "expected": "17:15:38",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607339001,
+      "text": "17:15:39",
+      "expected": "17:15:39",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 1
+    },
+    {
+      "wall": 1793607340002,
+      "text": "17:15:40",
+      "expected": "17:15:40",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607341002,
+      "text": "17:15:41",
+      "expected": "17:15:41",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607342002,
+      "text": "17:15:42",
+      "expected": "17:15:42",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607343001,
+      "text": "17:15:43",
+      "expected": "17:15:43",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607344002,
+      "text": "17:15:44",
+      "expected": "17:15:44",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607345001,
+      "text": "17:15:45",
+      "expected": "17:15:45",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607346002,
+      "text": "17:15:46",
+      "expected": "17:15:46",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607347002,
+      "text": "17:15:47",
+      "expected": "17:15:47",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607348001,
+      "text": "17:15:48",
+      "expected": "17:15:48",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607349002,
+      "text": "17:15:49",
+      "expected": "17:15:49",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607350002,
+      "text": "17:15:50",
+      "expected": "17:15:50",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607351001,
+      "text": "17:15:51",
+      "expected": "17:15:51",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607352002,
+      "text": "17:15:52",
+      "expected": "17:15:52",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607353001,
+      "text": "17:15:53",
+      "expected": "17:15:53",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607354002,
+      "text": "17:15:54",
+      "expected": "17:15:54",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607355002,
+      "text": "17:15:55",
+      "expected": "17:15:55",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607356002,
+      "text": "17:15:56",
+      "expected": "17:15:56",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607357001,
+      "text": "17:15:57",
+      "expected": "17:15:57",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607358002,
+      "text": "17:15:58",
+      "expected": "17:15:58",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607359002,
+      "text": "17:15:59",
+      "expected": "17:15:59",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607360001,
+      "text": "17:16:00",
+      "expected": "17:16:00",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607361002,
+      "text": "17:16:01",
+      "expected": "17:16:01",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607362001,
+      "text": "17:16:02",
+      "expected": "17:16:02",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607363002,
+      "text": "17:16:03",
+      "expected": "17:16:03",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607364002,
+      "text": "17:16:04",
+      "expected": "17:16:04",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607365002,
+      "text": "17:16:05",
+      "expected": "17:16:05",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607366002,
+      "text": "17:16:06",
+      "expected": "17:16:06",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607367002,
+      "text": "17:16:07",
+      "expected": "17:16:07",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607368002,
+      "text": "17:16:08",
+      "expected": "17:16:08",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607369001,
+      "text": "17:16:09",
+      "expected": "17:16:09",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607370001,
+      "text": "17:16:10",
+      "expected": "17:16:10",
+      "domObserverDelayMs": 1,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 2
+    },
+    {
+      "wall": 1793607371002,
+      "text": "17:16:11",
+      "expected": "17:16:11",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607372002,
+      "text": "17:16:12",
+      "expected": "17:16:12",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607373002,
+      "text": "17:16:13",
+      "expected": "17:16:13",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607374002,
+      "text": "17:16:14",
+      "expected": "17:16:14",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607375002,
+      "text": "17:16:15",
+      "expected": "17:16:15",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607376002,
+      "text": "17:16:16",
+      "expected": "17:16:16",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607377002,
+      "text": "17:16:17",
+      "expected": "17:16:17",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    },
+    {
+      "wall": 1793607378002,
+      "text": "17:16:18",
+      "expected": "17:16:18",
+      "domObserverDelayMs": 2,
+      "missedSeconds": 0,
+      "visibility": "visible",
+      "rafDelayMs": 3
+    }
+  ],
+  "visibility": [],
+  "finished": "2026-11-02T08:16:18.126Z",
+  "engine": "Playwright WebKit headless",
+  "durationMs": 610131,
+  "summary": {
+    "samples": 611,
+    "domObserverMaxMs": 7,
+    "domObserverP95Ms": 6,
+    "rafMaxMs": 23,
+    "wrongText": 0,
+    "missedSeconds": 0,
+    "hiddenSamples": 0,
+    "firstMinuteMean": 2.2,
+    "lastMinuteMean": 1.6833333333333333
+  }
+}

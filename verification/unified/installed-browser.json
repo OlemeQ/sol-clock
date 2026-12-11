@@ -1,0 +1,60 @@
+{
+  "at": "2026-11-02T14:02:04.074Z",
+  "environment": "isolated WebKit storage at installed URL; not actual Dock document",
+  "mode_buttons": 0,
+  "clock_visible": true,
+  "timer_visible": true,
+  "scripts": [
+    "http://127.0.0.1:4173/assets/index-kEH-D-0i.js"
+  ],
+  "active": "activated",
+  "caches": [
+    "sol-clock:http://127.0.0.1:4173/:8073ebc565297230"
+  ],
+  "manifest": {
+    "id": "./",
+    "name": "Sol — 시계와 집중",
+    "short_name": "Sol",
+    "description": "전체화면 디지털 시계와 뽀모도로",
+    "lang": "ko",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#121411",
+    "theme_color": "#121411",
+    "icons": [
+      {
+        "src": "icon-192.png",
+        "sizes": "192x192",
+        "type": "image/png",
+        "purpose": "any"
+      },
+      {
+        "src": "icon-512.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "any"
+      }
+    ]
+  },
+  "icons": [
+    {
+      "size": 192,
+      "sha256": "63fb49d9b51e26f93bcf7f2800fcd76349666649b00e55d1b62e021e6e252970"
+    },
+    {
+      "size": 512,
+      "sha256": "43fc4b70f52c4bc27f7831446b392f95f0ce98dd08ccabcbe0172cf68024cfe2"
+    }
+  ],
+  "favicon_resource_status": [
+    {
+      "url": "http://127.0.0.1:4173/icon-192.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/icon.svg",
+      "status": 200
+    }
+  ]
+}

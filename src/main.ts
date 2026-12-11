@@ -1,0 +1,496 @@
+import "./style.css";
+import {
+  boundaryDelay,
+  clockText,
+  countdownText,
+  dateText,
+  dayKey,
+} from "./clock";
+import {
+  advance,
+  applySettings,
+  initialState,
+  pause,
+  reset,
+  resolveRecovery,
+  restore,
+  start,
+  type Settings,
+  type State,
+} from "./timer";
+import { load, save } from "./storage";
+import { createChimes } from "./sound";
+import { offsetView, parseReport, type OffsetReport } from "./offset";
+const $ = <T extends HTMLElement = HTMLElement>(selector: string) =>
+  document.querySelector<T>(selector)!;
+const sample = () => ({ wall: Date.now(), mono: performance.now() });
+let state = initialState(sample());
+let writable = false,
+  storageFailed = false,
+  loadFailed = false,
+  lastSave = 0;
+let timerHandle: ReturnType<typeof setTimeout>,
+  hideHandle: ReturnType<typeof setTimeout>;
+const chimes = createChimes((message) => showNotice(message));
+let resetId = "";
+let historySignature = "";
+let nextClockAt = 0;
+const settings = $<HTMLDialogElement>("#settings");
+const recovery = $<HTMLDialogElement>("#recovery");
+const resetDialog = $<HTMLDialogElement>("#reset-dialog");
+const form = $<HTMLFormElement>("#settings-form");
+const field = <T extends HTMLInputElement | HTMLSelectElement>(name: string) =>
+  form.elements.namedItem(name) as T;
+function showNotice(message: string) {
+  $("#notice-text").textContent = message;
+  $("#notice").hidden = false;
+  reveal();
+}
+function reportStorage(message: string) {
+  $("#storage-message").textContent = message;
+  $("#storage-banner").hidden = false;
+  render();
+}
+function persist(next: State): boolean {
+  try {
+    save(localStorage, next);
+    state = next;
+    lastSave = performance.now();
+    return true;
+  } catch {
+    storageFailed = true;
+    reportStorage(
+      "저장하지 못했습니다. 타이머와 기록 확정을 멈췄습니다. 저장 공간·브라우저 설정을 확인한 뒤 다시 시도해 주세요.",
+    );
+    return false;
+  }
+}
+function commit(next: State) {
+  if (!writable || storageFailed) return;
+  const previous = state;
+  if (persist(next)) {
+    afterTransition(previous);
+    render();
+    scheduleTick();
+  }
+}
+function afterTransition(previous: State) {
+  if (previous.timer.id !== state.timer.id && previous.timer.status === "running" &&
+      previous.records !== state.records &&
+      (state.timer.status === "ready" || state.timer.status === "running" || state.timer.status === "paused")) {
+    const automatic = state.timer.status === "running";
+    showNotice(state.timer.phase === "break"
+      ? (automatic ? "집중을 마쳤습니다. 휴식 중입니다." : "집중을 마쳤습니다. 준비되면 휴식을 시작하세요.")
+      : (automatic ? "휴식을 마쳤습니다. 다음 집중 중입니다." : "휴식을 마쳤습니다. 준비되면 다음 집중을 시작하세요."));
+    // If a delayed callback crossed multiple boundaries, play only the latest chime.
+    if (state.settings.sound) void chimes.play(state.timer.phase === "break" ? "focus" : "break");
+  }
+}
+function tick() {
+  const now = sample();
+  if (writable && !storageFailed) {
+    const next = advance(state, now);
+    const transition =
+      next.timer.id !== state.timer.id ||
+      next.timer.status !== state.timer.status;
+    if (transition || performance.now() - lastSave >= 15000) {
+      const previous = state;
+      if (persist(next)) afterTransition(previous);
+    } else state = next;
+  }
+  render(now.wall);
+  scheduleTick();
+}
+function scheduleTick() {
+  clearTimeout(timerHandle);
+  // Keep one timeout, but give the clock and countdown their own boundaries.
+  // Keep deadlines from the rendered sample so work crossing a boundary
+  // catches up immediately instead of skipping that second.
+  const now = sample(),
+    t = state.timer;
+  let delay = Math.min(boundaryDelay(now.wall), nextClockAt - now.wall);
+  if (writable && !storageFailed && t.status === "running") {
+    const elapsed = t.elapsedMs + (now.mono - t.anchor.mono);
+    delay = Math.min(
+      delay,
+      t.elapsedMs + boundaryDelay(t.elapsedMs) - elapsed,
+      t.durationMs - elapsed,
+    );
+  }
+  timerHandle = setTimeout(tick, Math.max(1, delay));
+}
+function render(now = Date.now()) {
+  nextClockAt = now + boundaryDelay(now);
+  const t = state.timer,
+    s = state.settings;
+  document.body.dataset.theme = s.theme;
+  $('meta[name="theme-color"]').setAttribute(
+    "content",
+    s.theme === "dark" ? "#121411" : "#f3f2eb",
+  );
+  const clock = $<HTMLTimeElement>("#clock");
+  clock.textContent = clockText(now, s.seconds);
+  clock.dateTime = new Date(now).toISOString();
+  clock.classList.toggle("no-seconds", !s.seconds);
+  $("#date").textContent = dateText(now);
+  $("#footer-clock").textContent = `${clockText(now, s.seconds)} · 서울`;
+  const remaining = t.durationMs - t.elapsedMs;
+  $("#countdown").textContent = countdownText(remaining);
+  const phase = t.phase === "focus" ? "집중" : "휴식";
+  $("#phase").textContent = phase;
+  $("#timer-status").textContent = {
+    ready: "시작 전",
+    running: "진행 중",
+    paused: "일시정지",
+    recovery: "시간 확인 필요",
+  }[t.status];
+  $("#toggle-timer").textContent =
+    t.status === "running"
+      ? "일시정지"
+      : t.status === "paused"
+        ? "재개"
+        : t.status === "recovery"
+          ? "시간 확인"
+          : `${phase} 시작`;
+  const progress = Math.min(100, (t.elapsedMs / t.durationMs) * 100);
+  $("#progress-fill").style.width = `${progress}%`;
+  $(".progress-track").setAttribute(
+    "aria-valuenow",
+    String(Math.round(progress)),
+  );
+  const rows = state.records[dayKey(now)] ?? [];
+  $("#today-count").textContent = String(rows.length);
+  $("#goal").textContent = String(s.goal);
+  $("#today-minutes").textContent = String(
+    rows.reduce((sum, row) => sum + row.minutes, 0),
+  );
+  $("#goal-minutes").textContent = String(s.goal * s.focusMinutes);
+  const signature = Object.entries(state.records)
+    .map(([d, r]) => `${d}:${r.length}`)
+    .join("|");
+  if (signature !== historySignature) {
+    historySignature = signature;
+    const fragment = document.createDocumentFragment();
+    for (const [day, records] of Object.entries(state.records).sort(
+      ([a], [b]) => b.localeCompare(a),
+    )) {
+      const row = document.createElement("div");
+      row.className = "history-row";
+      const date = document.createElement("span");
+      date.textContent = day;
+      const total = document.createElement("span");
+      total.textContent = `${records.length}회 · ${records.reduce((sum, r) => sum + r.minutes, 0)}분`;
+      row.append(date, total);
+      fragment.append(row);
+    }
+    $("#history-rows").replaceChildren(fragment);
+  }
+  const disabled = !writable || storageFailed;
+  for (const id of [
+    "#settings-open",
+    "#toggle-timer",
+    "#reset-timer",
+  ])
+    $<HTMLButtonElement>(id).disabled = disabled;
+  if (t.status === "recovery" && writable && !storageFailed && !recovery.open) {
+    settings.close();
+    resetDialog.close();
+    $("#recovery-reason").textContent =
+      t.recovery?.reason === "reload"
+        ? "앱을 다시 열었습니다. 마지막 저장 이후에도 집중하셨나요?"
+        : t.recovery?.reason === "clock"
+          ? "시스템 시각 변경 또는 잠자기 흔적이 있습니다. 이 시간에도 집중하셨나요?"
+          : "긴 실행 공백이 감지되었습니다. 이 시간에도 집중하셨나요?";
+    $("#recovery-times").textContent =
+      `확인된 시간 ${countdownText(t.elapsedMs)} · 포함 시 ${countdownText(t.recovery!.candidateMs)}`;
+    recovery.showModal();
+    reveal();
+  }
+}
+function reveal() {
+  document.body.classList.remove("controls-hidden");
+  clearTimeout(hideHandle);
+  hideHandle = setTimeout(() => {
+    if (
+      !document.querySelector("dialog[open]") &&
+      !document.querySelector(":focus-visible") &&
+      $("#storage-banner").hidden
+    )
+      document.body.classList.add("controls-hidden");
+  }, 4000);
+}
+function prepareAudio() {
+  if (state.settings.sound) void chimes.prepare();
+}
+function toggleTimer() {
+  if (!writable || storageFailed) return;
+  prepareAudio();
+  $("#notice").hidden = true;
+  const now = sample();
+  commit(
+    state.timer.status === "running" ? pause(state, now) : start(state, now),
+  );
+}
+function requestReset() {
+  if (!writable || storageFailed) return;
+  if (state.timer.status === "ready") return;
+  if (state.timer.status === "recovery") {
+    render();
+    return;
+  }
+  resetId = state.timer.id;
+  resetDialog.showModal();
+  reveal();
+}
+function openSettings() {
+  if (!writable || storageFailed || recovery.open) return;
+  for (const name of ["focusMinutes", "breakMinutes", "goal", "theme"] as const)
+    field(name).value = String(state.settings[name]);
+  for (const name of ["seconds", "sound", "autoCycle"] as const)
+    field<HTMLInputElement>(name).checked = state.settings[name];
+  updateGoal();
+  settings.showModal();
+  reveal();
+}
+function updateGoal() {
+  $("#settings-goal").textContent =
+    `목표 집중시간 ${Number(field("focusMinutes").value) * Number(field("goal").value)}분 / 일`;
+}
+async function fullscreen() {
+  reveal();
+  if (!document.fullscreenEnabled) {
+    showNotice(
+      "이 환경에서는 웹 전체화면을 사용할 수 없습니다. macOS 창의 초록색 버튼 또는 ⌃⌘F를 사용하세요.",
+    );
+    return;
+  }
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    showNotice(
+      "전체화면 요청을 완료하지 못했습니다. 버튼을 다시 누르거나 macOS 창의 초록색 버튼을 사용하세요.",
+    );
+  }
+}
+$("#toggle-timer").addEventListener("click", toggleTimer);
+$("#reset-timer").addEventListener("click", requestReset);
+$("#reset-cancel").addEventListener("click", () => resetDialog.close());
+$("#reset-confirm").addEventListener("click", () => {
+  resetDialog.close();
+  if (resetId === state.timer.id) commit(reset(state, sample()));
+});
+$("#settings-open").addEventListener("click", openSettings);
+$("#settings-close").addEventListener("click", () => settings.close());
+$("#fullscreen").addEventListener("click", () => void fullscreen());
+$("#notice-close").addEventListener("click", () => {
+  $("#notice").hidden = true;
+});
+form.addEventListener("input", updateGoal);
+for (const phase of ["focus", "break"] as const) {
+  $("#preview-" + phase).addEventListener("click", () => { void chimes.play(phase); });
+}
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!form.reportValidity()) return;
+  const next: Settings = {
+    focusMinutes: Number(field("focusMinutes").value),
+    breakMinutes: Number(field("breakMinutes").value),
+    goal: Number(field("goal").value),
+    theme: field("theme").value as Settings["theme"],
+    seconds: field<HTMLInputElement>("seconds").checked,
+    sound: field<HTMLInputElement>("sound").checked,
+    autoCycle: field<HTMLInputElement>("autoCycle").checked,
+  };
+  commit(applySettings(advance(state, sample()), next));
+  settings.close();
+  prepareAudio();
+});
+for (const [id, include] of [
+  ["#recovery-include", true],
+  ["#recovery-exclude", false],
+] as const) {
+  $(id).addEventListener("click", () => {
+    const next = resolveRecovery(state, include, sample());
+    recovery.close();
+    commit(next);
+  });
+}
+recovery.addEventListener("cancel", (event) => event.preventDefault());
+$("#storage-retry").addEventListener("click", () => {
+  if (loadFailed || !writable) {
+    location.reload();
+    return;
+  }
+  const next = restore(state, sample());
+  storageFailed = false;
+  if (persist(next)) {
+    $("#storage-banner").hidden = true;
+    render();
+  }
+});
+document.addEventListener("fullscreenchange", () => {
+  const active = !!document.fullscreenElement;
+  $("#fullscreen").setAttribute(
+    "aria-label",
+    active ? "전체화면 해제" : "전체화면 진입",
+  );
+  reveal();
+  tick();
+});
+document.addEventListener("keydown", (event) => {
+  reveal();
+  if (
+    event.metaKey ||
+    event.ctrlKey ||
+    event.altKey ||
+    event.repeat ||
+    event.isComposing
+  )
+    return;
+  const target = event.target as HTMLElement;
+  if (target.closest("input,textarea,select") || target.isContentEditable)
+    return;
+  if (document.querySelector("dialog[open]")) return;
+  // Preserve native Space activation on focused buttons and links.
+  if (event.code === "Space" && target.closest("button,a,summary")) return;
+  // code identifies the physical key even when key contains a Hangul jamo.
+  // isComposing above guards actual composition, not the selected input source.
+  switch (event.code) {
+    case "Space":
+      event.preventDefault();
+      toggleTimer();
+      break;
+    case "KeyF":
+      event.preventDefault();
+      void fullscreen();
+      break;
+    case "KeyS":
+      event.preventDefault();
+      openSettings();
+      break;
+    case "KeyR":
+      event.preventDefault();
+      requestReset();
+      break;
+  }
+});
+for (const event of ["pointermove", "pointerdown", "focusin", "touchstart"])
+  document.addEventListener(event, reveal, { passive: true });
+function checkpoint() {
+  if (writable && !storageFailed) {
+    const next = advance(state, sample());
+    const previous = state;
+    if (persist(next)) afterTransition(previous);
+  }
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) checkpoint();
+  else {
+    tick();
+    reveal();
+  }
+});
+window.addEventListener("focus", () => {
+  tick();
+  reveal();
+});
+window.addEventListener("pageshow", () => tick());
+window.addEventListener("pagehide", checkpoint);
+// The local server measures the macOS clock with sntp; shown, never applied.
+let offsetWarned = false;
+async function refreshOffset() {
+  const element = $("#clock-offset");
+  let report: OffsetReport | null = null;
+  try {
+    const res = await fetch("./clock-offset", { cache: "no-store" });
+    // Servers without the monitor (dev/preview) have nothing to report.
+    if (!res.headers.get("content-type")?.includes("application/json")) {
+      element.hidden = true;
+      return;
+    }
+    report = parseReport(await res.json());
+  } catch {}
+  const view = offsetView(report, Date.now());
+  element.textContent = view.text;
+  element.title = view.title;
+  element.classList.toggle("warn", view.warn);
+  element.hidden = false;
+  if (view.warn && !offsetWarned)
+    showNotice(
+      `시스템 시계가 ${view.text}입니다. macOS 시스템 설정 → 일반 → 날짜 및 시간에서 자동 설정을 확인하세요.`,
+    );
+  offsetWarned = view.warn;
+}
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) void refreshOffset();
+});
+setInterval(() => void refreshOffset(), 5 * 60_000);
+void refreshOffset();
+async function boot() {
+  if (!navigator.locks) {
+    reportStorage(
+      "이 브라우저에는 안전한 단일 창 저장 기능이 없습니다. 최신 Safari에서 열어 주세요. 시간 표시만 가능하며 타이머 조작은 잠겨 있습니다.",
+    );
+    return;
+  }
+  await navigator.locks.request(
+    "sol-clock-writer",
+    { ifAvailable: true },
+    async (lock) => {
+      if (!lock) {
+        reportStorage(
+          "다른 창에서 Sol이 실행 중입니다. 그 창을 닫은 뒤 다시 시도해 주세요.",
+        );
+        return;
+      }
+      try {
+        state = restore(load(localStorage, sample()), sample());
+        writable = true;
+        persist(state);
+        render();
+        tick();
+        reveal();
+      } catch {
+        loadFailed = true;
+        writable = false;
+        reportStorage(
+          "저장 데이터를 읽을 수 없습니다. 기존 데이터는 덮어쓰지 않았습니다. 브라우저 저장소를 확인해 주세요.",
+        );
+      }
+      // The browser releases this origin-wide lock when the document is destroyed.
+      await new Promise<void>(() => {});
+    },
+  );
+}
+render();
+tick();
+void boot();
+reveal();
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  navigator.serviceWorker
+    .register(`${import.meta.env.BASE_URL}sw.js`, {
+      scope: import.meta.env.BASE_URL,
+    })
+    .then(async (registration) => {
+      if (!registration.active) {
+        await new Promise<void>((resolve) => {
+          const worker = registration.installing ?? registration.waiting;
+          if (!worker) {
+            resolve();
+            return;
+          }
+          worker.addEventListener("statechange", () => {
+            if (worker.state === "activated") resolve();
+          });
+        });
+      }
+      $("#offline-status").textContent = "오프라인 준비됨";
+    })
+    .catch(() => {
+      $("#offline-status").textContent = "오프라인 준비 실패 · 온라인 사용 중";
+    });
+} else
+  $("#offline-status").textContent = import.meta.env.DEV
+    ? "개발 모드 · 오프라인 제외"
+    : "오프라인 미지원";

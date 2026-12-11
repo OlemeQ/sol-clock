@@ -1,0 +1,25 @@
+# package.json devDependencies (pinned)
+{
+  "@playwright/test": "1.64.1",
+  "typescript": "7.0.2",
+  "vite": "8.3.5",
+  "vitest": "5.0.5",
+  "@types/node": "26.6.6"
+}
+# package-lock.json root devDependencies
+{
+  "@playwright/test": "1.64.1",
+  "@types/node": "26.6.6",
+  "typescript": "7.0.2",
+  "vite": "8.3.5",
+  "vitest": "5.0.5"
+}
+# lock entries other than the root: identical to before pinning (checked by JSON diff)
+# npm ls --depth=0
+sol-clock@1.0.0 .
++-- @playwright/test@1.64.1
++-- @types/node@26.6.6
++-- typescript@7.0.2
++-- vite@8.3.5
+`-- vitest@5.0.5
+

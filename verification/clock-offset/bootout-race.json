@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-12-11T12:17:32.871+09:00",
+  "tool": "/bin/launchctl bootout then repeated launchctl print",
+  "meaning": "printPollsReturningLoaded > 0: launchctl print still reported the job as loaded after bootout returned (the condition that made the old start() skip bootstrap). stillListedMs includes the final print call that reported it gone.",
+  "trials": [
+    {
+      "trial": 1,
+      "pidBefore": 332,
+      "bootoutExit": 0,
+      "stillListedMs": 8.6,
+      "printPollsReturningLoaded": 2
+    },
+    {
+      "trial": 2,
+      "pidBefore": 5666,
+      "bootoutExit": 0,
+      "stillListedMs": 5.1,
+      "printPollsReturningLoaded": 0
+    },
+    {
+      "trial": 3,
+      "pidBefore": 5694,
+      "bootoutExit": 0,
+      "stillListedMs": 5.4,
+      "printPollsReturningLoaded": 0
+    },
+    {
+      "trial": 4,
+      "pidBefore": 5708,
+      "bootoutExit": 0,
+      "stillListedMs": 5.7,
+      "printPollsReturningLoaded": 0
+    },
+    {
+      "trial": 5,
+      "pidBefore": 5737,
+      "bootoutExit": 0,
+      "stillListedMs": 3.2,
+      "printPollsReturningLoaded": 0
+    }
+  ],
+  "finalPid": 5763,
+  "http": 200,
+  "note": "Intermittent. During the 2026-12-11 investigation, 3 of 3 trials showed one loaded poll (~20 ms)."
+}

@@ -1,0 +1,20 @@
+{
+  "at": "2026-11-02T13:54:53.212Z",
+  "geometry": [
+    {
+      "pane": "#clock-view",
+      "x": 0,
+      "y": 117,
+      "width": 720,
+      "height": 699
+    },
+    {
+      "pane": "#pomodoro-view",
+      "x": 720,
+      "y": 117,
+      "width": 720,
+      "height": 699
+    }
+  ],
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"512\" height=\"512\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#121411\"/>\n  <circle cx=\"256\" cy=\"256\" r=\"148\" fill=\"none\" stroke=\"#d0dfab\" stroke-width=\"12\"/>\n  <path d=\"M256 154v102l68 44\" fill=\"none\" stroke=\"#eeeede\" stroke-width=\"18\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <circle cx=\"256\" cy=\"256\" r=\"13\" fill=\"#d0dfab\"/>\n</svg>\n"
+}

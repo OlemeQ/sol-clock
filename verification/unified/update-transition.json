@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-02T13:58:03.017Z",
+  "environment": "isolated WebKit context, disposable copy, port4177; no production user data",
+  "old_script": "./assets/index-BNY0pzL1.js",
+  "old_page_uninterrupted": true,
+  "old_icon_cached": true,
+  "old_js_retained": true,
+  "new_script": "./assets/index-kEH-D-0i.js",
+  "data_identical_after_reopen": true,
+  "new_icon_cached": true,
+  "active_caches": [
+    "sol-clock:http://127.0.0.1:4177/:8073ebc565297230"
+  ],
+  "result": "PASS"
+}

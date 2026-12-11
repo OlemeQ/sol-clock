@@ -1,0 +1,281 @@
+
+> sol-clock@1.0.0 test:browser
+> playwright test --config playwright.autocycle.config.ts
+
+[WebServer] (node:57082) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:57127) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 86 tests using 1 worker
+
+(node:57128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [webkit] › tests/browser/app.spec.ts:4:1 › unified clock, timer, settings and input shortcut isolation (490ms)
+  ✓   2 [webkit] › tests/browser/app.spec.ts:29:1 › running restore asks before credit, confirmation is idempotent (228ms)
+  ✓   3 [webkit] › tests/browser/app.spec.ts:52:1 › reset requires confirmation and discards no completed records (240ms)
+  ✓   4 [webkit] › tests/browser/app.spec.ts:66:1 › offline production reload uses cached assets (217ms)
+  ✓   5 [webkit] › tests/browser/app.spec.ts:80:1 › second tab cannot mutate writer state (333ms)
+  ✓   6 [webkit] › tests/browser/app.spec.ts:89:1 › corrupt storage is preserved and blocks edits (173ms)
+  ✓   7 [webkit] › tests/browser/app.spec.ts:101:1 › quota failure blocks further writes (173ms)
+  ✓   8 [webkit] › tests/browser/app.spec.ts:115:1 › small viewports fit and controls remain keyboard reachable (178ms)
+  ✘   9 [webkit] › tests/browser/app.spec.ts:130:1 › cancelling a segment does not announce completion (5.2s)
+(node:57344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 [webkit] › tests/browser/app.spec.ts:138:1 › initial storage failure retains the single-writer lock during retry (407ms)
+  ✓  11 [webkit] › tests/browser/app.spec.ts:167:1 › failed completion is retried once after storage recovers (284ms)
+  ✓  12 [webkit] › tests/browser/app.spec.ts:207:1 › system clock jumps update wall display and ask about timer elapsed (191ms)
+  ✓  13 [webkit] › tests/browser/app.spec.ts:223:1 › fullscreen rejection gives an actionable fallback (199ms)
+  ✓  14 [webkit] › tests/browser/app.spec.ts:233:1 › PWA also cold-reloads offline when hosted at a subpath (211ms)
+  ✓  15 [webkit] › tests/browser/app.spec.ts:246:1 › focus and break finish into standby with durable minutes and screen alerts (2.2s)
+  ✓  16 [webkit] › tests/browser/auto-cycle.spec.ts:20:1 › cycles, records exactly once, chimes once per transition and previews leave timer unchanged (4.2s)
+  ✓  17 [webkit] › tests/browser/auto-cycle.spec.ts:33:1 › manual mode also chimes and audio failure never blocks transition (3.3s)
+  ✓  18 [webkit] › tests/browser/icons.spec.ts:3:1 › app PNGs match the SVG with smooth rounded transparent edges (215ms)
+  ✓  19 [webkit] › tests/browser/icons.spec.ts:46:1 › settings sliders retain the fullscreen button size, theme and keyboard access (232ms)
+  ✓  20 [webkit] › tests/browser/timing.spec.ts:11:3 › countdown first second follows elapsed time at wall offset +10ms (202ms)
+  ✓  21 [webkit] › tests/browser/timing.spec.ts:11:3 › countdown first second follows elapsed time at wall offset +500ms (195ms)
+  ✓  22 [webkit] › tests/browser/timing.spec.ts:11:3 › countdown first second follows elapsed time at wall offset +990ms (197ms)
+  ✘  23 [webkit] › tests/browser/timing.spec.ts:25:1 › fractional pause/resume reaches the next elapsed second after 600ms, without cumulative rounding (6.7s)
+(node:57752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  24 [webkit] › tests/browser/timing.spec.ts:76:1 › a delayed callback recovers to actual elapsed time and reschedules its fractional remainder (313ms)
+  ✓  25 [webkit] › tests/browser/timing.spec.ts:110:1 › render work crossing the elapsed boundary catches up instead of skipping a countdown second (200ms)
+  ✓  26 [webkit] › tests/browser/timing.spec.ts:119:1 › render work crossing a wall boundary catches the clock up without waiting another second (196ms)
+  ✓  27 [webkit] › tests/browser/ui-shortcuts.spec.ts:30:1 › physical codes handle Korean key values for all letter shortcuts (205ms)
+  ✓  28 [webkit] › tests/browser/ui-shortcuts.spec.ts:50:1 › composition, modifier keys and key repeats do not invoke or cancel shortcuts (171ms)
+  ✓  29 [webkit] › tests/browser/ui-shortcuts.spec.ts:70:1 › editable focus includes inherited, empty and plaintext-only contenteditable (242ms)
+  ✓  30 [webkit] › tests/browser/ui-shortcuts.spec.ts:104:1 › focused buttons keep native Space and composition text is not intercepted (171ms)
+  ✓  31 [webkit] › tests/browser/ui-shortcuts.spec.ts:118:1 › unified screen keeps clock and fractional timer running together across settings (200ms)
+  ✓  32 [webkit] › tests/browser/ui-shortcuts.spec.ts:141:1 › split layout fits Air displays, small windows, long minutes and both themes (434ms)
+  ✓  33 [webkit] › tests/browser/ui-shortcuts.spec.ts:214:1 › short wide split windows keep expanded history clear of the footer (244ms)
+  ✓  34 [webkit] › tests/browser/unified-compat.spec.ts:7:5 › legacy clock/ready retains data in the unified layout (218ms)
+  ✓  35 [webkit] › tests/browser/unified-compat.spec.ts:7:5 › legacy clock/running retains data in the unified layout (255ms)
+  ✓  36 [webkit] › tests/browser/unified-compat.spec.ts:7:5 › legacy clock/paused retains data in the unified layout (208ms)
+  ✓  37 [webkit] › tests/browser/unified-compat.spec.ts:7:5 › legacy clock/recovery retains data in the unified layout (248ms)
+  ✓  38 [webkit] › tests/browser/unified-compat.spec.ts:7:5 › legacy pomodoro/ready retains data in the unified layout (205ms)
+  ✓  39 [webkit] › tests/browser/unified-compat.spec.ts:7:5 › legacy pomodoro/running retains data in the unified layout (239ms)
+  ✓  40 [webkit] › tests/browser/unified-compat.spec.ts:7:5 › legacy pomodoro/paused retains data in the unified layout (207ms)
+  ✓  41 [webkit] › tests/browser/unified-compat.spec.ts:7:5 › legacy pomodoro/recovery retains data in the unified layout (235ms)
+  ✓  42 [webkit] › tests/browser/unified-compat.spec.ts:54:1 › V has no action, does not consume keys or write state (199ms)
+  ✘  43 [webkit] › tests/browser/unified-compat.spec.ts:71:1 › focus, pause, break and standby retain the same panes (6.1s)
+(node:57927) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  44 [chromium] › tests/browser/app.spec.ts:4:1 › unified clock, timer, settings and input shortcut isolation (326ms)
+  ✓  45 [chromium] › tests/browser/app.spec.ts:29:1 › running restore asks before credit, confirmation is idempotent (103ms)
+  ✓  46 [chromium] › tests/browser/app.spec.ts:52:1 › reset requires confirmation and discards no completed records (141ms)
+  ✓  47 [chromium] › tests/browser/app.spec.ts:66:1 › offline production reload uses cached assets (82ms)
+  ✓  48 [chromium] › tests/browser/app.spec.ts:80:1 › second tab cannot mutate writer state (118ms)
+  ✓  49 [chromium] › tests/browser/app.spec.ts:89:1 › corrupt storage is preserved and blocks edits (61ms)
+  ✓  50 [chromium] › tests/browser/app.spec.ts:101:1 › quota failure blocks further writes (65ms)
+  ✓  51 [chromium] › tests/browser/app.spec.ts:115:1 › small viewports fit and controls remain keyboard reachable (63ms)
+  ✘  52 [chromium] › tests/browser/app.spec.ts:130:1 › cancelling a segment does not announce completion (5.1s)
+(node:58108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  53 [chromium] › tests/browser/app.spec.ts:138:1 › initial storage failure retains the single-writer lock during retry (152ms)
+  ✓  54 [chromium] › tests/browser/app.spec.ts:167:1 › failed completion is retried once after storage recovers (167ms)
+  ✓  55 [chromium] › tests/browser/app.spec.ts:207:1 › system clock jumps update wall display and ask about timer elapsed (198ms)
+  ✓  56 [chromium] › tests/browser/app.spec.ts:223:1 › fullscreen rejection gives an actionable fallback (89ms)
+  ✓  57 [chromium] › tests/browser/app.spec.ts:233:1 › PWA also cold-reloads offline when hosted at a subpath (82ms)
+  ✓  58 [chromium] › tests/browser/app.spec.ts:246:1 › focus and break finish into standby with durable minutes and screen alerts (1.4s)
+  ✓  59 [chromium] › tests/browser/auto-cycle.spec.ts:20:1 › cycles, records exactly once, chimes once per transition and previews leave timer unchanged (2.7s)
+  ✓  60 [chromium] › tests/browser/auto-cycle.spec.ts:33:1 › manual mode also chimes and audio failure never blocks transition (2.2s)
+  ✓  61 [chromium] › tests/browser/icons.spec.ts:3:1 › app PNGs match the SVG with smooth rounded transparent edges (100ms)
+  ✓  62 [chromium] › tests/browser/icons.spec.ts:46:1 › settings sliders retain the fullscreen button size, theme and keyboard access (133ms)
+  ✓  63 [chromium] › tests/browser/timing.spec.ts:11:3 › countdown first second follows elapsed time at wall offset +10ms (122ms)
+  ✓  64 [chromium] › tests/browser/timing.spec.ts:11:3 › countdown first second follows elapsed time at wall offset +500ms (121ms)
+  ✓  65 [chromium] › tests/browser/timing.spec.ts:11:3 › countdown first second follows elapsed time at wall offset +990ms (120ms)
+  ✘  66 [chromium] › tests/browser/timing.spec.ts:25:1 › fractional pause/resume reaches the next elapsed second after 600ms, without cumulative rounding (6.7s)
+(node:58389) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  67 [chromium] › tests/browser/timing.spec.ts:76:1 › a delayed callback recovers to actual elapsed time and reschedules its fractional remainder (252ms)
+  ✓  68 [chromium] › tests/browser/timing.spec.ts:110:1 › render work crossing the elapsed boundary catches up instead of skipping a countdown second (122ms)
+  ✓  69 [chromium] › tests/browser/timing.spec.ts:119:1 › render work crossing a wall boundary catches the clock up without waiting another second (127ms)
+  ✓  70 [chromium] › tests/browser/ui-shortcuts.spec.ts:30:1 › physical codes handle Korean key values for all letter shortcuts (109ms)
+  ✓  71 [chromium] › tests/browser/ui-shortcuts.spec.ts:50:1 › composition, modifier keys and key repeats do not invoke or cancel shortcuts (71ms)
+  ✓  72 [chromium] › tests/browser/ui-shortcuts.spec.ts:70:1 › editable focus includes inherited, empty and plaintext-only contenteditable (105ms)
+  ✓  73 [chromium] › tests/browser/ui-shortcuts.spec.ts:104:1 › focused buttons keep native Space and composition text is not intercepted (70ms)
+  ✓  74 [chromium] › tests/browser/ui-shortcuts.spec.ts:118:1 › unified screen keeps clock and fractional timer running together across settings (123ms)
+  ✓  75 [chromium] › tests/browser/ui-shortcuts.spec.ts:141:1 › split layout fits Air displays, small windows, long minutes and both themes (316ms)
+  ✓  76 [chromium] › tests/browser/ui-shortcuts.spec.ts:214:1 › short wide split windows keep expanded history clear of the footer (134ms)
+  ✓  77 [chromium] › tests/browser/unified-compat.spec.ts:7:5 › legacy clock/ready retains data in the unified layout (91ms)
+  ✓  78 [chromium] › tests/browser/unified-compat.spec.ts:7:5 › legacy clock/running retains data in the unified layout (150ms)
+  ✓  79 [chromium] › tests/browser/unified-compat.spec.ts:7:5 › legacy clock/paused retains data in the unified layout (93ms)
+  ✓  80 [chromium] › tests/browser/unified-compat.spec.ts:7:5 › legacy clock/recovery retains data in the unified layout (150ms)
+  ✓  81 [chromium] › tests/browser/unified-compat.spec.ts:7:5 › legacy pomodoro/ready retains data in the unified layout (90ms)
+  ✓  82 [chromium] › tests/browser/unified-compat.spec.ts:7:5 › legacy pomodoro/running retains data in the unified layout (153ms)
+  ✓  83 [chromium] › tests/browser/unified-compat.spec.ts:7:5 › legacy pomodoro/paused retains data in the unified layout (94ms)
+  ✓  84 [chromium] › tests/browser/unified-compat.spec.ts:7:5 › legacy pomodoro/recovery retains data in the unified layout (153ms)
+  ✓  85 [chromium] › tests/browser/unified-compat.spec.ts:54:1 › V has no action, does not consume keys or write state (64ms)
+  ✘  86 [chromium] › tests/browser/unified-compat.spec.ts:71:1 › focus, pause, break and standby retain the same panes (5.8s)
+
+
+  1) [webkit] › tests/browser/app.spec.ts:130:1 › cancelling a segment does not announce completion 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('#notice')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" locator('#notice') with timeout 5000ms
+      - waiting for locator('#notice')
+        14 × locator resolved to <div id="notice" role="status" aria-live="polite">…</div>
+           - unexpected value "visible"
+
+
+      134 |   await page.keyboard.press("r");
+      135 |   await page.getByRole("button", { name: "초기화하기" }).click();
+    > 136 |   await expect(page.locator("#notice")).toBeHidden();
+          |                                         ^
+      137 | });
+      138 | test("initial storage failure retains the single-writer lock during retry", async ({
+      139 |   page,
+        at tests/browser/app.spec.ts:136:41
+
+    Error Context: test-results/app-cancelling-a-segment-does-not-announce-completion-webkit/error-context.md
+
+  2) [webkit] › tests/browser/timing.spec.ts:25:1 › fractional pause/resume reaches the next elapsed second after 600ms, without cumulative rounding 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('#toggle-timer')
+    Expected: "휴식 시작"
+    Received: "일시정지"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('#toggle-timer') with timeout 5000ms
+      - waiting for locator('#toggle-timer')
+        14 × locator resolved to <button class="primary" id="toggle-timer">일시정지</button>
+           - unexpected value "일시정지"
+
+
+      68 |   await page.locator("#toggle-timer").click();
+      69 |   await page.clock.runFor(41000);
+    > 70 |   await expect(page.locator("#toggle-timer")).toHaveText("휴식 시작");
+         |                                               ^
+      71 |   await expect(page.locator("#today-count")).toHaveText("1");
+      72 |   await expect(page.locator("#today-minutes")).toHaveText("1");
+      73 |   await page.reload();
+        at tests/browser/timing.spec.ts:70:47
+
+    Error Context: test-results/timing-fractional-pause-re-ec17c-without-cumulative-rounding-webkit/error-context.md
+
+  3) [webkit] › tests/browser/unified-compat.spec.ts:71:1 › focus, pause, break and standby retain the same panes 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('#timer-status')
+    Expected: "시작 전"
+    Received: "진행 중"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('#timer-status') with timeout 5000ms
+      - waiting for locator('#timer-status')
+        14 × locator resolved to <span class="state-tag" id="timer-status">진행 중</span>
+           - unexpected value "진행 중"
+
+
+      88 |     await page.locator("#toggle-timer").click();
+      89 |     await page.clock.runFor(47600);
+    > 90 |     await expect(page.locator("#timer-status")).toHaveText("시작 전");
+         |                                                 ^
+      91 |     await expect(page.locator("#countdown")).toBeVisible();
+      92 |     expect(await paneWidth()).toBe(width);
+      93 |   }
+        at tests/browser/unified-compat.spec.ts:90:49
+
+    Error Context: test-results/unified-compat-focus-pause-7e9c4-andby-retain-the-same-panes-webkit/error-context.md
+
+  4) [chromium] › tests/browser/app.spec.ts:130:1 › cancelling a segment does not announce completion 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('#notice')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" locator('#notice') with timeout 5000ms
+      - waiting for locator('#notice')
+        14 × locator resolved to <div id="notice" role="status" aria-live="polite">…</div>
+           - unexpected value "visible"
+
+
+      134 |   await page.keyboard.press("r");
+      135 |   await page.getByRole("button", { name: "초기화하기" }).click();
+    > 136 |   // Audio availability notices may appear; cancellation must never claim completion.
+          |                                         ^
+      137 |   await expect(page.locator("#notice")).not.toContainText("마쳤습니다");
+      138 | });
+      139 | test("initial storage failure retains the single-writer lock during retry", async ({
+        at tests/browser/app.spec.ts:136:41
+
+    Error Context: test-results/app-cancelling-a-segment-does-not-announce-completion-chromium/error-context.md
+
+  5) [chromium] › tests/browser/timing.spec.ts:25:1 › fractional pause/resume reaches the next elapsed second after 600ms, without cumulative rounding 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('#toggle-timer')
+    Expected: "휴식 시작"
+    Received: "일시정지"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('#toggle-timer') with timeout 5000ms
+      - waiting for locator('#toggle-timer')
+        14 × locator resolved to <button class="primary" id="toggle-timer">일시정지</button>
+           - unexpected value "일시정지"
+
+
+      68 |   await page.locator("#toggle-timer").click();
+      69 |   await page.clock.runFor(41000);
+    > 70 |   await expect(page.locator("#toggle-timer")).toHaveText("휴식 시작");
+         |                                               ^
+      71 |   await expect(page.locator("#today-count")).toHaveText("1");
+      72 |   await expect(page.locator("#today-minutes")).toHaveText("1");
+      73 |   await page.reload();
+        at tests/browser/timing.spec.ts:70:47
+
+    Error Context: test-results/timing-fractional-pause-re-ec17c-without-cumulative-rounding-chromium/error-context.md
+
+  6) [chromium] › tests/browser/unified-compat.spec.ts:71:1 › focus, pause, break and standby retain the same panes 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('#timer-status')
+    Expected: "시작 전"
+    Received: "진행 중"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('#timer-status') with timeout 5000ms
+      - waiting for locator('#timer-status')
+        14 × locator resolved to <span class="state-tag" id="timer-status">진행 중</span>
+           - unexpected value "진행 중"
+
+
+      88 |     await page.locator("#toggle-timer").click();
+      89 |     await page.clock.runFor(47600);
+    > 90 |     await expect(page.locator("#timer-status")).toHaveText("시작 전");
+         |                                                 ^
+      91 |     await expect(page.locator("#countdown")).toBeVisible();
+      92 |     expect(await paneWidth()).toBe(width);
+      93 |   }
+        at tests/browser/unified-compat.spec.ts:90:49
+
+    Error Context: test-results/unified-compat-focus-pause-7e9c4-andby-retain-the-same-panes-chromium/error-context.md
+
+  6 failed
+    [webkit] › tests/browser/app.spec.ts:130:1 › cancelling a segment does not announce completion ─
+    [webkit] › tests/browser/timing.spec.ts:25:1 › fractional pause/resume reaches the next elapsed second after 600ms, without cumulative rounding 
+    [webkit] › tests/browser/unified-compat.spec.ts:71:1 › focus, pause, break and standby retain the same panes 
+    [chromium] › tests/browser/app.spec.ts:130:1 › cancelling a segment does not announce completion 
+    [chromium] › tests/browser/timing.spec.ts:25:1 › fractional pause/resume reaches the next elapsed second after 600ms, without cumulative rounding 
+    [chromium] › tests/browser/unified-compat.spec.ts:71:1 › focus, pause, break and standby retain the same panes 
+  80 passed (1.2m)

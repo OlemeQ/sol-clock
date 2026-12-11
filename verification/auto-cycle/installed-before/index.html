@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121411" />
+    <meta
+      name="description"
+      content="현재에 머무르는 시계, 한 번에 한 회차의 집중. 오프라인 디지털 시계와 뽀모도로."
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <title>Sol — 시계와 집중</title>
+    <script type="module" crossorigin src="./assets/index-qEuE6qji.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-TzsvX9Jy.css">
+  </head>
+  <body>
+    <header class="chrome">
+      <a class="brand" href="./" aria-label="Sol 처음 화면"
+        >sol<span class="brand-dot">.</span></a
+      >
+      <div class="header-actions">
+        <button
+          id="settings-open"
+          title="설정 (S)"
+          aria-label="설정 열기"
+          disabled
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 5h4m4 0h10M3 12h10m4 0h4M3 19h4m4 0h10" />
+            <rect x="7" y="3" width="4" height="4" rx="1" />
+            <rect x="13" y="10" width="4" height="4" rx="1" />
+            <rect x="7" y="17" width="4" height="4" rx="1" />
+          </svg></button
+        ><button
+          id="fullscreen"
+          title="전체화면 (F)"
+          aria-label="전체화면 진입"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <div id="storage-banner" role="alert" hidden>
+      <span id="storage-message"></span
+      ><button id="storage-retry">다시 시도</button>
+    </div>
+    <main>
+      <section id="clock-view" aria-label="현재 시각">
+        <p class="eyebrow">
+          SEOUL <span class="tiny-dot"></span> 지금, 이 순간
+        </p>
+        <time id="clock" class="clock-digits" aria-label="현재 시각"></time>
+        <p id="date" class="date"></p>
+      </section>
+      <section id="pomodoro-view" aria-label="뽀모도로">
+        <div class="session-heading">
+          <span class="live-dot" id="phase-dot"></span
+          ><span id="phase">집중</span
+          ><span class="state-tag" id="timer-status">시작 전</span>
+        </div>
+        <time id="countdown" class="timer-digits">50:00</time>
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-label="현재 구간 진행률"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div id="progress-fill"></div>
+        </div>
+        <div class="timer-controls">
+          <button id="toggle-timer" class="primary" disabled>집중 시작</button
+          ><button
+            id="reset-timer"
+            class="icon-button"
+            aria-label="타이머 초기화"
+            title="초기화 (R)"
+            disabled
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" />
+            </svg>
+          </button>
+        </div>
+        <div class="daily">
+          <div>
+            <p class="eyebrow">오늘의 집중</p>
+            <p>
+              <strong id="today-count">0</strong
+              ><span class="muted"> / <span id="goal">12</span>회</span>
+            </p>
+          </div>
+          <div class="daily-divider"></div>
+          <div>
+            <p class="eyebrow">완료한 시간</p>
+            <p>
+              <strong id="today-minutes">0</strong
+              ><span class="muted">
+                / <span id="goal-minutes">600</span>분</span
+              >
+            </p>
+          </div>
+        </div>
+        <details id="history">
+          <summary>일별 기록</summary>
+          <div id="history-rows"></div>
+        </details>
+      </section>
+    </main>
+    <footer class="chrome">
+      <div id="footer-time">
+        <span class="tiny-dot"></span><span>시스템 시각 · Asia/Seoul</span>
+      </div>
+      <span id="shortcut-hint"
+        ><kbd>Space</kbd> 시작·정지
+        <kbd>F</kbd> 전체화면</span
+      ><span id="offline-status">오프라인 준비 중</span>
+    </footer>
+    <div id="notice" role="status" aria-live="polite" hidden>
+      <span id="notice-text"></span
+      ><button id="notice-close" aria-label="알림 닫기">×</button>
+    </div>
+    <dialog id="settings" aria-labelledby="settings-title">
+      <form id="settings-form">
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">MAKE IT YOURS</p>
+            <h1 id="settings-title">나의 집중 설정</h1>
+          </div>
+          <button
+            type="button"
+            class="close"
+            id="settings-close"
+            aria-label="설정 닫기"
+          >
+            ×
+          </button>
+        </div>
+        <div class="settings-grid">
+          <label
+            >집중시간 (분)<input
+              name="focusMinutes"
+              type="number"
+              min="1"
+              max="1440"
+              step="1"
+              required /></label
+          ><label
+            >휴식시간 (분)<input
+              name="breakMinutes"
+              type="number"
+              min="1"
+              max="180"
+              step="1"
+              required /></label
+          ><label
+            >일일 목표 (회)<input
+              name="goal"
+              type="number"
+              min="1"
+              max="100"
+              step="1"
+              required
+          /></label>
+        </div>
+        <p id="settings-goal" class="helper"></p>
+        <div class="setting-row">
+          <label for="theme">화면 테마</label
+          ><select name="theme" id="theme">
+            <option value="dark">다크</option>
+            <option value="light">라이트</option>
+          </select>
+        </div>
+        <label class="setting-row"
+          >초 표시<input name="seconds" type="checkbox" role="switch" /></label
+        ><label class="setting-row"
+          >종료 알림음<input name="sound" type="checkbox" role="switch"
+        /></label>
+        <label class="setting-row">자동 순환<input name="autoCycle" type="checkbox" role="switch" /></label>
+        <div class="setting-row"><button type="button" id="preview-focus">집중 종료 미리 듣기</button><button type="button" id="preview-break">휴식 종료 미리 듣기</button></div>
+        <p class="helper">
+          자동 순환은 현재 구간 종료 시 적용됩니다. 잠자기·재실행 복구 후에는 다음 구간을 직접 시작하세요.
+        </p>
+        <p class="helper">
+          진행 중인 구간의 길이는 유지됩니다. 변경한 시간은 다음 구간부터
+          적용됩니다.
+        </p>
+        <p class="helper">
+          기록은 이 브라우저에만 저장됩니다. 사이트 데이터 삭제 시 함께
+          삭제됩니다.
+        </p>
+        <button class="primary full" type="submit">설정 저장</button>
+      </form>
+    </dialog>
+    <dialog id="recovery" aria-labelledby="recovery-title">
+      <p class="eyebrow">이어가기</p>
+      <h1 id="recovery-title">집중한 시간을 확인해 주세요</h1>
+      <p id="recovery-reason"></p>
+      <p id="recovery-times" class="recovery-times"></p>
+      <p class="helper">
+        잠자기와 시각 변경은 웹에서 완전히 구분할 수 없습니다. 확인 전에는 완료
+        기록을 추가하지 않습니다. 포함하여 완료하면 오늘 날짜로 기록됩니다.
+      </p>
+      <div class="dialog-actions">
+        <button id="recovery-exclude">확인된 시간만 유지</button
+        ><button id="recovery-include" class="primary">경과시간 포함</button>
+      </div>
+    </dialog>
+    <dialog id="reset-dialog" aria-labelledby="reset-title">
+      <p class="eyebrow">다시 시작</p>
+      <h1 id="reset-title">이 구간을 초기화할까요?</h1>
+      <p>진행 중인 시간은 사라집니다. 이미 완료한 기록은 유지됩니다.</p>
+      <div class="dialog-actions">
+        <button id="reset-cancel" autofocus>계속하기</button
+        ><button id="reset-confirm" class="primary">초기화하기</button>
+      </div>
+    </dialog>
+    <noscript>이 시계는 JavaScript가 필요합니다.</noscript>
+  </body>
+</html>

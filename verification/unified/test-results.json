@@ -1,0 +1,35 @@
+{
+  "at": "2026-11-02T22:54:55.395913+09:00",
+  "results": [
+    {
+      "name": "unit",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "build",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "browser",
+      "command": [
+        "npx",
+        "playwright",
+        "test",
+        "--config",
+        "../../work/ui-test.config.mjs"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "unit_passed": 45,
+  "browser_passed": 82
+}

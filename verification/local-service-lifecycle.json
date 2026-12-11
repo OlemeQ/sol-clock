@@ -1,0 +1,42 @@
+{
+  "at": "2026-11-02T17:47:09.199264+09:00",
+  "checks": [
+    {
+      "action": "stop",
+      "exit": 0,
+      "seconds": 0.086,
+      "before_pid": 16310,
+      "after_pid": null,
+      "http_owned": false,
+      "output": "현재 서버를 종료했습니다. 다음 로그인 시에는 자동 실행됩니다.",
+      "error": ""
+    },
+    {
+      "action": "start",
+      "exit": 0,
+      "seconds": 0.219,
+      "before_pid": null,
+      "after_pid": 16570,
+      "http_owned": true,
+      "output": "실행 중: http://127.0.0.1:4173/",
+      "error": ""
+    },
+    {
+      "action": "restart",
+      "exit": 0,
+      "seconds": 0.337,
+      "before_pid": 16570,
+      "after_pid": 16581,
+      "http_owned": true,
+      "output": "실행 중: http://127.0.0.1:4173/\n서버 재시작 완료",
+      "error": ""
+    },
+    {
+      "action": "KeepAlive after SIGTERM",
+      "seconds": 30.159,
+      "before_pid": 16581,
+      "after_pid": 17242,
+      "http_owned": true
+    }
+  ]
+}

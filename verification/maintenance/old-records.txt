@@ -1,0 +1,6 @@
+# untouched historical deploy records (checkedAt)
+verification/auto-cycle/installed-update.json 2026-11-06T05:55:30.148Z
+verification/ui-update/installed-update.json undefined
+verification/unified/installed-update.json undefined
+verification/watch-beep/installed-update.json 2026-11-06T05:55:30.148Z
+verification/watch-beep/prior-installed-update.json 2026-11-06T05:03:00.214Z

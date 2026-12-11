@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-11-06T05:03:00.214Z",
+  "target": "~/Library/Application Support/Sol Clock/dist",
+  "files": [
+    {
+      "path": "assets/index-TzsvX9Jy.css",
+      "status": 200,
+      "sha256": "beec06eecb5153adf1b6f4e1697e14a2ecf90d2abf40c5c221554661a59007be"
+    },
+    {
+      "path": "assets/index-qEuE6qji.js",
+      "status": 200,
+      "sha256": "2647783643e0f7184ea73dee6c4908f7d7161051eeb39cce70dbe11af965a840"
+    },
+    {
+      "path": "icon-192.png",
+      "status": 200,
+      "sha256": "63fb49d9b51e26f93bcf7f2800fcd76349666649b00e55d1b62e021e6e252970"
+    },
+    {
+      "path": "icon-512.png",
+      "status": 200,
+      "sha256": "43fc4b70f52c4bc27f7831446b392f95f0ce98dd08ccabcbe0172cf68024cfe2"
+    },
+    {
+      "path": "icon.svg",
+      "status": 200,
+      "sha256": "15610dbd12aef932a6771be6fa1c08757ae671e4d5e3ac2f0893912fc75938da"
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "sha256": "462010cfb318e8c65676d7c27fdc15ba12dad688c89966bd554ec91918f9e2eb"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "status": 200,
+      "sha256": "dcb25ac202a196e40841be6b2689da496580483cf2d9c6c254fb32eacad640a3"
+    },
+    {
+      "path": "sw.js",
+      "status": 200,
+      "sha256": "03a9c265957c4dc6f7bde8293d9526120948e56b07b3a41a3719a1b9e5969439"
+    }
+  ]
+}

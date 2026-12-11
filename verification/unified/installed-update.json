@@ -1,0 +1,36 @@
+{
+  "at": "2026-11-02T22:59:14.931369+09:00",
+  "before_pid": "857",
+  "after_pid": "857",
+  "launchagent_unchanged": true,
+  "protected_files_unchanged": [
+    "src/clock.ts",
+    "src/storage.ts",
+    "scripts/local-server.mjs",
+    "scripts/local-service.mjs",
+    "scripts/build-sw.mjs",
+    "package.json",
+    "package-lock.json",
+    "playwright.config.ts"
+  ],
+  "scheduler_unchanged": true,
+  "timer_engine_only_compatibility_comment": true,
+  "static_files_served_match_build": {
+    "assets/index-TzsvX9Jy.css": "beec06eecb5153adf1b6f4e1697e14a2ecf90d2abf40c5c221554661a59007be",
+    "assets/index-kEH-D-0i.js": "c1c90e442f7adda4219b91a44bf9d414fc980fe2a4b3669102802298f163f4fe",
+    "icon-192.png": "63fb49d9b51e26f93bcf7f2800fcd76349666649b00e55d1b62e021e6e252970",
+    "icon-512.png": "43fc4b70f52c4bc27f7831446b392f95f0ce98dd08ccabcbe0172cf68024cfe2",
+    "icon.svg": "15610dbd12aef932a6771be6fa1c08757ae671e4d5e3ac2f0893912fc75938da",
+    "manifest.webmanifest": "dcb25ac202a196e40841be6b2689da496580483cf2d9c6c254fb32eacad640a3",
+    "index.html": "7161f1df1a6804ca96805734455c0d7104a3353e789d8bd3d59b51fcdf1f7e07",
+    "sw.js": "225a870d2a98bbb66e379266ff402dac07baa1e141561dca4f2fafc8a67bbbef"
+  },
+  "retained_old_assets": {
+    "assets/index-BnCYSadX.js": "ee5261def6c0a6202da24381d43aef815f4b666e335ab1b8faf10e92fd0a85d5",
+    "assets/index-BJJ47cHD.css": "8e364cb6a8a0e5b3b60cd869898bfac9c371628119cc58b0b08ee96403a91bc7",
+    "assets/index-DkIkFNV5.css": "5c0ddb85e82a63d88743cdd7babf33ff68f39790e54606f4d6cccba4458d5e5f",
+    "assets/index-W5pdGLhs.js": "946536347ba37160c6e6d5395efa98398c45e34f9a5b7939082b92526710ad74",
+    "assets/index-BNY0pzL1.js": "39dc32a0882326a0b8936d324b16d5dccefd59dc88c381b4d88854525a6e610a"
+  },
+  "deployment": "atomic file replacement; assets first, index.html, sw.js last; no restart, register, Dock quit/reload or browser data changes"
+}

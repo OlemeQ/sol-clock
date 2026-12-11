@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-12-11T08:14:41.485Z",
+  "target": "~/Library/Application Support/Sol Clock/dist",
+  "backup": ".deploy-backups/2026-12-11T08-14-41-485Z",
+  "serverCurrent": true,
+  "files": [
+    {
+      "path": "assets/index-8J0xt0zH.css",
+      "status": 200,
+      "sha256": "87f0cd10d4f0c6d85e895fd98a5b84dd990b035d04638ceb85cca43d2db50a4b"
+    },
+    {
+      "path": "assets/index-C4nm4bnZ.js",
+      "status": 200,
+      "sha256": "0928db0ef16ac823ed4b7bd570e0ec7e8c8ae42bb330d299602d8d17688be262"
+    },
+    {
+      "path": "assets/watch-beep-x9XA4LJ3.wav",
+      "status": 200,
+      "sha256": "5496308ea7f3eee65fe2c0f2f1a5b4be793d5f4548c55f4ade1abccdba15bb95"
+    },
+    {
+      "path": "icon-192.png",
+      "status": 200,
+      "sha256": "63fb49d9b51e26f93bcf7f2800fcd76349666649b00e55d1b62e021e6e252970"
+    },
+    {
+      "path": "icon-512.png",
+      "status": 200,
+      "sha256": "43fc4b70f52c4bc27f7831446b392f95f0ce98dd08ccabcbe0172cf68024cfe2"
+    },
+    {
+      "path": "icon.svg",
+      "status": 200,
+      "sha256": "15610dbd12aef932a6771be6fa1c08757ae671e4d5e3ac2f0893912fc75938da"
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "sha256": "5065ba1fd852f337bc9da1c21e6eb0760b045b1e59a09d0136ec1171c5011d3a"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "status": 200,
+      "sha256": "dcb25ac202a196e40841be6b2689da496580483cf2d9c6c254fb32eacad640a3"
+    },
+    {
+      "path": "sw.js",
+      "status": 200,
+      "sha256": "b4628fbaa5829a34574271367dccbfd86845e639b8f585d75229c3458c57dea9"
+    }
+  ]
+}

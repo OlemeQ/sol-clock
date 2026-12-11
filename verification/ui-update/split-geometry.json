@@ -1,0 +1,16 @@
+[
+  {
+    "id": "clock-view",
+    "x": 0,
+    "y": 117,
+    "width": 720,
+    "height": 699
+  },
+  {
+    "id": "pomodoro-view",
+    "x": 720,
+    "y": 117,
+    "width": 720,
+    "height": 699
+  }
+]

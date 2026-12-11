@@ -1,0 +1,57 @@
+{
+  "checkedAt": "2026-12-11T03:18:18.869Z",
+  "installed": "~/Library/Application Support/Sol Clock",
+  "server": {
+    "path": "scripts/local-server.mjs -> server.mjs",
+    "sha256": "ad63a1b481eb116814d49d3d15190868697ad75e8817f37d5afb2d2231cba5c8",
+    "installedMatches": true
+  },
+  "files": [
+    {
+      "path": "dist/assets/index-8J0xt0zH.css",
+      "sha256": "87f0cd10d4f0c6d85e895fd98a5b84dd990b035d04638ceb85cca43d2db50a4b",
+      "installedMatches": true
+    },
+    {
+      "path": "dist/assets/index-C4nm4bnZ.js",
+      "sha256": "0928db0ef16ac823ed4b7bd570e0ec7e8c8ae42bb330d299602d8d17688be262",
+      "installedMatches": true
+    },
+    {
+      "path": "dist/assets/watch-beep-x9XA4LJ3.wav",
+      "sha256": "5496308ea7f3eee65fe2c0f2f1a5b4be793d5f4548c55f4ade1abccdba15bb95",
+      "installedMatches": true
+    },
+    {
+      "path": "dist/icon-192.png",
+      "sha256": "63fb49d9b51e26f93bcf7f2800fcd76349666649b00e55d1b62e021e6e252970",
+      "installedMatches": true
+    },
+    {
+      "path": "dist/icon-512.png",
+      "sha256": "43fc4b70f52c4bc27f7831446b392f95f0ce98dd08ccabcbe0172cf68024cfe2",
+      "installedMatches": true
+    },
+    {
+      "path": "dist/icon.svg",
+      "sha256": "15610dbd12aef932a6771be6fa1c08757ae671e4d5e3ac2f0893912fc75938da",
+      "installedMatches": true
+    },
+    {
+      "path": "dist/index.html",
+      "sha256": "5065ba1fd852f337bc9da1c21e6eb0760b045b1e59a09d0136ec1171c5011d3a",
+      "installedMatches": true
+    },
+    {
+      "path": "dist/manifest.webmanifest",
+      "sha256": "dcb25ac202a196e40841be6b2689da496580483cf2d9c6c254fb32eacad640a3",
+      "installedMatches": true
+    },
+    {
+      "path": "dist/sw.js",
+      "sha256": "b4628fbaa5829a34574271367dccbfd86845e639b8f585d75229c3458c57dea9",
+      "installedMatches": true
+    }
+  ],
+  "plistSha256": "f94da1f3a66c4db9483dc1823ba11f3c025a1b949f0b71eb5999a282be093a48"
+}

@@ -1,0 +1,11 @@
+{
+  "duration": 0.06,
+  "rate": 48000,
+  "channels": 1,
+  "bits": 16,
+  "peak": 0.534515380859375,
+  "first_sample": 0.0,
+  "last_sample": 0.0,
+  "sha256": "5496308ea7f3eee65fe2c0f2f1a5b4be793d5f4548c55f4ade1abccdba15bb95",
+  "edits": "0.148-0.208s; 1ms/3ms fades; amplitude x0.65"
+}

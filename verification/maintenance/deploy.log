@@ -1,0 +1,4 @@
+$ node scripts/update-local.mjs   (2026-12-11 17:14:41 KST, server PID 5973 before and after)
+Updated existing installation; HTTP matches build for 9 files. LaunchAgent and browser storage unchanged.
+Record: verification/deploys/2026-12-11T08-14-41-485Z.json
+exit=0

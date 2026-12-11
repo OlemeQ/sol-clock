@@ -1,0 +1,19 @@
+
+> sol-clock@1.0.0 build
+> npm run typecheck && vite build && node scripts/build-sw.mjs
+
+
+> sol-clock@1.0.0 typecheck
+> tsc --noEmit
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 8 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  8.16 kB │ gzip: 2.74 kB
+dist/assets/index-TzsvX9Jy.css   7.90 kB │ gzip: 2.52 kB
+dist/assets/index-kEH-D-0i.js   13.94 kB │ gzip: 5.67 kB
+
+✓ built in 20ms
+PWA cache: 7 files, content-versioned, relative scope

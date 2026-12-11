@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-02T23:00:43.471909+09:00",
+  "method": "Safari web app native Settings > General > Icon; selected current public/icon-512.png via file chooser",
+  "source_png_sha256": "43fc4b70f52c4bc27f7831446b392f95f0ce98dd08ccabcbe0172cf68024cfe2",
+  "installed_icon_before": "f1bb3af840283977c11a4eea68e15d85dadce7ab375165a3262258a1b9e653f8",
+  "installed_icon_after": "1351e3b2e3c34396bad7623c0abdccd679352f50583fa9c03829f2a24d6c380f",
+  "bundle_identifier": "com.apple.Safari.WebApp.2B6EA0B2-16E5-410A-A580-8F7B896982F5",
+  "application_url": "http://127.0.0.1:4173/",
+  "app_not_quit_or_reloaded": true,
+  "physical_dock_rendering_verified": false
+}

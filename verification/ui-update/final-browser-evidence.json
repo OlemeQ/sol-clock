@@ -1,0 +1,33 @@
+{
+  "at": "2026-11-02T13:10:08.083Z",
+  "clock_comparison": {
+    "before": "8d33b1c6819d4342a6bad88dab7f093d2d8708e7317d2fc3290c530c654b6923",
+    "after": "f1bb9e53a400936bf7c0ba2d44b00b0d9fe1525ee42441cc3217be00e9a95dc3"
+  },
+  "geometry": [
+    {
+      "pane": "#clock-view",
+      "x": 0,
+      "y": 117,
+      "width": 720,
+      "height": 699
+    },
+    {
+      "pane": "#pomodoro-view",
+      "x": 720,
+      "y": 117,
+      "width": 720,
+      "height": 699
+    }
+  ],
+  "installed_origin_isolated_context": {
+    "controller": true,
+    "active": "activated",
+    "keys": [
+      "sol-clock:http://127.0.0.1:4173/:8009873474080470"
+    ],
+    "scripts": [
+      "http://127.0.0.1:4173/assets/index-BNY0pzL1.js"
+    ]
+  }
+}

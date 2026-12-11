@@ -1,0 +1,29 @@
+{
+  "at": "2026-11-02T22:09:44.526830+09:00",
+  "before_pid": "857",
+  "after_pid": "857",
+  "launchagent_unchanged": true,
+  "protected_files_unchanged": {
+    "src/clock.ts": true,
+    "src/timer.ts": true,
+    "src/storage.ts": true,
+    "scripts/local-server.mjs": true,
+    "scripts/local-service.mjs": true,
+    "scripts/build-sw.mjs": true,
+    "public/manifest.webmanifest": true,
+    "package.json": true,
+    "package-lock.json": true,
+    "playwright.config.ts": true
+  },
+  "static_files_served_match_build": {
+    "assets/index-BJJ47cHD.css": "8e364cb6a8a0e5b3b60cd869898bfac9c371628119cc58b0b08ee96403a91bc7",
+    "assets/index-BNY0pzL1.js": "39dc32a0882326a0b8936d324b16d5dccefd59dc88c381b4d88854525a6e610a",
+    "icon-192.png": "83927fab99056b0cf3291ee5b99738a295b749c5fa72491bca17f07b3f4f5533",
+    "icon-512.png": "40c3819ea62b1b50655bbc23771791b9353277aedcaa156209ad2d3f76f165a4",
+    "icon.svg": "1c9d806fc78aa7a2a08f6be1944bb8b5137de0c7c10153e80f6f838624d1c5e2",
+    "manifest.webmanifest": "dbb175334098bbdf12d85f7a2b046ef12fc64603f4776757cda971edc3b4b568",
+    "index.html": "020b79d88b8d2504c9be27bb853dad2f6f962da3749de1580d2022053fd97dc4",
+    "sw.js": "77feb5c851770cf02ec568f67726e061eed212753fd0326e35dbcc6f8d46c478"
+  },
+  "deployment": "assets first, index.html, sw.js last; atomic file replacement; old hashed assets retained; no restart or LaunchAgent registration"
+}
