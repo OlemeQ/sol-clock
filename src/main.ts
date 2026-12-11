@@ -214,18 +214,19 @@ function render(now = Date.now()) {
     settings.close();
     resetDialog.close();
     recordsDialog.close();
-    $("#recovery-reason").textContent =
-      t.recovery?.reason === "reload"
-        ? "앱을 다시 열었습니다. 마지막 저장 이후에도 집중하셨나요?"
-        : t.recovery?.reason === "clock"
-          ? "시스템 시각 변경 또는 잠자기 흔적이 있습니다. 이 시간에도 집중하셨나요?"
-          : "긴 실행 공백이 감지되었습니다. 이 시간에도 집중하셨나요?";
+    $("#recovery-reason").textContent = recoveryReasons[t.recovery!.reason];
     $("#recovery-times").textContent =
       `확인된 시간 ${countdownText(t.elapsedMs)} · 포함 시 ${countdownText(t.recovery!.candidateMs)}`;
     recovery.showModal();
     reveal();
   }
 }
+const recoveryReasons: Record<NonNullable<State["timer"]["recovery"]>["reason"], string> = {
+  reload: "앱을 다시 열었습니다. 마지막 저장 이후에도 집중하셨나요?",
+  storage: "저장하지 못한 동안 타이머를 멈춰 두었습니다. 그 시간에도 집중하셨나요?",
+  clock: "시스템 시각 변경 또는 잠자기 흔적이 있습니다. 이 시간에도 집중하셨나요?",
+  gap: "긴 실행 공백이 감지되었습니다. 이 시간에도 집중하셨나요?",
+};
 function reveal() {
   document.body.classList.remove("controls-hidden");
   clearTimeout(hideHandle);
@@ -453,7 +454,8 @@ $("#storage-retry").addEventListener("click", () => {
     location.reload();
     return;
   }
-  const next = restore(state, sample());
+  // Time since the failed save is unconfirmed; ask about it like a reopen.
+  const next = restore(state, sample(), "storage");
   storageFailed = false;
   if (persist(next)) {
     $("#storage-banner").hidden = true;

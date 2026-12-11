@@ -16,7 +16,11 @@ export type Timer = {
   durationMs: number;
   elapsedMs: number;
   anchor: Sample;
-  recovery: { candidateMs: number; reason: "gap" | "clock" | "reload" } | null;
+  recovery: {
+    candidateMs: number;
+    // reload: the app was reopened; storage: saving failed and was retried.
+    reason: "gap" | "clock" | "reload" | "storage";
+  } | null;
 };
 export type FocusRecord = { id: string; minutes: number; completedAt: number };
 export type State = {
@@ -130,7 +134,11 @@ export function pause(state: State, now: Sample): State {
 export function reset(state: State, now: Sample): State {
   return { ...state, timer: newTimer(state.timer.phase, state.settings, now) };
 }
-export function restore(state: State, now: Sample): State {
+export function restore(
+  state: State,
+  now: Sample,
+  reason: "reload" | "storage" = "reload",
+): State {
   const t = state.timer;
   if (t.status !== "running") return state;
   return {
@@ -143,7 +151,7 @@ export function restore(state: State, now: Sample): State {
           t.durationMs,
           t.elapsedMs + Math.max(0, now.wall - t.anchor.wall),
         ),
-        reason: "reload",
+        reason,
       },
     },
   };

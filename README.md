@@ -101,7 +101,7 @@ npm run test:browser          # 프로젝트 dist를 전용 포트 4175로 띄�
 
 설정·타이머·완료 기록을 `sol-clock-v1` 키의 한 JSON 문서로 저장합니다. 완료 기록 추가와 다음 구간 전환을 한 `localStorage.setItem`으로 처리하고 회차 ID로 중복을 막습니다. 실행 중에는 15초마다, 상태 조작·화면 비활성화·종료 시에도 저장합니다. 비정상 종료에서 마지막 체크포인트 이후 시간은 복구 확인 대상입니다.
 
-저장 실패 시 조작과 완료 확정을 멈추고 재시도 버튼을 표시합니다. 잘못된 기존 데이터는 자동 초기화하거나 덮어쓰지 않습니다. Web Locks로 한 창만 쓰기를 허용하며, 다른 창에서는 시계만 표시합니다. Web Locks가 없는 브라우저는 시간만 표시하며 타이머 조작과 저장을 허용하지 않습니다.
+저장 실패 시 조작과 완료 확정을 멈추고 재시도 버튼을 표시합니다. 실행 중이던 타이머는 재시도 후 "저장하지 못한 동안 타이머를 멈춰 두었습니다" 확인창으로 그 사이 시간을 포함할지 묻습니다. 잘못된 기존 데이터는 자동 초기화하거나 덮어쓰지 않습니다. Web Locks로 한 창만 쓰기를 허용하며, 다른 창에서는 시계만 표시합니다. Web Locks가 없는 브라우저는 시간만 표시하며 타이머 조작과 저장을 허용하지 않습니다.
 
 표준시 오차 표시: 로컬 서버가 시작 시와 10분마다 macOS 기본 도구 `/usr/bin/sntp -t 5 time.apple.com`을 조회만 하고, 결과를 `/clock-offset`(읽기 전용 JSON)으로 제공합니다. 앱은 5분마다 이 값을 읽어 하단에 `표준시 대비 17ms 늦음 (±39ms)`처럼 표시합니다. **표시 시각은 보정하지 않으며** 시스템 시각도 바꾸지 않습니다. 오차가 ±1초를 넘으면 강조 표시와 함께 macOS 날짜 및 시간 설정을 확인하라는 알림을 한 번 띄웁니다. 서버에 연결할 수 없거나 측정에 실패하면 `표준시 오차 측정 불가`로 표시하고, 30분 넘게 새 측정이 없으면 측정 시점을 함께 표시합니다. 서버 스크립트가 바뀌었으므로 반영에는 `npm run service -- install`이 필요합니다. 검증: [CLOCK-OFFSET-VERIFICATION.md](CLOCK-OFFSET-VERIFICATION.md).
 
@@ -147,6 +147,7 @@ scripts/local-service.mjs   macOS 사용자 launchd 설치·시작·종료·재�
 scripts/update-local.mjs    설치된 dist만 갱신 + HTTP 일치 확인(배포마다 기록 따로)
 verification/deploys/      update-local 실행 기록(실행 시각별 JSON)
 .deploy-backups/           update-local 직전 설치본 백업(최근 5개, git·ZIP 제외)
+STORAGE-RETRY-VERIFICATION.md 저장 재시도 확인창 문구 수정 검증
 RECORDS-VERIFICATION.md    공부 기록 보기·내보내기·가져오기 검증
 MAINTENANCE-VERIFICATION.md 배포 기록 분리·의존성 고정·git 도입 검증
 CLOCK-OFFSET-VERIFICATION.md 표준시 오차 표시·서비스 재시작 수정 검증

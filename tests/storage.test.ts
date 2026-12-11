@@ -31,6 +31,17 @@ describe("atomic local document", () => {
     s.timer.anchor.mono = -1;
     expect(() => decode(JSON.stringify(s))).toThrow();
   });
+  it("keeps every recovery reason and rejects unknown ones", () => {
+    const s = start(fresh(), now);
+    s.timer.status = "recovery";
+    for (const reason of ["gap", "clock", "reload", "storage"] as const) {
+      s.timer.recovery = { candidateMs: 1000, reason };
+      expect(decode(JSON.stringify(s)).timer.recovery?.reason).toBe(reason);
+    }
+    expect(() =>
+      decode(JSON.stringify({ ...s, timer: { ...s.timer, recovery: { candidateMs: 1000, reason: "other" } } })),
+    ).toThrow();
+  });
   it("rejects duplicate record IDs across days", () => {
     const s = fresh();
     s.records["2026-11-02"] = [

@@ -54,7 +54,7 @@ export function decode(raw: string): State {
     if (
       !object(t.recovery) ||
       !number(t.recovery.candidateMs, t.elapsedMs, t.durationMs) ||
-      !["gap", "clock", "reload"].includes(String(t.recovery.reason))
+      !["gap", "clock", "reload", "storage"].includes(String(t.recovery.reason))
     )
       return invalid();
   } else if (t.recovery !== null) return invalid();

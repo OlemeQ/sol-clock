@@ -1,0 +1,39 @@
+npm notice run sol-clock@1.0.0 npx
+npm notice run 'playwright' test tests/browser/app.spec.ts -g retrying a failed save --project webkit --timeout 8000
+[WebServer] npm notice run sol-clock@1.0.0 preview
+[WebServer] npm notice run vite preview --host 127.0.0.1 --port 4174 --strictPort --base /sol/
+
+Running 1 test using 1 worker
+
+  ✘  1 [webkit] › tests/browser/app.spec.ts:207:1 › retrying a failed save asks about the unsaved time, not a reopen (5.4s)
+
+
+  1) [webkit] › tests/browser/app.spec.ts:207:1 › retrying a failed save asks about the unsaved time, not a reopen 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('#recovery-reason')
+    Expected: "저장하지 못한 동안 타이머를 멈춰 두었습니다. 그 시간에도 집중하셨나요?"
+    Received: "앱을 다시 열었습니다. 마지막 저장 이후에도 집중하셨나요?"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('#recovery-reason') with timeout 5000ms
+      - waiting for locator('#recovery-reason')
+        14 × locator resolved to <p id="recovery-reason">앱을 다시 열었습니다. 마지막 저장 이후에도 집중하셨나요?</p>
+           - unexpected value "앱을 다시 열었습니다. 마지막 저장 이후에도 집중하셨나요?"
+
+
+      230 |   await page.locator("#storage-retry").click();
+      231 |   await expect(page.locator("#recovery")).toBeVisible();
+    > 232 |   await expect(page.locator("#recovery-reason")).toHaveText(
+          |                                                  ^
+      233 |     "저장하지 못한 동안 타이머를 멈춰 두었습니다. 그 시간에도 집중하셨나요?",
+      234 |   );
+      235 |   await expect(page.locator("#storage-banner")).toBeHidden();
+        at tests/browser/app.spec.ts:232:50
+
+    Error Context: test-results/app-retrying-a-failed-save-f5c20-e-unsaved-time-not-a-reopen-webkit/error-context.md
+
+  1 failed
+    [webkit] › tests/browser/app.spec.ts:207:1 › retrying a failed save asks about the unsaved time, not a reopen 

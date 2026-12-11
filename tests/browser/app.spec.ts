@@ -204,6 +204,38 @@ test("failed completion is retried once after storage recovers", async ({
   await page.reload();
   await expect(page.locator("#today-count")).toHaveText("1");
 });
+test("retrying a failed save asks about the unsaved time, not a reopen", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator("#settings-open")).toBeEnabled();
+  await page.keyboard.press("Space");
+  await expect(page.locator("#toggle-timer")).toHaveText("일시정지");
+  await page.evaluate(() => {
+    const original = Storage.prototype.setItem;
+    (window as unknown as { restoreStorage: () => void }).restoreStorage =
+      () => {
+        Storage.prototype.setItem = original;
+      };
+    Storage.prototype.setItem = () => {
+      throw new DOMException("full", "QuotaExceededError");
+    };
+  });
+  // Pausing must save; the failure stops the timer and shows the banner.
+  await page.keyboard.press("Space");
+  await expect(page.locator("#storage-message")).toContainText("저장하지 못했습니다");
+  await page.evaluate(() =>
+    (window as unknown as { restoreStorage: () => void }).restoreStorage(),
+  );
+  await page.locator("#storage-retry").click();
+  await expect(page.locator("#recovery")).toBeVisible();
+  await expect(page.locator("#recovery-reason")).toHaveText(
+    "저장하지 못한 동안 타이머를 멈춰 두었습니다. 그 시간에도 집중하셨나요?",
+  );
+  await expect(page.locator("#storage-banner")).toBeHidden();
+  await page.locator("#recovery-exclude").click();
+  await expect(page.locator("#toggle-timer")).toHaveText("재개");
+});
 test("system clock jumps update wall display and ask about timer elapsed", async ({
   page,
 }) => {

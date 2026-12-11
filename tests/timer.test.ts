@@ -78,6 +78,14 @@ describe("elapsed-time Pomodoro", () => {
     expect(s.timer.status).toBe("recovery");
     expect(s.timer.elapsedMs).toBe(60000);
   });
+  it("names why the running time needs confirmation", () => {
+    expect(restore(running(), at(60000)).timer.recovery?.reason).toBe("reload");
+    const retried = restore(running(), at(60000), "storage");
+    expect(retried.timer.recovery).toEqual({ candidateMs: 60000, reason: "storage" });
+    // A timer that is not running is left as it is.
+    const paused = { ...running(), timer: { ...running().timer, status: "paused" as const } };
+    expect(restore(paused, at(60000), "storage")).toBe(paused);
+  });
   it("accepts uncertain completion exactly once", () => {
     let s = restore(running(), at(3600000));
     s = resolveRecovery(s, true, at(3600000));
