@@ -44,6 +44,30 @@ export function launchAgentPlist(node, runtime, logs) {
 <key>StandardErrorPath</key><string>${xml(join(logs, "server.error.log"))}</string>
 </dict></plist>\n`;
 }
+export const BUILD_FILES = ["index.html", "sw.js", "manifest.webmanifest"];
+
+// A fresh clone has no dist/: say how to build instead of a bare ENOENT.
+export async function checkBuild(project) {
+  const missing = [];
+  for (const file of BUILD_FILES) {
+    try {
+      await access(join(project, "dist", file));
+    } catch {
+      missing.push("dist/" + file);
+    }
+  }
+  if (missing.length)
+    throw new Error(
+      [
+        "빌드된 앱(dist)이 없습니다: " + missing.join(", "),
+        "프로젝트 폴더에서 먼저 아래를 실행한 뒤 다시 설치하세요.",
+        "  npm ci",
+        "  npm run build",
+        "(No build found. Run `npm ci` and `npm run build` first.)",
+      ].join("\n"),
+    );
+}
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 // launchctl bootout returns while launchd still lists the job for a few ms.
 // A start in that window sees it "loaded", skips bootstrap and the server
@@ -151,11 +175,7 @@ async function manage(action) {
     console.log("실행 중: http://127.0.0.1:4173/");
   }
   if (action === "install") {
-    await Promise.all(
-      ["index.html", "sw.js", "manifest.webmanifest"].map((file) =>
-        access(join(project, "dist", file)),
-      ),
-    );
+    await checkBuild(project);
     if (!loaded()) await freePort();
     let node = process.execPath;
     for (const candidate of ["/opt/homebrew/bin/node", "/usr/local/bin/node"]) {

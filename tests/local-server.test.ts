@@ -6,8 +6,9 @@ import { request } from "node:http";
 // prettier-ignore
 // @ts-expect-error JavaScript host tooling has no browser TypeScript declarations.
 import { createOffsetMonitor, createStaticServer, parseSntp } from "../scripts/local-server.mjs";
+// prettier-ignore
 // @ts-expect-error JavaScript host tooling has no browser TypeScript declarations.
-import { launchAgentPlist, stopJob } from "../scripts/local-service.mjs";
+import { checkBuild, launchAgentPlist, stopJob } from "../scripts/local-service.mjs";
 let root: string, origin: string, server: ReturnType<typeof createStaticServer>;
 beforeAll(async () => {
   root = await mkdtemp(join(tmpdir(), "sol-static-"));
@@ -248,5 +249,26 @@ describe("stopping the launchd job", () => {
     await expect(
       stopJob(launch, "gui/501/x", { timeoutMs: 20, pollMs: 1 }),
     ).rejects.toThrow("기존 서버가 종료되지 않았습니다");
+  });
+});
+
+describe("install build check", () => {
+  it("explains how to build when dist is missing", async () => {
+    const project = await mkdtemp(join(tmpdir(), "sol-no-dist-"));
+    try {
+      await expect(checkBuild(project)).rejects.toThrow(
+        /npm ci[\s\S]*npm run build/,
+      );
+      await mkdir(join(project, "dist"));
+      for (const file of ["index.html", "sw.js"])
+        await writeFile(join(project, "dist", file), "x");
+      await expect(checkBuild(project)).rejects.toThrow(
+        "dist/manifest.webmanifest",
+      );
+      await writeFile(join(project, "dist", "manifest.webmanifest"), "{}");
+      await expect(checkBuild(project)).resolves.toBeUndefined();
+    } finally {
+      await rm(project, { recursive: true, force: true });
+    }
   });
 });

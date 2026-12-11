@@ -62,4 +62,5 @@ npm run build && node scripts/update-local.mjs  # update the installed dist only
   find . -type f -not -path "./node_modules/*" -not -path "./test-results/*" -not -path "./playwright-report/*" -not -path "./.deploy-backups/*" -not -path "./.git/*" -not -name .DS_Store -not -name SHA256SUMS | sed 's#^\./##' | LC_ALL=C sort | tr '\n' '\0' | xargs -0 shasum -a 256 > SHA256SUMS
   ```
 
+- Release ZIPs (GitHub Releases) contain the project with a built `dist/` and without `node_modules/`, `test-results/`, `playwright-report/`, `.deploy-backups/`, `.git/` and `.DS_Store`. Build and regenerate `SHA256SUMS` first, then check the unzipped copy with `shasum -a 256 -c SHA256SUMS`.
 - New third-party code or assets need a license that allows redistribution and an entry in `THIRD_PARTY_NOTICES.md`. Do not commit copies of third-party web pages.

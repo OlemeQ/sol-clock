@@ -24,21 +24,33 @@ A fullscreen digital clock and Pomodoro timer for macOS Safari, built with TypeS
 
 ## Install
 
-1. Clone the repository, then build:
+Get the app in one of two ways:
+
+- **Built ZIP (no build tools needed):** download `sol-clock.zip` from the [latest release](https://github.com/OlemeQ/sol-clock/releases/latest) and unzip it. It already contains `dist/`; skip step 1.
+- **Source** (git clone or Code → Download ZIP): has no `dist/`, so build it in step 1.
+
+Node.js is needed either way, because the local server runs on Node. Install it with `brew install node` ([Homebrew](https://brew.sh)) or from [nodejs.org](https://nodejs.org).
+
+1. From source only, build:
    ```sh
+   git clone https://github.com/OlemeQ/sol-clock.git
+   cd sol-clock
    npm ci
    npm run build
    ```
+   Without a build, the installer stops and prints these commands.
 2. Install the local server. It registers a LaunchAgent, starts the server at `http://127.0.0.1:4173/` and runs it again at each login. No administrator rights are needed.
    ```sh
    npm run service -- install
    ```
-   Or double-click `macos/설치.command` ("install") in Finder.
+   Or double-click `macos/설치.command` ("install") in Finder. macOS may block a `.command` file from a downloaded ZIP because it is unsigned: click **Open Anyway** in **System Settings → Privacy & Security**, or use the terminal command above.
 3. Open `http://127.0.0.1:4173/` in Safari, wait for the offline-ready status in the footer, then choose **File → Add to Dock**.
 
 Do not change the address to `localhost` or another port: browser storage is per address, so records would not follow.
 
 To stop, restart or remove the server, use `npm run service -- stop|start|restart|status|uninstall`, or double-click `macos/서버관리.command` ("server management"). `uninstall` removes the login item only; your records stay in the browser.
+
+To remove everything: export your records first (they live inside the Dock app), run `npm run service -- uninstall`, delete `~/Library/Application Support/Sol Clock` and `~/Library/Logs/Sol Clock`, remove Sol Clock from the Dock, move `~/Applications/Sol Clock.app` to the Trash, then delete the project folder.
 
 ## Keyboard shortcuts
 

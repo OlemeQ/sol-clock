@@ -8,10 +8,25 @@ macOS Safari 우선의 전체화면 디지털 시계·뽀모도로입니다. Typ
 
 **일상적인 실행은 Safari Dock 아이콘 한 번으로 합니다.** 외부 호스팅·도메인·HTTPS 인증서·인터넷 연결이 필요 없습니다. 로컬 서버는 `dist/`만 읽어 `http://127.0.0.1:4173/`에서 제공합니다. API나 데이터베이스가 있는 백엔드는 없습니다.
 
+### 받기
+
+두 가지 중 하나로 받습니다.
+
+- **빌드된 ZIP (권장, 개발 도구 불필요):** [최신 Release](https://github.com/OlemeQ/sol-clock/releases/latest)에서 `sol-clock.zip`을 받아 압축을 풉니다. 빌드된 `dist/`가 들어 있어 `npm ci`나 빌드가 필요 없습니다.
+- **소스 (git clone 또는 GitHub의 Code → Download ZIP):** 빌드된 `dist/`가 없습니다. 압축을 푼 폴더나 clone한 폴더에서 먼저 빌드합니다.
+  ```sh
+  git clone https://github.com/OlemeQ/sol-clock.git
+  cd sol-clock
+  npm ci
+  npm run build
+  ```
+  빌드 없이 설치하면 설치 스크립트가 "빌드된 앱(dist)이 없습니다"와 위 명령을 안내하고 멈춥니다.
+
 ### 최초 한 번 설정
 
-1. Node.js 20.19+ 또는 22.12+가 필요합니다. 현재 Mac에는 `/opt/homebrew/bin/node` 26.14.0이 설치되어 있습니다. 제공된 ZIP에는 빌드된 dist가 있으므로 사용만 할 때는 `npm ci`나 빌드가 필요 없습니다.
-2. Finder에서 **macos/설치.command**를 더블클릭합니다. 사용자 LaunchAgent를 등록하고 서버를 바로 실행한 뒤 Safari를 엽니다. 관리자 권한은 필요 없습니다.
+1. Node.js 20.19+ 또는 22.12+가 필요합니다. 빌드된 ZIP을 쓰더라도 로컬 서버가 Node로 실행되므로 필요합니다. 없으면 [Homebrew](https://brew.sh)로 `brew install node`를 실행하거나 [nodejs.org](https://nodejs.org)의 macOS 설치 파일을 씁니다. 터미널에서 `node -v`로 버전을 확인할 수 있습니다.
+2. Finder에서 **macos/설치.command**를 더블클릭합니다. 사용자 LaunchAgent를 등록하고 서버를 바로 실행한 뒤 Safari를 엽니다. 관리자 권한은 필요 없습니다. 터미널에서는 프로젝트 폴더에서 `npm run service -- install`로 같은 일을 합니다.
+   - 브라우저로 받은 ZIP의 `.command`는 서명되지 않은 스크립트라 macOS가 열기를 막을 수 있습니다. 그럴 때는 **시스템 설정 → 개인정보 보호 및 보안**의 아래쪽에 나오는 **그래도 열기**를 누르거나, 위 터미널 명령으로 설치합니다.
 3. Safari에서 `http://127.0.0.1:4173/`와 **오프라인 준비됨**을 확인합니다. **파일 → Dock에 추가**를 선택하고 이름을 `Sol Clock`으로 저장합니다. [Apple 공식 안내](https://support.apple.com/en-gb/104996)
 4. Dock 앱을 직접 열어 오프라인 준비됨을 한 번 더 확인합니다. 이후에는 로그인 시 서버가 자동 실행되고, 시계가 필요할 때 Dock의 Sol Clock을 누르면 됩니다. 앱 창을 로그인마다 자동으로 여는 설정은 추가하지 않습니다.
 
@@ -27,7 +42,7 @@ macOS Safari 우선의 전체화면 디지털 시계·뽀모도로입니다. Typ
 
 `launchd`의 RunAtLoad/KeepAlive를 사용합니다. 서버가 비정상 종료되면 다시 실행하고, 반복 실패에는 30초 간격 제한을 둡니다. 설정은 사용자 로그인 세션에만 적용됩니다. 실행 파일을 Documents 밖에 복사해 백그라운드 프로세스의 Documents 접근 권한 문제를 피합니다. Node 실행 경로는 Homebrew의 안정된 `/opt/homebrew/bin/node` 경로를 사용하며 실제 Homebrew/Node 설치를 제거하면 다시 설정해야 합니다. 다른 Mac은 설치 스크립트가 경로를 다시 생성합니다. [Apple launchd 안내](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
 
-### 종료·재시작·자동 실행 해제
+### 종료·재시작·자동 실행 해제·완전 삭제
 
 Finder에서 **macos/서버관리.command**를 더블클릭하고 번호를 선택합니다.
 
@@ -40,6 +55,16 @@ Finder에서 **macos/서버관리.command**를 더블클릭하고 번호를 선�
 | 5 | 서버 종료 및 로그인 자동 실행 해제 | 자동 실행 안 함 |
 
 자동 실행 해제는 LaunchAgent만 제거합니다. 브라우저의 집중 기록·설정과 설치 복사본·로그는 삭제하지 않습니다. 다시 등록하려면 설치.command를 누릅니다. `KeepAlive`가 있으므로 프로세스를 강제 종료하는 대신 관리 메뉴의 종료를 사용하세요.
+
+완전히 지우려면 아래 순서로 합니다. Dock 앱을 지우면 그 안의 공부 기록도 함께 사라지므로, 남기려면 먼저 공부 기록 창(H)에서 **기록 내보내기**를 합니다.
+
+1. 서버관리.command에서 **5**를 고르거나 `npm run service -- uninstall`을 실행합니다.
+2. 설치 복사본과 로그를 지웁니다.
+   ```sh
+   rm -rf "$HOME/Library/Application Support/Sol Clock" "$HOME/Library/Logs/Sol Clock"
+   ```
+3. Dock에서 Sol Clock을 빼고, Finder에서 `~/Applications/Sol Clock.app`을 휴지통으로 옮깁니다.
+4. 프로젝트 폴더를 지웁니다.
 
 개발자가 터미널에서 사용할 때는 프로젝트 루트에서 아래 명령으로 같은 작업을 할 수 있습니다.
 
