@@ -175,4 +175,4 @@ REQUIREMENTS.ko.md          받은 원문 명세
 
 ## 라이선스
 
-코드와 문서는 [MIT 라이선스](LICENSE)입니다. 집중 종료 알림음(`src/assets/watch-beep.wav`)은 BigSoundBank의 CC0 녹음을 잘라 만든 파일이며, 출처와 가공 내용은 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 있습니다.
+코드와 문서는 [MIT 라이선스](LICENSE)입니다. 집중 종료 알림음(`src/assets/watch-beep.wav`)은 BigSoundBank의 CC0 녹음을 잘라 만든 파일이며, 출처와 가공 내용은 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 있습니다. 빌드한 JS에 Vite가 넣는 짧은 보조 코드(MIT)의 고지도 같은 파일에 있습니다.
