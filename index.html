@@ -21,6 +21,20 @@
       >
       <div class="header-actions">
         <button
+          id="records-open"
+          title="공부 기록 (H)"
+          aria-label="공부 기록 열기"
+          disabled
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="5" height="5" rx="1" />
+            <rect x="10" y="3" width="5" height="5" rx="1" />
+            <rect x="17" y="3" width="4" height="5" rx="1" />
+            <rect x="3" y="10" width="5" height="5" rx="1" />
+            <rect x="10" y="10" width="5" height="5" rx="1" />
+            <rect x="3" y="17" width="5" height="4" rx="1" />
+          </svg></button
+        ><button
           id="settings-open"
           title="설정 (S)"
           aria-label="설정 열기"
@@ -108,6 +122,7 @@
         <details id="history">
           <summary>일별 기록</summary>
           <div id="history-rows"></div>
+          <button type="button" id="history-more" class="link">달력으로 보기 · 내보내기</button>
         </details>
       </section>
     </main>
@@ -192,10 +207,42 @@
         </p>
         <p class="helper">
           기록은 이 브라우저에만 저장됩니다. 사이트 데이터 삭제 시 함께
-          삭제됩니다.
+          삭제되니, 공부 기록(H)에서 가끔 내보내 두세요.
         </p>
         <button class="primary full" type="submit">설정 저장</button>
       </form>
+    </dialog>
+    <dialog id="records" aria-labelledby="records-title">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">STUDY LOG</p>
+          <h1 id="records-title">공부 기록 · 최근 12주</h1>
+        </div>
+        <button type="button" class="close" id="records-close" aria-label="공부 기록 닫기">
+          ×
+        </button>
+      </div>
+      <div class="records-stats">
+        <div><p class="eyebrow">집중 시간</p><strong id="records-total">0분</strong></div>
+        <div><p class="eyebrow">공부한 날</p><strong id="records-days">0일</strong></div>
+        <div><p class="eyebrow">연속</p><strong id="records-streak">0일</strong></div>
+      </div>
+      <div id="records-grid" aria-label="최근 12주 날짜별 집중 시간"></div>
+      <p class="records-legend helper">
+        월→일 순서, 왼쪽이 오래된 주. 색이 진할수록 하루 목표에 가깝습니다.
+      </p>
+      <h2 id="records-day-title"></h2>
+      <ul id="records-day"></ul>
+      <p id="records-status" class="helper" role="status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button type="button" id="records-import">기록 가져오기</button
+        ><button type="button" id="records-export" class="primary">기록 내보내기</button>
+      </div>
+      <input type="file" id="records-file" accept=".json,application/json" hidden />
+      <p class="helper">
+        내보낸 JSON 파일은 다른 브라우저나 새로 만든 Dock 앱에서 가져올 수 있습니다.
+        가져오기는 기록을 더하기만 하며, 이미 있는 기록은 건너뜁니다.
+      </p>
     </dialog>
     <dialog id="recovery" aria-labelledby="recovery-title">
       <p class="eyebrow">이어가기</p>

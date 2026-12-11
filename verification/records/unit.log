@@ -1,0 +1,11 @@
+npm notice run sol-clock@1.0.0 test
+npm notice run vitest run
+
+ RUN  v5.0.5 .
+
+
+ Test Files  9 passed (9)
+      Tests  79 passed (79)
+   Start at  17:26:44
+   Duration  244ms (tests 41%, import 40%, transform 14%, worker 5%)
+

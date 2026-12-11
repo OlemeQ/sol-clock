@@ -58,10 +58,16 @@ export function decode(raw: string): State {
     )
       return invalid();
   } else if (t.recovery !== null) return invalid();
+  if (!decodeRecords(v.records)) return invalid();
+  return { ...v, settings: { ...s, autoCycle: s.autoCycle ?? true } } as State;
+}
+// Completed focus records by Seoul day. Shared by the stored document and
+// imported record files; null when anything is out of shape.
+export function decodeRecords(value: unknown): State["records"] | null {
+  if (!object(value)) return null;
   const ids = new Set<string>();
-  for (const [day, rows] of Object.entries(v.records)) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Array.isArray(rows))
-      return invalid();
+  for (const [day, rows] of Object.entries(value)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Array.isArray(rows)) return null;
     for (const row of rows) {
       if (
         !object(row) ||
@@ -71,11 +77,11 @@ export function decode(raw: string): State {
         dayKey(row.completedAt) !== day ||
         ids.has(row.id as string)
       )
-        return invalid();
+        return null;
       ids.add(row.id as string);
     }
   }
-  return { ...v, settings: { ...s, autoCycle: s.autoCycle ?? true } } as State;
+  return value as State["records"];
 }
 export function load(storage: Pick<Storage, "getItem">, now: Sample): State {
   const raw = storage.getItem(STORAGE_KEY);

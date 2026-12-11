@@ -21,6 +21,18 @@ import {
 import { load, save } from "./storage";
 import { createChimes } from "./sound";
 import { offsetView, parseReport, type OffsetReport } from "./offset";
+import {
+  calendar,
+  dayLabel,
+  durationText,
+  exportFileName,
+  exportText,
+  mergeRecords,
+  parseImport,
+  sessions,
+  streak,
+  total,
+} from "./records";
 const $ = <T extends HTMLElement = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector)!;
 const sample = () => ({ wall: Date.now(), mono: performance.now() });
@@ -38,6 +50,8 @@ let nextClockAt = 0;
 const settings = $<HTMLDialogElement>("#settings");
 const recovery = $<HTMLDialogElement>("#recovery");
 const resetDialog = $<HTMLDialogElement>("#reset-dialog");
+const recordsDialog = $<HTMLDialogElement>("#records");
+let selectedDay = "";
 const form = $<HTMLFormElement>("#settings-form");
 const field = <T extends HTMLInputElement | HTMLSelectElement>(name: string) =>
   form.elements.namedItem(name) as T;
@@ -184,9 +198,13 @@ function render(now = Date.now()) {
       fragment.append(row);
     }
     $("#history-rows").replaceChildren(fragment);
+    if (recordsDialog.open) renderRecords();
   }
   const disabled = !writable || storageFailed;
   for (const id of [
+    "#records-open",
+    "#records-import",
+    "#records-export",
     "#settings-open",
     "#toggle-timer",
     "#reset-timer",
@@ -195,6 +213,7 @@ function render(now = Date.now()) {
   if (t.status === "recovery" && writable && !storageFailed && !recovery.open) {
     settings.close();
     resetDialog.close();
+    recordsDialog.close();
     $("#recovery-reason").textContent =
       t.recovery?.reason === "reload"
         ? "앱을 다시 열었습니다. 마지막 저장 이후에도 집중하셨나요?"
@@ -252,6 +271,100 @@ function openSettings() {
   settings.showModal();
   reveal();
 }
+function renderRecords() {
+  const now = Date.now();
+  const today = dayKey(now);
+  const records = state.records;
+  const goal = state.settings.goal * state.settings.focusMinutes;
+  const cells = calendar(records, today, goal);
+  const active = cells.filter((cell) => cell.count > 0);
+  $("#records-total").textContent = durationText(active.reduce((sum, c) => sum + c.minutes, 0));
+  $("#records-days").textContent = `${active.length}일`;
+  $("#records-streak").textContent = `${streak(records, today)}일`;
+  const grid = document.createDocumentFragment();
+  for (const cell of cells) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.day = cell.day;
+    button.dataset.level = String(cell.level);
+    if (cell.future) {
+      button.dataset.future = "";
+      button.tabIndex = -1;
+      button.setAttribute("aria-hidden", "true");
+    }
+    button.setAttribute("aria-pressed", String(cell.day === selectedDay));
+    button.title = `${dayLabel(cell.day)} · ${cell.count}회 · ${durationText(cell.minutes)}`;
+    button.setAttribute("aria-label", button.title);
+    grid.append(button);
+  }
+  $("#records-grid").replaceChildren(grid);
+  const rows = records[selectedDay] ?? [];
+  $("#records-day-title").textContent = rows.length
+    ? `${dayLabel(selectedDay)} · ${rows.length}회 · ${durationText(total(rows))}`
+    : dayLabel(selectedDay);
+  const list = document.createDocumentFragment();
+  for (const session of sessions(rows)) {
+    const item = document.createElement("li");
+    const time = document.createElement("span");
+    time.textContent = `${session.time} 완료`;
+    const minutes = document.createElement("span");
+    minutes.textContent = durationText(session.minutes);
+    item.append(time, minutes);
+    list.append(item);
+  }
+  if (!rows.length) {
+    const item = document.createElement("li");
+    item.className = "empty";
+    item.textContent = "이 날은 완료한 집중이 없습니다.";
+    list.append(item);
+  }
+  $("#records-day").replaceChildren(list);
+}
+function openRecords() {
+  if (!writable || storageFailed || recovery.open) return;
+  selectedDay = dayKey(Date.now());
+  $("#records-status").textContent = "";
+  renderRecords();
+  recordsDialog.showModal();
+  reveal();
+}
+function exportRecords() {
+  const now = Date.now();
+  const url = URL.createObjectURL(
+    new Blob([exportText(state.records, now)], { type: "application/json" }),
+  );
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = exportFileName(now);
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  const count = Object.values(state.records).reduce((sum, rows) => sum + rows.length, 0);
+  $("#records-status").textContent =
+    `${link.download} 파일로 기록 ${count}회를 내보냈습니다. 다운로드 폴더를 확인하세요.`;
+}
+async function importRecords(file: File) {
+  const status = $("#records-status");
+  let incoming;
+  try {
+    incoming = parseImport(await file.text());
+  } catch (error) {
+    status.textContent = `가져오지 못했습니다. ${(error as Error).message} 기존 기록은 그대로입니다.`;
+    return;
+  }
+  if (!writable || storageFailed) return;
+  const base = advance(state, sample());
+  const merged = mergeRecords(base.records, incoming);
+  const skipped = merged.skipped ? ` 이미 있는 ${merged.skipped}회는 건너뛰었습니다.` : "";
+  if (merged.added === 0) {
+    status.textContent = `새로 더할 기록이 없습니다.${skipped}`;
+    return;
+  }
+  commit({ ...base, records: merged.records });
+  status.textContent = state.records === merged.records
+    ? `기록 ${merged.added}회(${durationText(merged.minutes)})를 가져왔습니다.${skipped}`
+    : "저장하지 못해 가져오지 않았습니다. 기존 기록은 그대로입니다.";
+  renderRecords();
+}
 function updateGoal() {
   $("#settings-goal").textContent =
     `목표 집중시간 ${Number(field("focusMinutes").value) * Number(field("goal").value)}분 / 일`;
@@ -281,6 +394,24 @@ $("#reset-confirm").addEventListener("click", () => {
   if (resetId === state.timer.id) commit(reset(state, sample()));
 });
 $("#settings-open").addEventListener("click", openSettings);
+$("#records-open").addEventListener("click", openRecords);
+$("#history-more").addEventListener("click", openRecords);
+$("#records-close").addEventListener("click", () => recordsDialog.close());
+$("#records-grid").addEventListener("click", (event) => {
+  const day = (event.target as HTMLElement).closest<HTMLElement>("button[data-day]")?.dataset.day;
+  if (!day || day > dayKey(Date.now())) return;
+  selectedDay = day;
+  renderRecords();
+  $<HTMLButtonElement>(`#records-grid button[data-day="${day}"]`).focus();
+});
+$("#records-export").addEventListener("click", exportRecords);
+$("#records-import").addEventListener("click", () => $("#records-file").click());
+$<HTMLInputElement>("#records-file").addEventListener("change", (event) => {
+  const input = event.target as HTMLInputElement;
+  const file = input.files?.[0];
+  input.value = "";
+  if (file) void importRecords(file);
+});
 $("#settings-close").addEventListener("click", () => settings.close());
 $("#fullscreen").addEventListener("click", () => void fullscreen());
 $("#notice-close").addEventListener("click", () => {
@@ -368,6 +499,10 @@ document.addEventListener("keydown", (event) => {
     case "KeyS":
       event.preventDefault();
       openSettings();
+      break;
+    case "KeyH":
+      event.preventDefault();
+      openRecords();
       break;
     case "KeyR":
       event.preventDefault();
