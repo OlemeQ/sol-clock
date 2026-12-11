@@ -21,7 +21,7 @@ macOS Safari 우선의 전체화면 디지털 시계·뽀모도로입니다. Typ
 | 실행용 정적 파일과 서버 | `~/Library/Application Support/Sol Clock/` |
 | 실행 로그 | `~/Library/Logs/Sol Clock/server.log` |
 | 오류 로그 | `~/Library/Logs/Sol Clock/server.error.log` |
-| 제공된 설정 예시 | `macos/com.local.sol-clock.plist` (현재 Mac 경로 기준) |
+| 제공된 설정 예시 | `macos/com.local.sol-clock.plist` (`YOUR_NAME`은 실제 사용자 폴더 이름. 실제 설정은 `npm run service -- install`이 만듭니다) |
 
 `launchd`의 RunAtLoad/KeepAlive를 사용합니다. 서버가 비정상 종료되면 다시 실행하고, 반복 실패에는 30초 간격 제한을 둡니다. 설정은 사용자 로그인 세션에만 적용됩니다. 실행 파일을 Documents 밖에 복사해 백그라운드 프로세스의 Documents 접근 권한 문제를 피합니다. Node 실행 경로는 Homebrew의 안정된 `/opt/homebrew/bin/node` 경로를 사용하며 실제 Homebrew/Node 설치를 제거하면 다시 설정해야 합니다. 다른 Mac은 설치 스크립트가 경로를 다시 생성합니다. [Apple launchd 안내](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
 
@@ -149,6 +149,7 @@ macos/                     더블클릭 설치·관리 + LaunchAgent 설정 예�
 scripts/local-server.mjs    127.0.0.1 전용 정적 파일 서버 + sntp 오차 보고
 scripts/local-service.mjs   macOS 사용자 launchd 설치·시작·종료·재시작
 scripts/update-local.mjs    설치된 dist만 갱신 + HTTP 일치 확인(배포마다 기록 따로)
+scripts/redact-paths.mjs    검증 기록의 이 Mac 절대경로를 상대경로·~로 바꿈
 verification/deploys/      update-local 실행 기록(실행 시각별 JSON)
 .deploy-backups/           update-local 직전 설치본 백업(최근 5개, git·ZIP 제외)
 SMALL-FIXES-VERIFICATION.md 요청 시 오차 측정·숨김 중 조회 중지·Prettier 도입 검증

@@ -13,6 +13,8 @@ import { join } from "node:path";
 import { createStaticServer } from "../scripts/local-server.mjs";
 // @ts-expect-error JavaScript host tooling has no browser TypeScript declarations.
 import { updateLocal } from "../scripts/update-local.mjs";
+// @ts-expect-error JavaScript host tooling has no browser TypeScript declarations.
+import { redact } from "../scripts/redact-paths.mjs";
 
 let root: string, project: string, runtime: string, target: string;
 let origin: string, server: ReturnType<typeof createStaticServer>;
@@ -79,6 +81,10 @@ describe("updating the installed static files", () => {
     const second = await updateLocal({ project, target, origin, now: at(1) });
 
     expect(first.recordPath).not.toBe(second.recordPath);
+    // Committed records hold no absolute path of the project.
+    expect(first.record.backup).toBe(
+      ".deploy-backups/2026-12-11T03-00-00-000Z",
+    );
     const records = await readdir(join(project, "verification", "deploys"));
     expect(records.sort()).toEqual([
       "2026-12-11T03-00-00-000Z.json",
@@ -89,14 +95,14 @@ describe("updating the installed static files", () => {
 
     // Each backup holds exactly what was installed before that run.
     expect(
-      await readFile(join(first.record.backup, "index.html"), "utf8"),
+      await readFile(join(project, first.record.backup, "index.html"), "utf8"),
     ).toBe("<h1>old</h1>");
     expect(
-      await readFile(join(second.record.backup, "index.html"), "utf8"),
+      await readFile(join(project, second.record.backup, "index.html"), "utf8"),
     ).toBe("<h1>new</h1>");
-    expect(await readdir(join(first.record.backup, "assets"))).toEqual([
-      "index-old.js",
-    ]);
+    expect(await readdir(join(project, first.record.backup, "assets"))).toEqual(
+      ["index-old.js"],
+    );
   });
 
   it("keeps only the newest backups", async () => {
@@ -154,5 +160,23 @@ describe("updating the installed static files", () => {
       updateLocal({ project, target, origin, now: at(0) }),
     ).rejects.toThrow();
     await expect(readdir(join(project, ".deploy-backups"))).rejects.toThrow();
+  });
+});
+
+describe("path redaction for saved records", () => {
+  it("makes project paths relative and home paths start with ~", () => {
+    const project = "/Users/me/work/sol-clock/";
+    const text = [
+      "RUN v5 /Users/me/work/sol-clock",
+      "Record: /Users/me/work/sol-clock/verification/deploys/a.json",
+      '"target": "/Users/me/Library/Application Support/Sol Clock/dist"',
+      "/Users/other/x stays",
+    ].join("\n");
+    expect(redact(text, project, "/Users/me").split("\n")).toEqual([
+      "RUN v5 .",
+      "Record: verification/deploys/a.json",
+      '"target": "~/Library/Application Support/Sol Clock/dist"',
+      "/Users/other/x stays",
+    ]);
   });
 });

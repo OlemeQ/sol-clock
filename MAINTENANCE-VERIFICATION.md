@@ -73,6 +73,17 @@
 - 프로젝트 빌드를 시험한다는 증거(`project-build-probe.log`): 프로젝트 `dist/index.html`에서만 기록 버튼 ID를 일부러 바꾸고 기록 테스트를 돌리자 3개가 모두 실패했다. 설치본은 그대로였다. 다시 빌드한 뒤 3개 통과, 설치본과 프로젝트 빌드가 같음을 확인했다.
 - 변경 파일: `playwright.config.ts`, `playwright.autocycle.config.ts`(삭제), `README.md`(테스트 명령 설명).
 
+## 5. 저장소의 절대경로 정리 (추가, 같은 날)
+
+GitHub 비공개 저장소에 올린 뒤, 기록 파일에 이 Mac의 절대경로가 남아 있어 정리했다.
+
+- 대상: 추적 파일 32개, 54곳. 프로젝트 폴더 경로가 32곳(테스트 로그 첫 줄, 배포 기록의 `backup`, 출력의 `Record:` 등), 홈 폴더 아래 경로(`~/Library/...`)가 22곳이었다. 예시 plist(`macos/com.local.sol-clock.plist`)도 포함한다.
+- 방법: `scripts/redact-paths.mjs`(신규)로 `verification/` 아래 텍스트 파일의 프로젝트 경로는 상대경로(`.`, `verification/...`)로, 홈 폴더는 `~`로 바꿨다. 이미지 파일은 건드리지 않는다. 예시 plist는 `/Users/YOUR_NAME/...`으로 바꿨다(`plutil -lint` 통과). 저장된 `lsof` 출력의 사용자 이름 열 하나는 `USER`로 바꿨다.
+- 이 정리로 과거 검증 기록의 경로 문자열만 바뀌었다. 해시·수치·결과는 그대로다.
+- 재발 방지: `scripts/update-local.mjs`가 배포 기록에 `target`은 `~/...`, `backup`은 프로젝트 기준 상대경로로 쓰고, 출력의 `Record:`도 상대경로로 보인다. 앞으로 로그를 저장한 뒤 커밋 전에 `node scripts/redact-paths.mjs`를 실행한다.
+- 확인: 정리 후 추적 파일에서 홈 폴더 절대경로와 사용자 이름이 0건. 단위 테스트 86개(신규: 상대 백업 경로 확인 1건, 경로 치환 1건), 타입 검사·Prettier 검사 통과. 실제 배포 기록 `verification/deploys/2026-12-11T09-18-03-416Z.json`에 절대경로 없음.
+- 남은 점: 이 정리 전 커밋들은 GitHub 이력에 절대경로를 그대로 담고 있다.
+
 ## 변경 파일
 
 - 소스: `scripts/update-local.mjs`

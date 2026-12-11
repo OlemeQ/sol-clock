@@ -17,8 +17,9 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { homedir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { redact } from "./redact-paths.mjs";
 
 export const KEEP_BACKUPS = 5;
 
@@ -104,10 +105,11 @@ export async function updateLocal({
     join(dirname(target), "server.mjs"),
     join(project, "scripts", "local-server.mjs"),
   );
+  // Records are committed, so they name no absolute path of this Mac.
   const record = {
     checkedAt: now.toISOString(),
-    target,
-    backup,
+    target: redact(target, project, homedir()),
+    backup: relative(project, backup),
     serverCurrent,
     files: checks,
   };
@@ -138,7 +140,7 @@ if (
       `Updated existing installation; HTTP matches build for ${record.files.length} files. ` +
         "LaunchAgent and browser storage unchanged.",
     );
-    console.log("Record: " + recordPath);
+    console.log("Record: " + relative(project, recordPath));
     if (!record.serverCurrent)
       console.warn(
         "주의: 설치된 server.mjs가 scripts/local-server.mjs와 다릅니다. " +
